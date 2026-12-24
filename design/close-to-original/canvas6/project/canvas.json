@@ -1,0 +1,533 @@
+{
+ "v": 3,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-24T15:10:00Z"
+ },
+ "title": "Movie tracker design",
+ "launch": {
+  "view": "canvas"
+ },
+ "pages": [
+  {
+   "id": "long",
+   "name": "Long series"
+  },
+  {
+   "id": "final",
+   "name": "Merged design"
+  },
+  {
+   "id": "themes",
+   "name": "Colour themes"
+  },
+  {
+   "id": "time",
+   "name": "Time"
+  },
+  {
+   "id": "ring",
+   "name": "Rings"
+  },
+  {
+   "id": "earlier",
+   "name": "First look"
+  }
+ ],
+ "boards": {
+  "Long-List.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "1. Episode list",
+   "is_interactive": true,
+   "page": "long"
+  },
+  "Long-Seasons.dc.html": {
+   "x": 470,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "2. Season cards",
+   "is_interactive": true,
+   "page": "long"
+  },
+  "Long-Wall.dc.html": {
+   "x": 940,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "3. Number wall",
+   "is_interactive": true,
+   "page": "long"
+  },
+  "Long-Run.dc.html": {
+   "x": 1410,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "4. Whole-run slider",
+   "is_interactive": true,
+   "page": "long"
+  },
+  "Long-Swipe.dc.html": {
+   "x": 1880,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "5. Swipe cards",
+   "is_interactive": true,
+   "page": "long"
+  },
+  "Final-Home.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Home",
+   "is_interactive": true,
+   "page": "final"
+  },
+  "Final-Home2.dc.html": {
+   "x": 470,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Home, scrolled down",
+   "is_interactive": true,
+   "page": "final"
+  },
+  "Final-Week.dc.html": {
+   "x": 940,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Your week",
+   "is_interactive": true,
+   "page": "final"
+  },
+  "Final-ToWatch.dc.html": {
+   "x": 1410,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "To watch",
+   "is_interactive": true,
+   "page": "final"
+  },
+  "Final-Search.dc.html": {
+   "x": 1880,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Search",
+   "is_interactive": true,
+   "page": "final"
+  },
+  "Final-Watched.dc.html": {
+   "x": 2350,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Watched",
+   "is_interactive": true,
+   "page": "final"
+  },
+  "Final-Series.dc.html": {
+   "x": 0,
+   "y": 964,
+   "w": 390,
+   "h": 844,
+   "title": "Series page",
+   "is_interactive": true,
+   "page": "final"
+  },
+  "Final-Film.dc.html": {
+   "x": 470,
+   "y": 964,
+   "w": 390,
+   "h": 844,
+   "title": "Film page",
+   "is_interactive": true,
+   "page": "final"
+  },
+  "Final-Score.dc.html": {
+   "x": 940,
+   "y": 964,
+   "w": 390,
+   "h": 844,
+   "title": "Scoring",
+   "is_interactive": true,
+   "page": "final"
+  },
+  "Final-You.dc.html": {
+   "x": 1410,
+   "y": 964,
+   "w": 390,
+   "h": 844,
+   "title": "You",
+   "is_interactive": true,
+   "page": "final"
+  },
+  "Final-Settings.dc.html": {
+   "x": 1880,
+   "y": 964,
+   "w": 390,
+   "h": 844,
+   "title": "Settings",
+   "is_interactive": true,
+   "page": "final"
+  },
+  "Theme-Ember.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Home in Ember",
+   "is_interactive": true,
+   "page": "themes"
+  },
+  "Theme-Gold.dc.html": {
+   "x": 470,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Home in Gold",
+   "is_interactive": true,
+   "page": "themes"
+  },
+  "Theme-Lime.dc.html": {
+   "x": 940,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Home in Lime",
+   "is_interactive": true,
+   "page": "themes"
+  },
+  "Theme-Ocean.dc.html": {
+   "x": 1410,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Home in Ocean",
+   "is_interactive": true,
+   "page": "themes"
+  },
+  "Theme-Violet.dc.html": {
+   "x": 1880,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Home in Violet",
+   "is_interactive": true,
+   "page": "themes"
+  },
+  "Theme-Rose.dc.html": {
+   "x": 2350,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Home in Rose",
+   "is_interactive": true,
+   "page": "themes"
+  },
+  "Theme-Silver.dc.html": {
+   "x": 2820,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Home in Silver",
+   "is_interactive": true,
+   "page": "themes"
+  },
+  "Time-Home.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Home",
+   "is_interactive": true,
+   "page": "time"
+  },
+  "Time-Week.dc.html": {
+   "x": 470,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Your week",
+   "is_interactive": true,
+   "page": "time"
+  },
+  "Time-ToWatch.dc.html": {
+   "x": 940,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "To watch",
+   "is_interactive": true,
+   "page": "time"
+  },
+  "Time-Search.dc.html": {
+   "x": 1410,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Search",
+   "is_interactive": true,
+   "page": "time"
+  },
+  "Time-Watched.dc.html": {
+   "x": 1880,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Watched",
+   "is_interactive": true,
+   "page": "time"
+  },
+  "Time-Series.dc.html": {
+   "x": 0,
+   "y": 964,
+   "w": 390,
+   "h": 844,
+   "title": "Series page",
+   "is_interactive": true,
+   "page": "time"
+  },
+  "Time-Film.dc.html": {
+   "x": 470,
+   "y": 964,
+   "w": 390,
+   "h": 844,
+   "title": "Film page",
+   "is_interactive": true,
+   "page": "time"
+  },
+  "Time-Score.dc.html": {
+   "x": 940,
+   "y": 964,
+   "w": 390,
+   "h": 844,
+   "title": "Scoring",
+   "is_interactive": true,
+   "page": "time"
+  },
+  "Time-You.dc.html": {
+   "x": 1410,
+   "y": 964,
+   "w": 390,
+   "h": 844,
+   "title": "You",
+   "is_interactive": true,
+   "page": "time"
+  },
+  "Time-Settings.dc.html": {
+   "x": 1880,
+   "y": 964,
+   "w": 390,
+   "h": 844,
+   "title": "Settings",
+   "is_interactive": true,
+   "page": "time"
+  },
+  "Ring-Home.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Home",
+   "is_interactive": true,
+   "page": "ring"
+  },
+  "Ring-ToWatch.dc.html": {
+   "x": 470,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "To watch",
+   "is_interactive": true,
+   "page": "ring"
+  },
+  "Ring-Search.dc.html": {
+   "x": 940,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Search",
+   "is_interactive": true,
+   "page": "ring"
+  },
+  "Ring-Watched.dc.html": {
+   "x": 1410,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Watched",
+   "is_interactive": true,
+   "page": "ring"
+  },
+  "Ring-Series.dc.html": {
+   "x": 1880,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Series page",
+   "is_interactive": true,
+   "page": "ring"
+  },
+  "Ring-Film.dc.html": {
+   "x": 0,
+   "y": 964,
+   "w": 390,
+   "h": 844,
+   "title": "Film page",
+   "is_interactive": true,
+   "page": "ring"
+  },
+  "Ring-Score.dc.html": {
+   "x": 470,
+   "y": 964,
+   "w": 390,
+   "h": 844,
+   "title": "Scoring",
+   "is_interactive": true,
+   "page": "ring"
+  },
+  "Ring-You.dc.html": {
+   "x": 940,
+   "y": 964,
+   "w": 390,
+   "h": 844,
+   "title": "You",
+   "is_interactive": true,
+   "page": "ring"
+  },
+  "Ring-Settings.dc.html": {
+   "x": 1410,
+   "y": 964,
+   "w": 390,
+   "h": 844,
+   "title": "Settings",
+   "is_interactive": true,
+   "page": "ring"
+  },
+  "Main.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Home",
+   "is_interactive": true,
+   "page": "earlier"
+  },
+  "ToWatch.dc.html": {
+   "x": 470,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "To watch",
+   "is_interactive": true,
+   "page": "earlier"
+  },
+  "Search.dc.html": {
+   "x": 940,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Search",
+   "is_interactive": true,
+   "page": "earlier"
+  },
+  "Watched.dc.html": {
+   "x": 1410,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Watched",
+   "is_interactive": true,
+   "page": "earlier"
+  },
+  "Title.dc.html": {
+   "x": 1880,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Title page",
+   "is_interactive": true,
+   "page": "earlier"
+  },
+  "You.dc.html": {
+   "x": 2350,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "You",
+   "is_interactive": true,
+   "page": "earlier"
+  },
+  "Settings.dc.html": {
+   "x": 2820,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Settings",
+   "is_interactive": true,
+   "page": "earlier"
+  }
+ },
+ "order": [
+  "Main.dc.html",
+  "Long-List.dc.html",
+  "Long-Seasons.dc.html",
+  "Long-Wall.dc.html",
+  "Long-Run.dc.html",
+  "Long-Swipe.dc.html",
+  "Final-Home.dc.html",
+  "Final-Home2.dc.html",
+  "Final-Week.dc.html",
+  "Final-ToWatch.dc.html",
+  "Final-Search.dc.html",
+  "Final-Watched.dc.html",
+  "Final-Series.dc.html",
+  "Final-Film.dc.html",
+  "Final-Score.dc.html",
+  "Final-You.dc.html",
+  "Final-Settings.dc.html",
+  "Theme-Ember.dc.html",
+  "Theme-Gold.dc.html",
+  "Theme-Lime.dc.html",
+  "Theme-Ocean.dc.html",
+  "Theme-Violet.dc.html",
+  "Theme-Rose.dc.html",
+  "Theme-Silver.dc.html",
+  "Time-Home.dc.html",
+  "Time-Week.dc.html",
+  "Time-ToWatch.dc.html",
+  "Time-Search.dc.html",
+  "Time-Watched.dc.html",
+  "Time-Series.dc.html",
+  "Time-Film.dc.html",
+  "Time-Score.dc.html",
+  "Time-You.dc.html",
+  "Time-Settings.dc.html",
+  "Ring-Home.dc.html",
+  "Ring-ToWatch.dc.html",
+  "Ring-Search.dc.html",
+  "Ring-Watched.dc.html",
+  "Ring-Series.dc.html",
+  "Ring-Film.dc.html",
+  "Ring-Score.dc.html",
+  "Ring-You.dc.html",
+  "Ring-Settings.dc.html",
+  "ToWatch.dc.html",
+  "Search.dc.html",
+  "Watched.dc.html",
+  "Title.dc.html",
+  "You.dc.html",
+  "Settings.dc.html"
+ ],
+ "notes": {},
+ "designSystems": []
+}

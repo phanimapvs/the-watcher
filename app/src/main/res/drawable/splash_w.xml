@@ -1,0 +1,22 @@
+<!-- The W draws itself, then its dot lands: 0.8 s in all. It waits 0.38 s first, while Android opens the window. -->
+<animated-vector xmlns:android="http://schemas.android.com/apk/res/android" xmlns:aapt="http://schemas.android.com/aapt">
+    <aapt:attr name="android:drawable">
+        <vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
+            <group android:scaleX="0.62" android:scaleY="0.62" android:translateX="23" android:translateY="23">
+                <path android:name="w" android:strokeColor="#FFFFFF" android:strokeWidth="10" android:strokeLineCap="round" android:strokeLineJoin="round" android:trimPathEnd="0" android:pathData="M19,38L34,72L50,46L66,72L81,38"/>
+                <group android:name="dot" android:pivotX="50" android:pivotY="24" android:scaleX="0" android:scaleY="0">
+                    <path android:fillColor="#3DDCBF" android:pathData="M50,24m-7.5,0a7.5,7.5 0,1 1,15 0a7.5,7.5 0,1 1,-15 0"/>
+                </group>
+            </group>
+        </vector>
+    </aapt:attr>
+    <target android:name="w"><aapt:attr name="android:animation">
+        <objectAnimator android:propertyName="trimPathEnd" android:startOffset="380" android:duration="300" android:valueFrom="0" android:valueTo="1" android:interpolator="@android:interpolator/decelerate_cubic"/>
+    </aapt:attr></target>
+    <target android:name="dot"><aapt:attr name="android:animation">
+        <set>
+            <objectAnimator android:propertyName="scaleX" android:startOffset="620" android:duration="180" android:valueFrom="0" android:valueTo="1" android:interpolator="@android:interpolator/overshoot"/>
+            <objectAnimator android:propertyName="scaleY" android:startOffset="620" android:duration="180" android:valueFrom="0" android:valueTo="1" android:interpolator="@android:interpolator/overshoot"/>
+        </set>
+    </aapt:attr></target>
+</animated-vector>

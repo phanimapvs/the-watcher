@@ -1,0 +1,164 @@
+{
+ "v": 3,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-24T15:10:00Z"
+ },
+ "title": "Five movie tracker designs",
+ "launch": {
+  "view": "canvas"
+ },
+ "pages": [
+  {
+   "id": "five",
+   "name": "Five designs"
+  }
+ ],
+ "boards": {
+  "Main.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Obsidian: home",
+   "is_interactive": true,
+   "page": "five"
+  },
+  "Obsidian-Title.dc.html": {
+   "x": 470,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Obsidian: title page",
+   "is_interactive": true,
+   "page": "five"
+  },
+  "Orbit-Home.dc.html": {
+   "x": 1060,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Orbit: home",
+   "is_interactive": true,
+   "page": "five"
+  },
+  "Orbit-Title.dc.html": {
+   "x": 1530,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Orbit: title page",
+   "is_interactive": true,
+   "page": "five"
+  },
+  "Deck-Home.dc.html": {
+   "x": 2120,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Command deck: home",
+   "is_interactive": true,
+   "page": "five"
+  },
+  "Deck-Title.dc.html": {
+   "x": 2590,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Command deck: title page",
+   "is_interactive": true,
+   "page": "five"
+  },
+  "Noir-Home.dc.html": {
+   "x": 3180,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Noir: home",
+   "is_interactive": true,
+   "page": "five"
+  },
+  "Noir-Title.dc.html": {
+   "x": 3650,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Noir: title page",
+   "is_interactive": true,
+   "page": "five"
+  },
+  "Manga-Home.dc.html": {
+   "x": 4240,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Manga: home",
+   "is_interactive": true,
+   "page": "five"
+  },
+  "Manga-Title.dc.html": {
+   "x": 4710,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Manga: title page",
+   "is_interactive": true,
+   "page": "five"
+  }
+ },
+ "order": [
+  "Main.dc.html",
+  "Obsidian-Title.dc.html",
+  "Orbit-Home.dc.html",
+  "Orbit-Title.dc.html",
+  "Deck-Home.dc.html",
+  "Deck-Title.dc.html",
+  "Noir-Home.dc.html",
+  "Noir-Title.dc.html",
+  "Manga-Home.dc.html",
+  "Manga-Title.dc.html"
+ ],
+ "notes": {
+  "n0": {
+   "x": 0,
+   "y": -260,
+   "text": "1. Obsidian",
+   "kind": "title1",
+   "maxW": 860,
+   "page": "five"
+  },
+  "n1": {
+   "x": 1060,
+   "y": -260,
+   "text": "2. Orbit",
+   "kind": "title1",
+   "maxW": 860,
+   "page": "five"
+  },
+  "n2": {
+   "x": 2120,
+   "y": -260,
+   "text": "3. Command deck",
+   "kind": "title1",
+   "maxW": 860,
+   "page": "five"
+  },
+  "n3": {
+   "x": 3180,
+   "y": -260,
+   "text": "4. Noir",
+   "kind": "title1",
+   "maxW": 860,
+   "page": "five"
+  },
+  "n4": {
+   "x": 4240,
+   "y": -260,
+   "text": "5. Manga",
+   "kind": "title1",
+   "maxW": 860,
+   "page": "five"
+  }
+ },
+ "designSystems": []
+}

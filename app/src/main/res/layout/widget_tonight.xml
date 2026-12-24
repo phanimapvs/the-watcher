@@ -1,0 +1,28 @@
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@+id/root" android:layout_width="match_parent" android:layout_height="match_parent">
+    <ImageView android:id="@+id/back" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitXY" android:src="@drawable/w_card" android:importantForAccessibility="no"/>
+    <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="horizontal" android:gravity="center_vertical" android:padding="14dp">
+        <ImageView android:id="@+id/picture" android:layout_width="wrap_content" android:layout_height="match_parent" android:maxWidth="96dp" android:adjustViewBounds="true" android:scaleType="fitCenter" android:layout_marginEnd="14dp" android:importantForAccessibility="no"/>
+        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical">
+                <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical">
+                    <TextView android:id="@+id/small" android:layout_width="match_parent" android:layout_height="wrap_content" android:textSize="13sp" android:textColor="#3DDCBF" android:maxLines="1" android:ellipsize="end" android:text="From your list" android:textStyle="bold" />
+                    <TextView android:id="@+id/name" android:layout_width="match_parent" android:layout_height="wrap_content" android:textSize="18sp" android:textColor="#FFFFFF" android:maxLines="1" android:ellipsize="end" android:text="Last Lamp" android:textStyle="bold" android:layout_marginTop="2dp"/>
+                    <TextView android:id="@+id/sub" android:layout_width="match_parent" android:layout_height="wrap_content" android:textSize="14sp" android:textColor="#A9B8B4" android:maxLines="1" android:ellipsize="end" android:text="1h 18m" android:layout_marginTop="2dp"/>
+                </LinearLayout>
+                <FrameLayout android:id="@+id/another_button" android:layout_width="48dp" android:layout_height="48dp" android:contentDescription="Another">
+                    <ImageView android:id="@+id/another" android:layout_width="match_parent" android:layout_height="match_parent" android:padding="12dp" android:src="@drawable/ic_shuffle" android:importantForAccessibility="no"/>
+                </FrameLayout>
+            </LinearLayout>
+            <LinearLayout android:layout_width="match_parent" android:layout_height="48dp" android:layout_marginTop="6dp" android:orientation="horizontal">
+                <FrameLayout android:id="@+id/time_button" android:layout_width="wrap_content" android:layout_height="48dp">
+                    <ImageView android:id="@+id/time_back" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_marginVertical="5dp" android:scaleType="fitXY" android:src="@drawable/w_pill" android:importantForAccessibility="no"/>
+                    <TextView android:id="@+id/time" android:layout_width="wrap_content" android:layout_height="match_parent" android:gravity="center" android:paddingHorizontal="14dp" android:textSize="14sp" android:textStyle="bold" android:maxLines="1" android:textColor="#3DDCBF" android:text="2h"/>
+                </FrameLayout>
+                <FrameLayout android:id="@+id/night_button" android:layout_width="0dp" android:layout_height="48dp" android:layout_weight="1" android:layout_marginStart="6dp">
+                    <ImageView android:id="@+id/night_back" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_marginVertical="5dp" android:scaleType="fitXY" android:src="@drawable/w_pill" android:importantForAccessibility="no"/>
+                    <TextView android:id="@+id/night" android:layout_width="match_parent" android:layout_height="match_parent" android:gravity="center" android:paddingHorizontal="14dp" android:textSize="14sp" android:textStyle="bold" android:maxLines="1" android:textColor="#3DDCBF" android:text="Cinema night" android:autoSizeTextType="uniform" android:autoSizeMinTextSize="9sp" android:autoSizeMaxTextSize="14sp" android:autoSizeStepGranularity="1sp"/>
+                </FrameLayout>
+            </LinearLayout>
+        </LinearLayout>
+    </LinearLayout>
+</FrameLayout>

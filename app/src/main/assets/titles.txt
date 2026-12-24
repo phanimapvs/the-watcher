@@ -1,0 +1,620 @@
+The Godfather
+The Shawshank Redemption
+The Dark Knight
+Inception
+Interstellar
+Oppenheimer
+Dunkirk
+Tenet
+Memento
+The Prestige
+Batman Begins
+The Dark Knight Rises
+Pulp Fiction
+Fight Club
+Forrest Gump
+The Matrix
+The Matrix Reloaded
+The Matrix Resurrections
+Goodfellas
+Se7en
+The Silence of the Lambs
+Saving Private Ryan
+Schindler's List
+The Green Mile
+Gladiator
+Gladiator II
+The Departed
+Whiplash
+La La Land
+Parasite
+Oldboy
+Spirited Away
+Your Name.
+Princess Mononoke
+Howl's Moving Castle
+My Neighbor Totoro
+Grave of the Fireflies
+Weathering with You
+Suzume
+The Boy and the Heron
+Akira
+Perfect Blue
+Paprika
+A Silent Voice
+Amélie
+City of God
+Life Is Beautiful
+Cinema Paradiso
+Pan's Labyrinth
+The Pianist
+The Intouchables
+Léon: The Professional
+Titanic
+Avatar
+Avatar: The Way of Water
+Avatar: Fire and Ash
+Aliens
+Alien
+Alien: Romulus
+Terminator 2: Judgment Day
+The Terminator
+Jurassic Park
+Jurassic World
+Jaws
+E.T. the Extra-Terrestrial
+Back to the Future
+Raiders of the Lost Ark
+Star Wars
+The Empire Strikes Back
+Return of the Jedi
+The Force Awakens
+The Last Jedi
+The Rise of Skywalker
+Rogue One: A Star Wars Story
+The Lord of the Rings: The Fellowship of the Ring
+The Lord of the Rings: The Two Towers
+The Lord of the Rings: The Return of the King
+The Hobbit: An Unexpected Journey
+Harry Potter and the Philosopher's Stone
+Harry Potter and the Chamber of Secrets
+Harry Potter and the Prisoner of Azkaban
+Harry Potter and the Goblet of Fire
+Harry Potter and the Deathly Hallows
+Fantastic Beasts and Where to Find Them
+Iron Man
+The Avengers
+Avengers: Age of Ultron
+Avengers: Infinity War
+Avengers: Endgame
+Avengers: Doomsday
+Captain America: Civil War
+Captain America: The Winter Soldier
+Thor: Ragnarok
+Guardians of the Galaxy
+Black Panther
+Doctor Strange
+Ant-Man
+Spider-Man
+Spider-Man: Homecoming
+Spider-Man: Far From Home
+Spider-Man: No Way Home
+Spider-Man: Into the Spider-Verse
+Spider-Man: Across the Spider-Verse
+Deadpool
+Deadpool & Wolverine
+Logan
+X-Men
+The Fantastic Four: First Steps
+Thunderbolts*
+Superman
+Man of Steel
+Wonder Woman
+Aquaman
+Joker
+The Batman
+Justice League
+Dune
+Dune: Part Two
+Blade Runner
+Blade Runner 2049
+Arrival
+Sicario
+Prisoners
+Ex Machina
+Her
+Gravity
+The Martian
+Ad Astra
+Moon
+District 9
+Edge of Tomorrow
+Minority Report
+Looper
+Source Code
+Predestination
+Annihilation
+Civil War
+Everything Everywhere All at Once
+Barbie
+Poor Things
+Killers of the Flower Moon
+The Wolf of Wall Street
+Shutter Island
+Taxi Driver
+The Irishman
+Casino
+Raging Bull
+Django Unchained
+Inglourious Basterds
+Kill Bill
+Reservoir Dogs
+Once Upon a Time in Hollywood
+The Hateful Eight
+No Country for Old Men
+There Will Be Blood
+The Big Lebowski
+Fargo
+The Grand Budapest Hotel
+Fantastic Mr. Fox
+The Social Network
+Gone Girl
+Zodiac
+The Girl with the Dragon Tattoo
+The Usual Suspects
+L.A. Confidential
+Heat
+Collateral
+Drive
+Nightcrawler
+Baby Driver
+Hot Fuzz
+Shaun of the Dead
+Scott Pilgrim vs. the World
+Mad Max: Fury Road
+Furiosa: A Mad Max Saga
+John Wick
+John Wick: Chapter 4
+Ballerina
+Top Gun
+Top Gun: Maverick
+Mission: Impossible
+Mission: Impossible - Fallout
+Mission: Impossible - The Final Reckoning
+Skyfall
+Casino Royale
+No Time to Die
+The Bourne Identity
+The Bourne Ultimatum
+Die Hard
+Speed
+Taken
+The Equalizer
+Fast & Furious
+Fast Five
+Fast X
+F1
+Rush
+Ford v Ferrari
+Rocky
+Creed
+Million Dollar Baby
+Toy Story
+Toy Story 3
+Finding Nemo
+Finding Dory
+Up
+WALL·E
+Ratatouille
+Inside Out
+Inside Out 2
+Coco
+Soul
+The Incredibles
+Monsters, Inc.
+Cars
+Brave
+Luca
+Turning Red
+Elemental
+The Lion King
+Aladdin
+Beauty and the Beast
+Frozen
+Frozen II
+Moana
+Moana 2
+Zootopia
+Zootopia 2
+Tangled
+Encanto
+Big Hero 6
+Shrek
+Shrek 2
+Kung Fu Panda
+How to Train Your Dragon
+Puss in Boots: The Last Wish
+Despicable Me
+Minions
+The Wild Robot
+Flow
+KPop Demon Hunters
+The Super Mario Bros. Movie
+A Minecraft Movie
+Wicked
+Wicked: For Good
+The Exorcist
+The Shining
+Psycho
+Hereditary
+Midsommar
+Get Out
+Us
+Nope
+The Conjuring
+Annabelle
+Insidious
+It
+A Quiet Place
+Smile
+Barbarian
+Weapons
+Sinners
+The Substance
+Nosferatu
+Longlegs
+Talk to Me
+Saw
+Scream
+Halloween
+The Blair Witch Project
+The Ring
+The Others
+The Sixth Sense
+Split
+Signs
+10 Cloverfield Lane
+The Lighthouse
+The Witch
+The Northman
+The Menu
+Knives Out
+Glass Onion
+Wake Up Dead Man
+Conclave
+Anora
+The Brutalist
+One Battle After Another
+Marty Supreme
+Hamnet
+Bugonia
+The Truman Show
+Eternal Sunshine of the Spotless Mind
+The Notebook
+Pride & Prejudice
+Little Women
+Lady Bird
+Call Me by Your Name
+Before Sunrise
+Past Lives
+Good Will Hunting
+Dead Poets Society
+A Beautiful Mind
+The Imitation Game
+The Theory of Everything
+Catch Me If You Can
+Cast Away
+The Terminal
+Home Alone
+Elf
+The Holiday
+Love Actually
+Die Hard 2
+It's a Wonderful Life
+Casablanca
+Citizen Kane
+12 Angry Men
+Vertigo
+Rear Window
+2001: A Space Odyssey
+A Clockwork Orange
+Full Metal Jacket
+Apocalypse Now
+Seven Samurai
+Rashomon
+Yojimbo
+Train to Busan
+The Handmaiden
+Memories of Murder
+Crouching Tiger, Hidden Dragon
+Ip Man
+The Raid
+Godzilla Minus One
+Godzilla vs. Kong
+King Kong
+Pacific Rim
+Transformers
+Pirates of the Caribbean: The Curse of the Black Pearl
+The Hunger Games
+The Maze Runner
+Divergent
+Twilight
+The Chronicles of Narnia: The Lion, the Witch and the Wardrobe
+Now You See Me
+The Hangover
+Superbad
+Mean Girls
+The Mask
+Jumanji
+Jumanji: Welcome to the Jungle
+Free Guy
+Red Notice
+Extraction
+Bird Box
+The Gray Man
+Don't Look Up
+Leave the World Behind
+Project Hail Mary
+The Odyssey
+Baahubali
+Baahubali: The Beginning
+Baahubali 2: The Conclusion
+RRR
+Kalki 2898 AD
+Salaar
+Pushpa: The Rise
+Pushpa 2: The Rule
+K.G.F: Chapter 1
+K.G.F: Chapter 2
+Kantara
+Kantara: Chapter 1
+Eega
+Magadheera
+Arjun Reddy
+Jersey
+Sita Ramam
+Hi Nanna
+Hanu-Man
+Devara
+Animal
+Kabir Singh
+3 Idiots
+PK
+Dangal
+Sultan
+Bajrangi Bhaijaan
+Pathaan
+Jawan
+Dunki
+Dhurandhar
+Chhaava
+Stree
+Stree 2
+Bhool Bhulaiyaa
+Munjya
+Tumbbad
+Andhadhun
+Drishyam
+Drishyam 2
+Gangs of Wasseypur
+Zindagi Na Milegi Dobara
+Dil Chahta Hai
+Rang De Basanti
+Lagaan
+Swades
+Chak De! India
+Taare Zameen Par
+Bhaag Milkha Bhaag
+Queen
+Tamasha
+Rockstar
+Yeh Jawaani Hai Deewani
+Barfi!
+Kahaani
+Article 15
+12th Fail
+Laapataa Ladies
+Sholay
+Dilwale Dulhania Le Jayenge
+Kuch Kuch Hota Hai
+Kabhi Khushi Kabhie Gham
+Hera Pheri
+Munna Bhai M.B.B.S.
+Vikram
+Kaithi
+Leo
+Master
+Coolie
+Jailer
+Enthiran
+Robot
+2.0
+Super Deluxe
+96
+Jai Bhim
+Soorarai Pottru
+Ponniyin Selvan: I
+Maharaja
+Manjummel Boys
+Premalu
+Aavesham
+Lokah Chapter 1: Chandra
+Kumbalangi Nights
+Bangalore Days
+Premam
+Minnal Murali
+Lucifer
+Breaking Bad
+Better Call Saul
+Game of Thrones
+House of the Dragon
+A Knight of the Seven Kingdoms
+The Rings of Power
+Stranger Things
+Wednesday
+Squid Game
+Money Heist
+Dark
+Black Mirror
+The Crown
+Narcos
+Peaky Blinders
+Sherlock
+Doctor Who
+The Office
+Friends
+How I Met Your Mother
+The Big Bang Theory
+Young Sheldon
+Brooklyn Nine-Nine
+Parks and Recreation
+Modern Family
+Seinfeld
+Community
+Ted Lasso
+Severance
+Silo
+Foundation
+Slow Horses
+Pluribus
+For All Mankind
+The Morning Show
+Shrinking
+The Studio
+Andor
+The Mandalorian
+Ahsoka
+Obi-Wan Kenobi
+Loki
+WandaVision
+Moon Knight
+Daredevil
+Daredevil: Born Again
+The Punisher
+Agatha All Along
+The Boys
+Gen V
+Invincible
+Reacher
+Fallout
+The Last of Us
+Chernobyl
+True Detective
+The Sopranos
+The Wire
+Mad Men
+Succession
+The White Lotus
+Euphoria
+Westworld
+Watchmen
+The Penguin
+Peacemaker
+The Bear
+Shōgun
+Adolescence
+Baby Reindeer
+The Queen's Gambit
+Mindhunter
+Ozark
+Bridgerton
+The Witcher
+One Piece
+Avatar: The Last Airbender
+The Legend of Korra
+Arcane
+Cyberpunk: Edgerunners
+Attack on Titan
+Death Note
+Naruto
+Naruto Shippūden
+Bleach
+Demon Slayer: Kimetsu no Yaiba
+Jujutsu Kaisen
+Fullmetal Alchemist: Brotherhood
+Hunter x Hunter
+My Hero Academia
+Chainsaw Man
+Spy x Family
+Solo Leveling
+Dandadan
+Vinland Saga
+Steins;Gate
+Cowboy Bebop
+Neon Genesis Evangelion
+Code Geass
+Tokyo Ghoul
+One-Punch Man
+Mob Psycho 100
+Haikyu!!
+Frieren: Beyond Journey's End
+Blue Lock
+Dragon Ball Z
+Dragon Ball Super
+Pokémon
+Rick and Morty
+The Simpsons
+Family Guy
+South Park
+BoJack Horseman
+Futurama
+Lost
+Prison Break
+House
+Grey's Anatomy
+Suits
+Dexter
+Dexter: Resurrection
+Homeland
+24
+The X-Files
+Supernatural
+The Vampire Diaries
+The Walking Dead
+Vikings
+The Blacklist
+Person of Interest
+Mr. Robot
+Fringe
+The 100
+The Flash
+Arrow
+Gotham
+Sense8
+Altered Carbon
+Love, Death & Robots
+3 Body Problem
+The Night Agent
+You
+Lupin
+Alice in Borderland
+All of Us Are Dead
+Kingdom
+Crash Landing on You
+Vincenzo
+Itaewon Class
+The Glory
+Extraordinary Attorney Woo
+Goblin
+Reply 1988
+When Life Gives You Tangerines
+Sacred Games
+Mirzapur
+The Family Man
+Panchayat
+Scam 1992: The Harshad Mehta Story
+Kota Factory
+Aspirants
+Paatal Lok
+Delhi Crime
+Special OPS
+Asur
+Farzi
+Made in Heaven
+Rocket Boys
+Gullak
+Heeramandi: The Diamond Bazaar
+Black Warrant
+Khauf
+The Railway Men
+TVF Pitchers

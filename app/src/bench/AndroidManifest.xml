@@ -1,0 +1,4 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Debug only: the local stand-in server speaks plain http -->
+    <application android:usesCleartextTraffic="true" />
+</manifest>

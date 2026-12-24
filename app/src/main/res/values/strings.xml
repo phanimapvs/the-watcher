@@ -1,0 +1,7 @@
+<resources>
+    <string name="app_name">The Watcher</string>
+    <string name="w_next_name">Up next</string>
+    <string name="w_next">Your next episode, how far you are, and a button to mark it watched</string>
+    <string name="w_tonight_name">For tonight</string>
+    <string name="w_tonight">Something from your list that fits the time you have</string>
+</resources>

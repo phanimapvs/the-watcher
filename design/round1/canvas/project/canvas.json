@@ -1,0 +1,94 @@
+{
+ "v": 3,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-24T14:45:00Z"
+ },
+ "title": "Movie tracker looks",
+ "launch": {
+  "view": "canvas"
+ },
+ "pages": [],
+ "boards": {
+  "Main.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "One-sheet: home",
+   "is_interactive": true
+  },
+  "OneSheet-Movie.dc.html": {
+   "x": 470,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "One-sheet: title page",
+   "is_interactive": true
+  },
+  "Ticket-Home.dc.html": {
+   "x": 1100,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Ticket stubs: home",
+   "is_interactive": true
+  },
+  "Ticket-Movie.dc.html": {
+   "x": 1570,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Ticket stubs: title page",
+   "is_interactive": true
+  },
+  "Palace-Home.dc.html": {
+   "x": 2200,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Picture palace: home",
+   "is_interactive": true
+  },
+  "Palace-Movie.dc.html": {
+   "x": 2670,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Picture palace: title page",
+   "is_interactive": true
+  }
+ },
+ "order": [
+  "Main.dc.html",
+  "OneSheet-Movie.dc.html",
+  "Ticket-Home.dc.html",
+  "Ticket-Movie.dc.html",
+  "Palace-Home.dc.html",
+  "Palace-Movie.dc.html"
+ ],
+ "notes": {
+  "t0": {
+   "x": 0,
+   "y": -260,
+   "text": "One-sheet",
+   "kind": "title1",
+   "maxW": 860
+  },
+  "t1": {
+   "x": 1100,
+   "y": -260,
+   "text": "Ticket stubs",
+   "kind": "title1",
+   "maxW": 860
+  },
+  "t2": {
+   "x": 2200,
+   "y": -260,
+   "text": "Picture palace",
+   "kind": "title1",
+   "maxW": 860
+  }
+ },
+ "designSystems": []
+}
