@@ -1,0 +1,22 @@
+<!doctype html><meta charset="utf-8"><style>
+@font-face{font-family:F;src:url(../../app/src/main/res/font/figtree_extrabold.ttf);font-weight:800}
+@font-face{font-family:F;src:url(../../app/src/main/res/font/figtree_medium.ttf);font-weight:500}
+html{background:transparent}*{box-sizing:border-box;margin:0}
+body{width:1600px;height:640px;overflow:hidden;position:relative;border-radius:36px;color:#fff;font-family:F;
+background:radial-gradient(900px 620px at 8% 0,#0B3F35,transparent 70%),radial-gradient(800px 500px at 60% 110%,#07302F,transparent 70%),#040706}
+.l{position:absolute;left:88px;top:112px;width:640px}
+svg.w{width:132px;height:112px;display:block;margin-left:-6px}
+h1{font-size:104px;line-height:1;letter-spacing:-3.5px;font-weight:800;margin-top:26px;white-space:nowrap}
+p{font-weight:500;font-size:31px;line-height:1.35;color:#A9B8B4;margin-top:22px;width:560px}
+.r{position:absolute;left:90px;bottom:64px;display:flex;align-items:flex-end;gap:9px}
+.r i{width:4px;height:20px;border-radius:2px;background:#2C3B37}.r i.b{height:34px}.r i.on{background:#23907C}
+.r i.now{width:12px;height:52px;border-radius:6px;background:#3DDCBF;box-shadow:0 0 34px #3DDCBF99;margin-bottom:-9px}
+.c{position:absolute;width:236px;height:354px;border-radius:30px;background-size:cover;background-position:center;box-shadow:0 30px 70px #000b,inset 0 0 0 1.5px #ffffff24}
+</style>
+<div class="l"><svg class="w" viewBox="10 12 80 66" fill="none"><path d="M19 38L34 72L50 46L66 72L81 38" stroke="#fff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><circle cx="50" cy="24" r="7.5" fill="#3DDCBF"/></svg>
+<h1>The Watcher</h1><p>Every film and series you watch, and what fits the time you have tonight.</p></div>
+<div class="r" id="r"></div><div id="c"></div>
+<script>
+r.innerHTML=[...Array(43)].map((_,i)=>`<i class="${i%7==0?'b ':''}${i<17?'on':i==17?'now':''}"></i>`).join('')
+c.innerHTML=[['pines',800,-104],['beacon',800,278],['crimson',1064,-28],['perigee',1064,354],['district',1328,-104],['meridian',1328,278]].map(([n,x,y])=>`<div class="c" style="left:${x}px;top:${y}px;background-image:url(../../design/close-to-original/j/${n}.jpg)"></div>`).join('')
+</script>
