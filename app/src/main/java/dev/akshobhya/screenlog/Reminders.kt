@@ -46,10 +46,10 @@ class Reminders : BroadcastReceiver() {
             }
         }
 
-        private fun show(app: App, r: Reminder) {
+        fun show(app: App, r: Reminder, channel: String = "plans", name: String = "Plans and releases") {
             val to = app.getSystemService(NotificationManager::class.java)
-            to.createNotificationChannel(NotificationChannel("plans", "Plans and releases", NotificationManager.IMPORTANCE_DEFAULT))
-            to.notify(r.id, Notification.Builder(app, "plans").setSmallIcon(R.drawable.ic_note).setColor(app.settings.theme.value.accent.toArgb()).setContentTitle(r.title).setContentText(r.text).setContentIntent(app.opens(r.go, r.id)).setAutoCancel(true).build())
+            to.createNotificationChannel(NotificationChannel(channel, name, NotificationManager.IMPORTANCE_DEFAULT))
+            to.notify(r.id, Notification.Builder(app, channel).setSmallIcon(R.drawable.ic_note).setColor(app.settings.theme.value.accent.toArgb()).setContentTitle(r.title).setContentText(r.text).setContentIntent(app.opens(r.go, r.id)).setAutoCancel(true).build())
         }
     }
 }

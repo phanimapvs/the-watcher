@@ -13,7 +13,9 @@ import coil3.request.allowRgb565
 import coil3.request.crossfade
 import dev.akshobhya.screenlog.data.Library
 import dev.akshobhya.screenlog.data.Repo
+import dev.akshobhya.screenlog.data.SEED
 import dev.akshobhya.screenlog.data.SafeDns
+import dev.akshobhya.screenlog.data.Seed
 import dev.akshobhya.screenlog.data.Photos
 import dev.akshobhya.screenlog.data.Settings
 import dev.akshobhya.screenlog.data.Tmdb
@@ -27,6 +29,8 @@ import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+import kotlinx.serialization.json.Json
 import okhttp3.HttpUrl.Companion.toHttpUrl
 import okhttp3.OkHttpClient
 import java.util.Locale
@@ -46,6 +50,8 @@ class App : Application(), SingletonImageLoader.Factory {
         super.onCreate()
         // Whenever a plan or something you follow changes, also from an undo.
         scope.launch { repo.lib.filterNotNull().map { listOf(it.plans, it.planned, it.follows) }.distinctUntilChanged().collect { Reminders.run(this@App) } }
+        scope.launch { if (settings.seeded < SEED) { withContext(Dispatchers.IO) { repo.seed(Json.decodeFromString<List<Seed>>(assets.open("universes.json").bufferedReader().readText())) }; settings.seeded = SEED } }
+        scope.launch { combine(repo.lib.filterNotNull(), settings.news) { l, on -> on && l.fans.values.any { it.notify } }.distinctUntilChanged().collect { PeopleCheck.plan(this@App, it) } }
         // Only when something a widget shows may have changed; without a widget this does nothing.
         scope.launch { combine(repo.lib.filterNotNull(), settings.theme, settings.evening, settings.dice) { l, _, _, _ -> l }.collectLatest { delay(300); Watching.draw(this@App, it) } }
     }

@@ -90,7 +90,7 @@ fun SettingsScreen(l: Lib) {
         Card(Modifier.padding(horizontal = 14.dp)) {
             Heading("About and credits", size = 18); val c = Modifier.padding(top = 10.dp)
             Txt("This application uses TMDB and the TMDB APIs but is not endorsed, certified, or otherwise approved by TMDB.", 14, c, Medium, p.dim, height = 20.sp)
-            Txt("Streaming information comes from JustWatch. The typeface is Figtree, under the SIL Open Font License.", 14, c, Medium, p.dim, height = 20.sp)
+            Txt("Streaming information comes from JustWatch. Built-in universes come from Wikidata, and the Star Wars story order from StarWars.com. The typeface is Figtree, under the SIL Open Font License.", 14, c, Medium, p.dim, height = 20.sp)
             Txt("Version ${BuildConfig.VERSION_NAME}. Everything you save stays on this phone.", 14, c, Medium, p.dim, height = 20.sp)
         }
     }

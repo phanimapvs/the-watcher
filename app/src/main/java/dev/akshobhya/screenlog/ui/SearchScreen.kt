@@ -39,7 +39,7 @@ class SearchState {
     var answer by mutableStateOf<SearchAnswer?>(null)
     var problem by mutableStateOf<TmdbProblem?>(null)
     var busy by mutableStateOf(false)
-    var person by mutableStateOf<Person?>(null)
+    var job by mutableStateOf<String?>(null)
     var done = ""
 }
 
@@ -52,7 +52,7 @@ fun SearchScreen(l: Lib, s: SearchState) {
     LaunchedEffect(s.text, again) {
         val q = s.text.trim()
         if (q == s.done && s.problem == null) return@LaunchedEffect
-        s.person = null
+        s.job = null
         if (q.length < 2) { s.answer = null; s.problem = null; s.busy = false; s.done = q; return@LaunchedEffect }
         delay(350) // waits for you to stop typing
         s.busy = true
@@ -72,7 +72,7 @@ fun SearchScreen(l: Lib, s: SearchState) {
                 if (s.text.isNotEmpty()) IconBtn(Ico.Close, "Clear") { s.text = "" }
             }
         }
-        val person = s.person; val a = s.answer
+        val a = s.answer
         val problem = s.problem
         when {
             problem != null -> item {
@@ -80,6 +80,11 @@ fun SearchScreen(l: Lib, s: SearchState) {
                 Nothing(if (fix) "One thing missing" else "No luck", problem.message!!, if (fix) "Open Settings" else "Try again", Modifier.padding(top = 60.dp)) { if (fix) ui.go("settings") else again++ }
             }
             a == null -> {
+                item(key = "more") {
+                    Column(Modifier.padding(14.dp, 10.dp), Arrangement.spacedBy(10.dp)) {
+                        Line(Ico.Orbit, "Universes and film series", "") { ui.go("universes") }; Line(Ico.User, "People you follow", if (l.fans.isEmpty()) "" else "${l.fans.size}") { ui.go("people") }
+                    }
+                }
                 if (l.recents.isNotEmpty()) item(key = "recents") {
                     Row(Modifier.fillMaxWidth().padding(20.dp, 16.dp, 8.dp, 6.dp), verticalAlignment = Alignment.CenterVertically) {
                         Heading("Your last searches", Modifier.weight(1f))
@@ -91,21 +96,20 @@ fun SearchScreen(l: Lib, s: SearchState) {
             else -> {
                 item(key = "kinds") {
                     LazyRow(Modifier.padding(top = 6.dp), contentPadding = PaddingValues(horizontal = 14.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        items(listOf("Everything", "Movies", "Series", "People").withIndex().toList()) { (i, t) -> Chip(t, s.kind == i) { s.kind = i; s.person = null } }
+                        items(listOf("Everything", "Movies", "Series", "People").withIndex().toList()) { (i, t) -> Chip(t, s.kind == i) { s.kind = i; s.job = null } }
                     }
                 }
-                val from = person?.let { it.name to "with" } ?: a.correctedTo?.let { it to "Showing results for" }
-                if (from != null) item(key = "for") {
-                    Row(Modifier.padding(20.dp, 14.dp, 20.dp, 12.dp), Arrangement.spacedBy(5.dp)) { Txt(if (person != null) "Films and series with" else from.second, 15, color = p.dim); Txt(from.first, 15, weight = Heavy, lines = 1) }
-                }
+                a.correctedTo?.let { to -> item(key = "for") { Row(Modifier.padding(20.dp, 14.dp, 20.dp, 12.dp), Arrangement.spacedBy(5.dp)) { Txt("Showing results for", 15, color = p.dim); Txt(to, 15, weight = Heavy, lines = 1) } } }
+                val jobs = a.found.people.map { it.dept }.filter { it.isNotEmpty() }.distinct()
+                if (s.kind == 3 && jobs.size > 1) item(key = "jobs") { Rail { items(jobs) { j -> Chip(roleOf(j)?.label ?: j, s.job == j) { s.job = if (s.job == j) null else j } } } }
                 val titles = a.found.titles.filter { when (s.kind) { 1 -> it.isFilm; 2 -> !it.isFilm; 3 -> false; else -> true } }
-                val people = if (person == null && (s.kind == 0 || s.kind == 3)) a.found.people.take(if (s.kind == 0) 2 else 20) else emptyList()
+                val people = if (s.kind == 0 || s.kind == 3) a.found.people.filter { s.job == null || it.dept == s.job }.take(if (s.kind == 0) 2 else 20) else emptyList()
                 if (titles.isEmpty() && people.isEmpty()) item { Nothing("Nothing found", "Check the spelling, or try a shorter part of the title.", modifier = Modifier.padding(top = 40.dp)) }
                 items(titles, key = { it.key }) { Result(it, l) }
                 items(people, key = { "p${it.id}" }) { who ->
                     PersonRow(who) {
                         focus.clearFocus()
-                        ui.scope.launch { try { val c = ui.repo.creditsOf(who.id); s.kind = 0; s.answer = SearchAnswer(Found(c, emptyList()), null); s.person = who; s.problem = null } catch (e: TmdbProblem) { s.problem = e } }
+                        ui.scope.launch { ui.repo.meet(who); ui.go("person/${who.id}") }
                     }
                 }
             }
@@ -116,7 +120,7 @@ fun SearchScreen(l: Lib, s: SearchState) {
 @Composable
 private fun Result(found: Title, l: Lib) {
     val ui = LocalUi.current; val p = pal; val focus = LocalFocusManager.current
-    val t = l.titles[found.key] ?: found
+    val t = l.titles[found.key]?.let { if (it.fetchedAt == 0L && it.poster == null) found.copy(listedAt = it.listedAt) else it } ?: found
     val seen = l.seen[t.key] != null; val listed = t.listedAt != null
     val score = l.score(t.key); val match = remember(l, t) { l.taste.match(t) }
     Column(Modifier.padding(horizontal = 20.dp)) {
@@ -153,7 +157,7 @@ private fun PersonRow(who: Person, open: () -> Unit) {
         Box(Modifier.size(80.dp).padding(8.dp).clip(CircleShape).background(p.deep), Alignment.Center) {
             if (who.photo == null) Icon(Ico.User, p.accent) else AsyncImage(BuildConfig.IMG + "w185" + who.photo, null, Modifier.fillMaxSize(), contentScale = ContentScale.Crop)
         }
-        Column(Modifier.weight(1f)) { Txt(who.name, 17); if (who.knownFor.isNotEmpty()) Txt("Known for ${who.knownFor}", 14, Modifier.padding(top = 5.dp), Medium, p.dim, 2) }
+        Column(Modifier.weight(1f)) { Txt(who.name, 17); if (who.dept.isNotEmpty()) Txt(roleOf(who.dept)?.label ?: who.dept, 14, Modifier.padding(top = 4.dp), color = p.accent); if (who.knownFor.isNotEmpty()) Txt("Known for ${who.knownFor}", 14, Modifier.padding(top = 5.dp), Medium, p.dim, 2) }
         Icon(Ico.Go, p.dim)
     }
 }

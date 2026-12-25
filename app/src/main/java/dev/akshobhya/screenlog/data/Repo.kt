@@ -19,7 +19,9 @@ import java.io.File
 import java.time.LocalDate
 
 /** Statuses, places in films, collections and plans. */
-class Extras(val tracks: List<Track> = emptyList(), val sittings: List<Sitting> = emptyList(), val shelves: List<Shelf> = emptyList(), val items: List<ShelfItem> = emptyList(), val plans: List<Plan> = emptyList(), val planned: List<PlanItem> = emptyList(), val follows: List<Follow> = emptyList())
+class Extras(val tracks: List<Track> = emptyList(), val sittings: List<Sitting> = emptyList(), val shelves: List<Shelf> = emptyList(), val items: List<ShelfItem> = emptyList(), val plans: List<Plan> = emptyList(), val planned: List<PlanItem> = emptyList(), val follows: List<Follow> = emptyList(), val cast: Cast = Cast())
+/** People and universes. */
+class Cast(val artists: List<Artist> = emptyList(), val credits: List<Credit> = emptyList(), val fans: List<Fan> = emptyList(), val universes: List<Universe> = emptyList(), val items: List<UniverseItem> = emptyList())
 
 /** Everything saved, in memory. shortcut: rebuilt on every change, fine for thousands of viewings; page it past ~50,000. */
 @Immutable
@@ -38,6 +40,15 @@ class Lib(titles: List<Title>, episodes: List<Episode>, val viewings: List<Viewi
     val plans = extras.plans
     val planned = extras.planned.groupBy { it.plan }
     val follows = extras.follows.associateBy { it.title }
+
+    val artists = extras.cast.artists.associateBy { it.id }
+    val creditsOf = extras.cast.credits.groupBy { it.person }
+    val creditsOn = extras.cast.credits.groupBy { it.title }
+    val fans = extras.cast.fans.associateBy { it.person }
+    val universes = extras.cast.universes.associateBy { it.id }
+    val inUniverse = extras.cast.items.groupBy { it.universe }
+    /** A title can be part of several. */
+    val universesOf = extras.cast.items.groupBy({ it.title }, { it.universe })
 
     val tracks = extras.tracks.associateBy { it.title }
     val sittings = extras.sittings.groupBy { it.title }
@@ -75,7 +86,7 @@ data class SearchAnswer(val found: Found, val correctedTo: String?)
 
 class Repo(private val dao: LibraryDao, private val tmdb: Tmdb, private val builtIn: () -> List<String>, scope: CoroutineScope, private val radarFile: File) {
     val lib: StateFlow<Lib?> = combine(
-        dao.titles(), dao.episodes(), dao.viewings(), combine(dao.ratings(), dao.recents(), ::Pair), combine(dao.tracks(), dao.sittings(), dao.shelves(), dao.shelfItems(), combine(dao.plans(), dao.planItems(), dao.follows(), ::Triple)) { a, b, c, d, (p, i, f) -> Extras(a, b, c, d, p, i, f) },
+        dao.titles(), dao.episodes(), dao.viewings(), combine(dao.ratings(), dao.recents(), ::Pair), combine(dao.tracks(), dao.sittings(), dao.shelves(), dao.shelfItems(), combine(combine(dao.plans(), dao.planItems(), dao.follows(), ::Triple), combine(dao.artists(), dao.credits(), dao.fans(), dao.universes(), dao.universeItems(), ::Cast), ::Pair)) { a, b, c, d, (x, cast) -> val (p, i, f) = x; Extras(a, b, c, d, p, i, f, cast) },
     ) { t, e, v, (r, last), x -> Lib(t, e, v, r, last, x) }
         .flowOn(Dispatchers.Default).stateIn(scope, SharingStarted.WhileSubscribed(5_000), null)
 
@@ -106,18 +117,76 @@ class Repo(private val dao: LibraryDao, private val tmdb: Tmdb, private val buil
         }.also { ideas = it; ideasAt = System.currentTimeMillis() }
     }
 
-    suspend fun creditsOf(person: Int) = tmdb.creditsOf(person)
+    /** Loads someone's page and filmography, unless that was done in the last three days. */
+    suspend fun loadPerson(id: Int) {
+        if (System.currentTimeMillis() - (dao.artist(id)?.fetchedAt ?: 0) < 3 * DAY) return
+        dao.saveFilmography(tmdb.person(id))
+    }
+    /** So a page can open at once with what a search result already told. */
+    suspend fun meet(p: Person) = dao.saveCrew(listOf(Artist(p.id, p.name, p.photo, p.dept)), emptyList())
+
+    suspend fun followPerson(id: Int) = dao.saveFan(Fan(id, System.currentTimeMillis(), checked = dao.artist(id)?.fetchedAt ?: 0))
+    suspend fun saveFan(f: Fan) = dao.saveFan(f)
+    suspend fun unfollowPerson(id: Int) = dao.dropFan(id)
+    /** Filmographies of people you follow that have never been loaded, such as after bringing in a copy. */
+    suspend fun meetFans(fans: Collection<Fan>) = fans.filter { it.checked == 0L }.take(10).forEach { look(it, emptySet(), LocalDate.now()) }
+
+    /** Looks for new projects of people you follow: each at most once in three days, ten at a time. What it finds is on record afterwards, so nothing is news twice. */
+    suspend fun checkPeople(today: LocalDate): List<News> {
+        val due = dao.fans().first().filter { System.currentTimeMillis() - it.checked > 3 * DAY }.sortedBy { it.checked }.take(10)
+        // Known before this round, so two people on the same new film make one piece of news.
+        val found = LinkedHashMap<String, News>(); val known = dao.fansTitles().toSet()
+        for (f in due) {
+            val new = try { look(f, known, today) } catch (_: TmdbProblem) { break }
+            if (f.notify) new.second.forEach { t -> found[t.key] = News(t, found[t.key]?.who.orEmpty() + new.first) }
+        }
+        return found.values.toList()
+    }
+
+    private suspend fun look(f: Fan, known: Set<String>, today: LocalDate): Pair<String, List<Title>> {
+        val now = tmdb.person(f.person)
+        val fan = dao.fan(f.person) ?: return now.artist.name to emptyList()
+        dao.saveFilmography(now); dao.saveFan(fan.copy(checked = System.currentTimeMillis()))
+        return now.artist.name to if (f.checked == 0L) emptyList() else news(known, now, today)
+    }
+
+    /** Puts the built-in universes in the library. Their titles stay out of yours until you watch or save them. */
+    suspend fun seed(list: List<Seed>) = list.forEach { s ->
+        dao.updateUniverse(Universe(s.id, s.name, s.category, s.about, source = From.Wikidata, storyBy = s.storyBy), s.titles.map { Title(it.key, it.name, it.released) }, s.titles.map { UniverseItem(s.id, it.key, From.Wikidata, story = it.story) })
+    }
+
+    /** Loads pictures, dates and cast. A TMDB collection is asked for again after a week, and so are titles that aren't out yet. */
+    suspend fun loadUniverse(id: String) {
+        val now = System.currentTimeMillis()
+        val u = dao.universe(id) ?: return
+        dao.saveUniverse(u.copy(opened = now))
+        if (now - u.fetchedAt < 7 * DAY) return
+        if (u.source == From.Tmdb) { val c = tmdb.collection(id.drop(1).toInt()); dao.updateUniverse(c.first.copy(fetchedAt = u.fetchedAt), c.second, c.second.map { UniverseItem(id, it.key, From.Tmdb, Relation.Other) }) }
+        val today = LocalDate.now()
+        val need = dao.itemsOf(id).mapNotNull { dao.title(it.title) }.filter { it.fetchedAt == 0L && (u.fetchedAt == 0L || it.poster == null || it.due(today) != Due.Out) }
+        // A few at a time, so TMDB isn't flooded. A title TMDB no longer has doesn't stop the rest.
+        need.chunked(6).forEach { some ->
+            coroutineScope { some.map { async { try { tmdb.glance(it.key) } catch (_: TmdbProblem.Server) { null } } }.mapNotNull { it.await() } }.forEach { p -> dao.saveLight(p.title); dao.saveCrew(p.people, p.credits) }
+        }
+        dao.universe(id)?.let { dao.saveUniverse(it.copy(fetchedAt = now)) }
+    }
+    suspend fun findUniverses(text: String) = tmdb.collections(text)
+    suspend fun saveUniverse(u: Universe) = dao.saveUniverse(u)
+    suspend fun saveUniverseItems(items: List<UniverseItem>) = dao.saveItems(items)
+    suspend fun putIn(universe: String, t: Title, on: Boolean) { remember(t); if (on) dao.saveItems(listOf(UniverseItem(universe, t.key))) else dao.dropItem(universe, t.key) }
+    suspend fun deleteUniverse(u: Universe): suspend () -> Unit { val items = dao.itemsOf(u.id); dao.deleteUniverse(u.id); return { dao.putUniverse(u, items) } }
 
     /** Saves a search result so its page can open at once, without losing what is already known. */
-    suspend fun remember(t: Title) { if (dao.title(t.key) == null) dao.save(t) }
+    suspend fun remember(t: Title) = dao.saveLight(t)
 
     /** Loads the full page, unless it was loaded in the last three days. */
     suspend fun refresh(key: String) {
         val old = dao.title(key)
-        if (old != null && System.currentTimeMillis() - old.fetchedAt < 3 * 86_400_000L) return
+        // Pages saved before the app kept people load once more.
+        if (old != null && System.currentTimeMillis() - old.fetchedAt < 3 * 86_400_000L && dao.creditsOn(key) > 0) return
         val page = tmdb.open(key)
         if (page.episodes.isNotEmpty()) dao.saveEpisodes(key, page.episodes)
-        dao.save(page.title.copy(listedAt = dao.title(key)?.listedAt))
+        dao.save(page.title.copy(listedAt = dao.title(key)?.listedAt)); dao.saveCrew(page.people, page.credits)
         // Films marked before their length was known.
         if (page.title.isFilm && page.title.minutes != null) dao.fillMinutes(key, page.title.minutes)
     }
@@ -133,6 +202,7 @@ class Repo(private val dao: LibraryDao, private val tmdb: Tmdb, private val buil
         dao.forget(old)
         l.follows.values.filter { System.currentTimeMillis() - it.checked > 86_400_000L }.sortedBy { it.checked }.take(10).forEach { try { check(it) } catch (_: TmdbProblem) { return } }
         l.library.filter { it.fetchedAt < old }.sortedByDescending { it.listedAt }.take(10).forEach { try { refresh(it.key) } catch (_: TmdbProblem) { return } }
+        l.universes.values.firstOrNull { it.fetchedAt in 1 until old }?.let { u -> dao.saveUniverse(u.copy(fetchedAt = 0)); try { loadUniverse(u.id) } catch (_: TmdbProblem) { return } }
     }
 
     /** Watching a film takes it off To watch. Null if it was already marked. */
@@ -202,8 +272,10 @@ class Repo(private val dao: LibraryDao, private val tmdb: Tmdb, private val buil
     /** Everything of yours, straight from the database. Titles you only looked at stay out. */
     suspend fun copy(l: Lib, choices: Choices): Copy {
         val items = dao.shelfItems().first(); val plans = dao.plans().first(); val planned = dao.planItems().first(); val follows = dao.follows().first(); val views = dao.viewings().first(); val ratings = dao.ratings().first()
-        val mine = (l.library.map { it.key } + planned.map { it.title } + follows.map { it.title } + views.map { it.title } + ratings.map { it.title }).toSet()
-        return Copy(at = System.currentTimeMillis(), titles = dao.titles().first().filter { it.key in mine }, episodes = dao.episodes().first().filter { it.show in mine }, viewings = views, ratings = ratings, tracks = dao.tracks().first(), sittings = dao.sittings().first(), shelves = dao.shelves().first(), items = items, plans = plans, planned = planned, follows = follows, choices = choices)
+        val mine = (l.library.map { it.key } + planned.map { it.title } + follows.map { it.title } + views.map { it.title } + ratings.map { it.title } + l.keptUniverses().flatMap { u -> l.inUniverse[u.id].orEmpty().map { it.title } }).toSet()
+        val fans = dao.fans().first()
+        return Copy(at = System.currentTimeMillis(), titles = dao.titles().first().filter { it.key in mine }, episodes = dao.episodes().first().filter { it.show in mine }, viewings = views, ratings = ratings, tracks = dao.tracks().first(), sittings = dao.sittings().first(), shelves = dao.shelves().first(), items = items, plans = plans, planned = planned, follows = follows, choices = choices,
+            people = fans.mapNotNull { dao.artist(it.person) }, fans = fans, universes = l.keptUniverses(), members = l.keptUniverses().flatMap { l.inUniverse[it.id].orEmpty() })
     }
 
     /** Finds a title from a spreadsheet: in your library, or else by asking TMDB. Null when nothing has that name and year. */

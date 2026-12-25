@@ -28,11 +28,12 @@ sealed class TmdbProblem(message: String) : Exception(message) {
     class BadKey : TmdbProblem("TMDB didn't accept your key. Check it in Settings")
     class Offline : TmdbProblem("Can't reach TMDB. Check your connection and try again")
     class Server : TmdbProblem("TMDB is having trouble. Try again in a minute")
+    class Busy : TmdbProblem("TMDB asked for a short pause. Try again in a minute")
 }
 
-data class Person(val id: Int, val name: String, val photo: String?, val knownFor: String)
+data class Person(val id: Int, val name: String, val photo: String?, val knownFor: String, /** TMDB's department. */ val dept: String = "")
 data class Found(val titles: List<Title>, val people: List<Person>)
-data class Page(val title: Title, val episodes: List<Episode>)
+data class Page(val title: Title, val episodes: List<Episode>, val people: List<Artist> = emptyList(), val credits: List<Credit> = emptyList())
 
 @Serializable private data class Hits(val results: List<Hit> = emptyList())
 @Serializable private data class Credits(val cast: List<Hit> = emptyList(), val crew: List<Hit> = emptyList())
@@ -50,8 +51,14 @@ data class Page(val title: Title, val episodes: List<Episode>)
     val overview: String? = null,
     val popularity: Double = 0.0,
     @SerialName("known_for") val knownFor: List<Hit> = emptyList(),
+    @SerialName("known_for_department") val dept: String? = null,
+    @SerialName("original_language") val language: String? = null,
+    val job: String? = null,
+    val character: String? = null,
 )
-@Serializable private data class Named(val name: String = "", val job: String? = null)
+@Serializable private data class PersonIn(val id: Int, val name: String = "", val biography: String? = null, @SerialName("profile_path") val photo: String? = null, @SerialName("known_for_department") val dept: String? = null, @SerialName("combined_credits") val credits: Credits = Credits())
+@Serializable private data class CollectionIn(val id: Int, val name: String = "", val overview: String? = null, @SerialName("poster_path") val poster: String? = null, @SerialName("backdrop_path") val backdrop: String? = null, val parts: List<Hit> = emptyList())
+@Serializable private data class Named(val name: String = "", val job: String? = null, val id: Int = 0, val character: String? = null, @SerialName("profile_path") val photo: String? = null, @SerialName("known_for_department") val dept: String? = null)
 @Serializable private data class People(val cast: List<Named> = emptyList(), val crew: List<Named> = emptyList())
 @Serializable private data class Offer(@SerialName("provider_name") val name: String)
 @Serializable private data class Offers(val flatrate: List<Offer> = emptyList(), val free: List<Offer> = emptyList())
@@ -73,6 +80,8 @@ data class Page(val title: Title, val episodes: List<Episode>)
     val genres: List<Named> = emptyList(),
     val overview: String? = null,
     val credits: People = People(),
+    @SerialName("belongs_to_collection") val collection: CollectionIn? = null,
+    @SerialName("original_language") val language: String? = null,
     @SerialName("created_by") val createdBy: List<Named> = emptyList(),
     val seasons: List<SeasonRef> = emptyList(),
     @SerialName("vote_average") val vote: Double = 0.0,
@@ -119,6 +128,7 @@ class Tmdb(
                 when {
                     r.isSuccessful -> r.body.string()
                     r.code == 401 -> throw TmdbProblem.BadKey()
+                    r.code == 429 -> throw TmdbProblem.Busy()
                     else -> throw TmdbProblem.Server()
                 }
             }
@@ -132,10 +142,41 @@ class Tmdb(
 
     suspend fun search(text: String): Found = sort(read<Hits>(get("search/multi", "query" to text, "include_adult" to "false")).results)
 
-    suspend fun creditsOf(person: Int): List<Title> {
-        val c = read<Credits>(get("person/$person/combined_credits"))
-        return sort((c.cast + c.crew).distinctBy { it.type to it.id }.sortedByDescending { it.popularity }.take(60)).titles
+    /** Someone's page with everything they worked on, in one request. Talk shows and news, where people appear as themselves, stay out. */
+    suspend fun person(id: Int): Filmography {
+        val p = read<PersonIn>(get("person/$id", "append_to_response" to "combined_credits"))
+        val cast = p.credits.cast.filter { h -> h.genres.none { it == 10763 || it == 10767 } }.mapNotNull { h -> title(h)?.let { it to Credit(id, it.key, Role.Actor, part = h.character.orEmpty().trim()) } }
+        val crew = p.credits.crew.mapNotNull { h -> val r = roleOf(h.job.orEmpty(), h.language) ?: return@mapNotNull null; title(h)?.let { it to Credit(id, it.key, r, h.job.orEmpty()) } }
+        val all = cast + crew
+        return Filmography(Artist(id, p.name, p.photo, p.dept.orEmpty(), p.biography.orEmpty().trim(), now()), all.map { it.first }.distinctBy { it.key }, join(all.map { it.second }))
     }
+
+    /** One row for each role, also when TMDB lists two jobs or two parts. */
+    private fun join(list: List<Credit>) = list.groupBy { Triple(it.person, it.title, it.role) }.values.map { c ->
+        c[0].copy(job = c.map { it.job }.filter { it.isNotEmpty() }.distinct().joinToString(", "), part = c.map { it.part }.filter { it.isNotEmpty() }.distinct().joinToString(" / "), place = c.minOf { it.place })
+    }
+
+    /** Who made it, and the first ten of the cast. */
+    private fun crew(key: String, d: Detail): Pair<List<Artist>, List<Credit>> {
+        val made = d.createdBy.map { it.copy(job = "Creator") } + d.credits.crew
+        val all = d.credits.cast.take(10).mapIndexed { i, n -> n to Credit(n.id, key, Role.Actor, part = n.character.orEmpty().trim(), place = i) } +
+            made.mapIndexedNotNull { i, n -> roleOf(n.job.orEmpty(), d.language)?.let { n to Credit(n.id, key, it, n.job.orEmpty(), place = i) } }
+        val real = all.filter { it.first.id > 0 && it.first.name.isNotBlank() }
+        return real.map { (n, _) -> Artist(n.id, n.name, n.photo, n.dept.orEmpty()) }.distinctBy { it.id } to join(real.map { it.second })
+    }
+
+    /** Pictures, date and people of a title, without the details its own page loads. */
+    suspend fun glance(key: String): Page {
+        val film = key[0] == 'm'; val d = read<Detail>(get((if (film) "movie/" else "tv/") + key.drop(1), "append_to_response" to "credits")); val (people, credits) = crew(key, d)
+        return Page(Title(key, (d.title ?: d.name).orEmpty(), (d.released ?: d.firstAired).orNull(), d.poster, d.backdrop, genres = d.genres.joinToString("|") { it.name }, overview = d.overview.orEmpty(), collection = d.collection?.id, collectionName = d.collection?.name.orEmpty()), emptyList(), people, credits)
+    }
+
+    /** A film series and the films in it. */
+    suspend fun collection(id: Int): Pair<Universe, List<Title>> {
+        val c = read<CollectionIn>(get("collection/$id"))
+        return Universe("c$id", c.name, "Film series", c.overview.orEmpty(), c.poster, c.backdrop, From.Tmdb) to c.parts.mapNotNull { title(it.copy(type = "movie"))?.copy(collection = id, collectionName = c.name) }
+    }
+    suspend fun collections(text: String): List<Universe> = read<Hits>(get("search/collection", "query" to text, "include_adult" to "false")).results.mapNotNull { h -> h.name.orNull()?.let { Universe("c${h.id}", it, "Film series", h.overview.orEmpty(), h.poster, h.backdrop, From.Tmdb) } }
 
     suspend fun popular(): List<String> =
         listOf("movie/popular", "tv/popular", "trending/all/week").flatMap { read<Hits>(get(it)).results }.mapNotNull { it.title ?: it.name }
@@ -181,7 +222,7 @@ class Tmdb(
 
     private fun sort(hits: List<Hit>) = Found(
         hits.mapNotNull(::title),
-        hits.filter { it.type == "person" }.map { p -> Person(p.id, p.name.orEmpty(), p.photo, p.knownFor.mapNotNull { it.title ?: it.name }.take(2).joinToString(", ")) },
+        hits.filter { it.type == "person" }.map { p -> Person(p.id, p.name.orEmpty(), p.photo, p.knownFor.mapNotNull { it.title ?: it.name }.take(2).joinToString(", "), p.dept.orEmpty()) },
     )
 
     private fun title(h: Hit): Title? {
@@ -207,6 +248,7 @@ class Tmdb(
             watchOn = services(d.offers.results[region()]),
             fetchedAt = now(), vote = d.vote.takeIf { d.votes >= 50 },
             seasons = d.seasons.filter { it.number > 0 && !it.name.isNullOrBlank() && !it.name.trim().equals("Season ${it.number}", ignoreCase = true) }.joinToString("\n") { "${it.number} ${it.name!!.trim()}" },
+            collection = d.collection?.id, collectionName = d.collection?.name.orEmpty(),
         )
         // TMDB adds up to 20 extra parts to one answer, so a whole series is usually two requests.
         val episodes = if (film) emptyList() else d.seasons.map { it.number }.filter { it > 0 }.chunked(20).flatMap { numbers ->
@@ -214,7 +256,8 @@ class Tmdb(
             numbers.mapNotNull { parts["season/$it"] }.flatMap { json.decodeFromJsonElement<Season>(it).episodes }
         }.map { Episode(key, it.season, it.number, it.name.orNull() ?: "Episode ${it.number}", it.runtime?.takeIf { m -> m > 0 } ?: title.minutes, it.aired.orNull(), it.overview.orEmpty(), it.still.orNull()) }
             .distinctBy { it.season to it.number }
-        return Page(title, episodes)
+        val (people, credits) = crew(key, d)
+        return Page(title, episodes, people, credits)
     }
 }
 

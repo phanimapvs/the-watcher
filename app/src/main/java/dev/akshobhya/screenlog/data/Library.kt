@@ -42,6 +42,9 @@ data class Title(
     @ColumnInfo(defaultValue = "") val seasons: String = "",
     /** What TMDB's visitors give it, once 50 of them have voted. */
     val vote: Double? = null,
+    /** TMDB's number and name for the film series it's part of. */
+    val collection: Int? = null,
+    @ColumnInfo(defaultValue = "") val collectionName: String = "",
 ) {
     fun seasonName(n: Int) = "Season $n" + (seasons.lineSequence().firstOrNull { it.startsWith("$n ") }?.let { ", " + it.substringAfter(' ') } ?: "")
     val isFilm get() = key[0] == 'm'
@@ -142,10 +145,62 @@ abstract class LibraryDao {
 
     @Query("SELECT * FROM Title WHERE `key` = :key") abstract suspend fun title(key: String): Title?
     @Upsert abstract suspend fun save(title: Title)
+    /** For titles known only from a list. Never replaces a full page, and keeps your list. */
+    @Transaction open suspend fun saveLight(t: Title) {
+        val old = title(t.key)
+        if (old == null) save(t) else if (old.fetchedAt == 0L) save(t.copy(listedAt = old.listedAt, poster = t.poster ?: old.poster, backdrop = t.backdrop ?: old.backdrop, genres = t.genres.ifEmpty { old.genres }, overview = t.overview.ifEmpty { old.overview }, collection = t.collection ?: old.collection, collectionName = t.collectionName.ifEmpty { old.collectionName }))
+    }
     @Upsert abstract suspend fun saveRating(rating: Rating)
     @Upsert abstract suspend fun saveRecent(recent: Recent)
     @Query("DELETE FROM Recent") abstract suspend fun clearRecents()
     @Query("UPDATE Title SET listedAt = :at WHERE `key` = :key") abstract suspend fun list(key: String, at: Long?)
+
+    @Query("SELECT * FROM Artist") abstract fun artists(): Flow<List<Artist>>
+    @Query("SELECT * FROM Credit") abstract fun credits(): Flow<List<Credit>>
+    @Query("SELECT * FROM Fan") abstract fun fans(): Flow<List<Fan>>
+    @Query("SELECT * FROM Artist WHERE id = :id") abstract suspend fun artist(id: Int): Artist?
+    @Upsert abstract suspend fun saveArtist(a: Artist)
+    @Query("SELECT * FROM Fan WHERE person = :person") abstract suspend fun fan(person: Int): Fan?
+    @Upsert abstract suspend fun saveFan(f: Fan)
+    @Query("DELETE FROM Fan WHERE person = :person") abstract suspend fun dropFan(person: Int)
+    @Query("SELECT COUNT(*) FROM Credit WHERE title = :title") abstract suspend fun creditsOn(title: String): Int
+    @Query("SELECT DISTINCT title FROM Credit WHERE person IN (SELECT person FROM Fan)") abstract suspend fun fansTitles(): List<String>
+    @Query("SELECT * FROM Credit WHERE person = :person") protected abstract suspend fun creditsOf(person: Int): List<Credit>
+    @Query("DELETE FROM Credit WHERE person = :person") protected abstract suspend fun dropCredits(person: Int)
+    @Upsert protected abstract suspend fun addCredits(list: List<Credit>)
+
+    /** The people on a title. Someone's own page, when it's loaded, knows more than this. */
+    @Transaction open suspend fun saveCrew(people: List<Artist>, credits: List<Credit>) {
+        people.forEach { a -> val old = artist(a.id); if (old == null || old.fetchedAt == 0L) saveArtist(a.copy(dept = old?.dept.orEmpty().ifEmpty { a.dept }, about = old?.about.orEmpty())) }
+        addCredits(credits)
+    }
+
+    @Transaction open suspend fun saveFilmography(f: Filmography) {
+        val places = creditsOf(f.artist.id).associate { (it.title to it.role) to it.place }
+        f.titles.forEach { saveLight(it) }; saveArtist(f.artist); dropCredits(f.artist.id)
+        addCredits(f.credits.map { it.copy(place = places[it.title to it.role] ?: it.place) })
+    }
+
+    @Query("SELECT * FROM Universe") abstract fun universes(): Flow<List<Universe>>
+    @Query("SELECT * FROM UniverseItem") abstract fun universeItems(): Flow<List<UniverseItem>>
+    @Query("SELECT * FROM Universe WHERE id = :id") abstract suspend fun universe(id: String): Universe?
+    @Query("SELECT * FROM UniverseItem WHERE universe = :id") abstract suspend fun itemsOf(id: String): List<UniverseItem>
+    @Upsert abstract suspend fun saveUniverse(u: Universe)
+    @Upsert abstract suspend fun saveItems(items: List<UniverseItem>)
+    @Query("DELETE FROM UniverseItem WHERE universe = :id AND title = :title") abstract suspend fun dropItem(id: String, title: String)
+    @Query("DELETE FROM UniverseItem WHERE universe = :id") protected abstract suspend fun dropItemsOf(id: String)
+    @Query("DELETE FROM Universe WHERE id = :id") protected abstract suspend fun dropUniverse(id: String)
+    @Transaction open suspend fun deleteUniverse(id: String) { dropItemsOf(id); dropUniverse(id) }
+    @Transaction open suspend fun putUniverse(u: Universe, items: List<UniverseItem>) { saveUniverse(u); saveItems(items) }
+
+    /** What a source lists now. Titles you added, your order and whether you follow it stay. */
+    @Transaction open suspend fun updateUniverse(u: Universe, titles: List<Title>, items: List<UniverseItem>) {
+        val was = universe(u.id); val old = itemsOf(u.id).associateBy { it.title }; val now = items.mapTo(HashSet()) { it.title }
+        titles.forEach { saveLight(it) }
+        saveUniverse(u.copy(followed = was?.followed, opened = was?.opened))
+        old.values.filter { it.source != From.Mine && it.title !in now }.forEach { dropItem(u.id, it.title) }
+        saveItems(items.map { it.copy(place = old[it.title]?.place) })
+    }
 
     @Query("SELECT * FROM Track") abstract fun tracks(): Flow<List<Track>>
     @Query("SELECT * FROM Sitting ORDER BY at DESC, id DESC") abstract fun sittings(): Flow<List<Sitting>>
@@ -212,10 +267,17 @@ abstract class LibraryDao {
 
     /** Drops details of titles you only looked at. TMDB's terms don't allow keeping them for longer than six months. */
     @Query("""DELETE FROM Title WHERE fetchedAt < :old AND listedAt IS NULL AND `key` NOT IN (SELECT title FROM Viewing UNION SELECT title FROM Rating UNION SELECT title FROM Track
-        UNION SELECT title FROM Sitting UNION SELECT title FROM ShelfItem UNION SELECT title FROM PlanItem UNION SELECT title FROM Follow UNION SELECT title FROM Recent)""")
+        UNION SELECT title FROM Sitting UNION SELECT title FROM ShelfItem UNION SELECT title FROM PlanItem UNION SELECT title FROM Follow UNION SELECT title FROM Recent
+        UNION SELECT title FROM UniverseItem UNION SELECT title FROM Credit WHERE person IN (SELECT person FROM Fan))""")
     protected abstract suspend fun forgetTitles(old: Long)
     @Query("DELETE FROM Episode WHERE show NOT IN (SELECT `key` FROM Title)") protected abstract suspend fun forgetEpisodes()
-    @Transaction open suspend fun forget(old: Long) { forgetTitles(old); forgetEpisodes() }
+    @Query("DELETE FROM Universe WHERE source = 'Tmdb' AND followed IS NULL AND IFNULL(opened, 0) < :old AND id NOT IN (SELECT universe FROM UniverseItem WHERE place IS NOT NULL OR source = 'Mine')") protected abstract suspend fun forgetUniverses(old: Long)
+    @Query("DELETE FROM UniverseItem WHERE universe NOT IN (SELECT id FROM Universe)") protected abstract suspend fun forgetItems()
+    @Query("DELETE FROM Credit WHERE person NOT IN (SELECT person FROM Fan) AND title NOT IN (SELECT `key` FROM Title)") protected abstract suspend fun forgetCredits()
+    @Query("DELETE FROM Artist WHERE id NOT IN (SELECT person FROM Fan) AND id NOT IN (SELECT person FROM Credit)") protected abstract suspend fun forgetArtists()
+    /** Their filmographies just lost the titles you only looked at, so they load again when you open them. */
+    @Query("UPDATE Artist SET fetchedAt = 0 WHERE fetchedAt > 0 AND id NOT IN (SELECT person FROM Fan)") protected abstract suspend fun forgetPages()
+    @Transaction open suspend fun forget(old: Long) { forgetUniverses(old); forgetItems(); forgetTitles(old); forgetEpisodes(); forgetCredits(); forgetArtists(); forgetPages() }
 
     @Insert(onConflict = OnConflictStrategy.IGNORE) protected abstract suspend fun addRatings(list: List<Rating>)
     @Insert(onConflict = OnConflictStrategy.IGNORE) protected abstract suspend fun addTracks(list: List<Track>)
@@ -231,6 +293,8 @@ abstract class LibraryDao {
         addRatings(b.ratings); addTracks(b.tracks); addFollows(b.follows)
         b.shelves.forEach { (s, titles) -> arrange(if (s.id != 0L) s.id else saveShelf(s), titles) }
         b.plans.forEach { (p, items) -> savePlan(p, items) }
+        b.people.forEach { if (artist(it.id) == null) saveArtist(it) }; b.fans.forEach { saveFan(it) }
+        b.universes.forEach { (u, items) -> putUniverse(u, items) }
     }
 
     @Insert protected abstract suspend fun add(viewing: Viewing): Long
@@ -259,8 +323,9 @@ abstract class LibraryDao {
 data class Watched(val title: String, val ids: List<Long>, val listedAt: Long?, val track: Track?)
 
 @Database(
-    entities = [Title::class, Episode::class, Viewing::class, Rating::class, Recent::class, Track::class, Sitting::class, Shelf::class, ShelfItem::class, Plan::class, PlanItem::class, Follow::class], version = 6,
-    autoMigrations = [AutoMigration(1, 2, ScoresJoinViewings::class), AutoMigration(2, 3), AutoMigration(3, 4), AutoMigration(4, 5), AutoMigration(5, 6)],
+    entities = [Title::class, Episode::class, Viewing::class, Rating::class, Recent::class, Track::class, Sitting::class, Shelf::class, ShelfItem::class, Plan::class, PlanItem::class, Follow::class,
+        Artist::class, Credit::class, Fan::class, Universe::class, UniverseItem::class], version = 7,
+    autoMigrations = [AutoMigration(1, 2, ScoresJoinViewings::class), AutoMigration(2, 3), AutoMigration(3, 4), AutoMigration(4, 5), AutoMigration(5, 6), AutoMigration(6, 7)],
 )
 abstract class Library : RoomDatabase() {
     abstract fun dao(): LibraryDao

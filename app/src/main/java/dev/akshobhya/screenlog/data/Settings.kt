@@ -47,6 +47,16 @@ class Settings(context: Context) {
     val dice: StateFlow<Int> = _dice
     fun setDice(n: Int) { _dice.value = n; prefs.edit { putInt("dice", n) } }
 
+    /** Whether new projects of people you follow may notify you at all. */
+    private val _news = MutableStateFlow(prefs.getBoolean("news", true))
+    val news: StateFlow<Boolean> = _news
+    fun setNews(on: Boolean) { _news.value = on; prefs.edit { putBoolean("news", on) } }
+
+    /** The version of the built-in universes that is in the library. */
+    var seeded: Int
+        get() = prefs.getInt("seeded", 0)
+        set(v) = prefs.edit { putInt("seeded", v) }
+
     /** Up to when reminders have been shown. */
     var reminded: Long?
         get() = prefs.getLong("reminded", 0).takeIf { it > 0 }

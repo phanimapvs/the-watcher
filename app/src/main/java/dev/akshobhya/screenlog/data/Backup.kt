@@ -21,6 +21,7 @@ data class Copy(
     val titles: List<Title> = emptyList(), val episodes: List<Episode> = emptyList(), val viewings: List<Viewing> = emptyList(), val ratings: List<Rating> = emptyList(),
     val tracks: List<Track> = emptyList(), val sittings: List<Sitting> = emptyList(), val shelves: List<Shelf> = emptyList(), val items: List<ShelfItem> = emptyList(),
     val plans: List<Plan> = emptyList(), val planned: List<PlanItem> = emptyList(), val follows: List<Follow> = emptyList(), val choices: Choices? = null,
+    val people: List<Artist> = emptyList(), val fans: List<Fan> = emptyList(), val universes: List<Universe> = emptyList(), val members: List<UniverseItem> = emptyList(),
 ) { companion object { const val FORMAT = "the-watcher" } }
 
 @Serializable data class Choices(val theme: String, val careful: Boolean, val services: Set<String>, val pace: Int, val evening: Int)
@@ -31,6 +32,9 @@ private val copies = Json { encodeDefaults = true; explicitNulls = false; ignore
 fun Copy.toJson(): String = copies.encodeToString(this)
 
 private val KEY = Regex("[mt]\\d{1,9}")
+private val UNIVERSE = Regex("[a-z0-9-]{1,40}")
+/** Universes with something of yours in them: made or followed by you, with titles you added or in your own order. The rest comes back by itself. */
+fun Lib.keptUniverses() = universes.values.filter { u -> u.source == From.Mine || u.followed != null || inUniverse[u.id].orEmpty().any { it.place != null || it.source == From.Mine } }
 val PHOTO = Regex("[0-9a-f-]{36}\\.jpg")
 /** 1900 up to tomorrow: a little room for a phone in another time zone. */
 private fun sane(at: Long) = at in -2_208_988_800_000L..System.currentTimeMillis() + DAY
@@ -44,7 +48,10 @@ fun readCopy(text: String): Pair<Copy, List<String>> {
     val views = c.viewings.filter { it.title in known && sane(it.at) && (it.score ?: 0.0) in 0.0..10.0 && it.minutes in 0..6000 && it.season >= 0 && it.episode >= 0 }.map { v -> v.copy(photo = v.photo?.takeIf(PHOTO::matches)) }
     val wrong = listOfNotNull((c.titles.size - titles.size).takeIf { it > 0 }?.let { "$it titles are damaged" }, (c.viewings.size - views.size).takeIf { it > 0 }?.let { "$it viewings are damaged" })
     val shelves = c.shelves.map { it.id }.toSet(); val plans = c.plans.map { it.id }.toSet()
+    val people = c.people.filter { it.id > 0 && it.name.isNotBlank() }.distinctBy { it.id }; val met = people.map { it.id }.toSet()
+    val worlds = c.universes.filter { UNIVERSE.matches(it.id) && it.name.isNotBlank() }.distinctBy { it.id }; val where = worlds.map { it.id }.toSet()
     return c.copy(
+        people = people, fans = c.fans.filter { it.person in met }.distinctBy { it.person }, universes = worlds, members = c.members.filter { it.universe in where && it.title in known }.distinctBy { it.universe to it.title },
         titles = titles, viewings = views, episodes = c.episodes.filter { it.show in known }.distinctBy { Triple(it.show, it.season, it.number) }, ratings = c.ratings.filter { it.title in known && (it.score ?: 0.0) in 0.0..10.0 },
         tracks = c.tracks.filter { it.title in known }, sittings = c.sittings.filter { it.title in known }, items = c.items.filter { it.title in known && it.shelf in shelves },
         planned = c.planned.filter { it.title in known && it.plan in plans }, follows = c.follows.filter { it.title in known },
@@ -145,9 +152,10 @@ fun matches(t: Title, r: Row) = t.isFilm == r.film && plain(t.name) == plain(r.n
 class Bring(
     val titles: List<Title>, val relist: List<Title>, val unlist: List<String>, val episodes: Map<String, List<Episode>>, val viewings: List<Viewing>, /** Viewings you already have, by their number in the copy. */ val same: Map<Long, Long>,
     val ratings: List<Rating>, val tracks: List<Track>, val sittings: List<Sitting>, val shelves: List<Pair<Shelf, List<String>>>, val plans: List<Pair<Plan, List<PlanItem>>>, val follows: List<Follow>,
+    val people: List<Artist> = emptyList(), val fans: List<Fan> = emptyList(), val universes: List<Pair<Universe, List<UniverseItem>>> = emptyList(),
 ) {
-    val lists = relist.size + titles.count { it.listedAt != null }
-    val isEmpty get() = viewings.isEmpty() && lists == 0 && ratings.isEmpty() && tracks.isEmpty() && sittings.isEmpty() && shelves.isEmpty() && plans.isEmpty() && follows.isEmpty()
+    val lists = (relist + titles).filter { it.listedAt != null }.distinctBy { it.key }.size
+    val isEmpty get() = viewings.isEmpty() && lists == 0 && ratings.isEmpty() && tracks.isEmpty() && sittings.isEmpty() && shelves.isEmpty() && plans.isEmpty() && follows.isEmpty() && fans.isEmpty() && universes.isEmpty()
 }
 
 fun Lib.bring(c: Copy, zone: ZoneId): Bring {
@@ -165,7 +173,8 @@ fun Lib.bring(c: Copy, zone: ZoneId): Bring {
     val byShelf = c.items.sortedBy { it.place }.groupBy({ it.shelf }, { it.title }); val byPlan = c.planned.sortedBy { it.place }.groupBy { it.plan }
     fun bare(items: List<PlanItem>) = items.map { Triple(it.title, it.season, it.episode) }
     return Bring(
-        c.titles.filter { it.key !in titles }, c.titles.filter { it.listedAt != null && it.key in titles && it.key !in mine }, listed.filter { it.isFilm && (latest[it.key] ?: 0) > it.listedAt!! }.map { it.key },
+        // A title known only from a list, such as a universe's, gets its full details from the copy.
+        c.titles.filter { t -> titles[t.key].let { it == null || it.fetchedAt == 0L && t.fetchedAt > 0 } }.map { t -> titles[t.key]?.let { t.copy(listedAt = it.listedAt) } ?: t }, c.titles.filter { it.listedAt != null && it.key in titles && it.key !in mine }, listed.filter { it.isFilm && (latest[it.key] ?: 0) > it.listedAt!! }.map { it.key },
         c.episodes.groupBy { it.show }.filterKeys { episodes[it].isNullOrEmpty() }, new, links,
         // Scores you've changed your mind about since the copy stay as they are.
         c.ratings.filter { r -> rated[r.title].orEmpty().none { it.season == r.season && it.episode == r.episode } }, c.tracks.filter { it.title !in mine },
@@ -176,5 +185,15 @@ fun Lib.bring(c: Copy, zone: ZoneId): Bring {
         },
         c.plans.mapNotNull { p -> val i = byPlan[p.id].orEmpty(); if (i.isEmpty() || plans.any { it.day == p.day && it.minute == p.minute && bare(planned[it.id].orEmpty()) == bare(i) }) null else p.copy(id = 0) to i },
         c.follows.filter { it.title !in follows },
+        // Loaded again before anything counts as new.
+        c.people.map { it.copy(fetchedAt = 0) }, c.fans.filter { it.person !in fans }.map { it.copy(checked = 0) },
+        c.universes.mapNotNull { u ->
+            val here = universes[u.id]; val mine = inUniverse[u.id].orEmpty().associateBy { it.title }; val items = c.members.filter { it.universe == u.id }
+            if (here == null) return@mapNotNull u.copy(fetchedAt = 0) to items
+            // Your order here wins over the one in the copy.
+            val places = if (mine.values.any { it.place != null }) emptyList() else items.filter { it.place != null && it.title in mine }.map { mine.getValue(it.title).copy(place = it.place) }
+            val more = items.filter { it.title !in mine && it.source == From.Mine }.map { if (mine.values.any { m -> m.place != null }) it.copy(place = null) else it }
+            if (places.isEmpty() && more.isEmpty() && (here.followed != null || u.followed == null)) null else here.copy(followed = here.followed ?: u.followed) to places + more
+        },
     )
 }

@@ -149,6 +149,7 @@ private fun FilmPage(l: Lib, t: Title, from: String, problem: TmdbProblem?, retr
                 Fact("Watch on", t.watchOn.split('|').filter { it.isNotEmpty() }.take(2).joinToString(", ").ifEmpty { if (coming) "Out ${out!!.format(DateTimeFormatter.ofPattern("d MMM yyyy"))}" else "Not streaming here" }, Modifier.weight(1f).fillMaxHeight())
             }
             if (t.watchOn.isNotEmpty()) Txt("Streaming information from JustWatch", 12, Modifier.padding(20.dp, 8.dp), Medium, p.dim)
+            Crew(l, t); PartOf(l, t)
             if (seen.isNotEmpty()) Viewings(seen, careful, Modifier.padding(14.dp, 12.dp))
         }
         TopButtons(t, mark = seen.isNotEmpty())
@@ -261,6 +262,7 @@ private fun SeriesPage(l: Lib, t: Title, from: String, problem: TmdbProblem?, re
                     Fact("Whole series", l.rated[t.key].orEmpty().firstOrNull { it.season == 0 }?.score?.let(::oneDecimal) ?: "Score it", Modifier.weight(1f).fillMaxHeight()) { ui.go("score/${t.key}/0/0") }
                 }
                 if (t.watchOn.isNotEmpty()) Txt("Streaming information from JustWatch", 12, Modifier.padding(20.dp, 8.dp), Medium, p.dim)
+                Crew(l, t); PartOf(l, t)
             }
         }
         TopButtons(t, mark = true)

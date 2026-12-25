@@ -90,13 +90,32 @@ class LibraryTest {
         assertEquals(setOf("m1", "m3", "m4"), dao.titles().first().map { it.key }.toSet())
     }
 
+    @Test fun followedPeopleAndUniversesKeepTheirTitles() = runBlocking {
+        dao.saveFilmography(Filmography(Artist(1, "Followed", fetchedAt = 9), listOf(Title("m5", "Five")), listOf(Credit(1, "m5", Role.Director)))); dao.saveFan(Fan(1, 1))
+        dao.saveFilmography(Filmography(Artist(2, "Looked at", fetchedAt = 9), listOf(Title("m6", "Six")), listOf(Credit(2, "m6", Role.Actor), Credit(2, "m5", Role.Actor))))
+        dao.updateUniverse(Universe("x", "X", source = From.Wikidata), listOf(Title("m7", "Seven")), listOf(UniverseItem("x", "m7", From.Wikidata)))
+        dao.updateUniverse(Universe("c1", "Old", source = From.Tmdb), listOf(Title("m8", "Eight")), listOf(UniverseItem("c1", "m8", From.Tmdb)))
+        dao.forget(50)
+        assertEquals(setOf("m5", "m7"), dao.titles().first().map { it.key }.toSet()); assertEquals(setOf("m5"), dao.credits().first().map { it.title }.toSet())
+        assertEquals(9, dao.artist(1)!!.fetchedAt); assertEquals("their page loads again", 0, dao.artist(2)!!.fetchedAt); assertEquals(listOf("x"), dao.universes().first().map { it.id })
+    }
+
+    @Test fun updatingAUniverseKeepsWhatIsYours() = runBlocking {
+        val u = Universe("x", "X", source = From.Wikidata); fun items(vararg k: String) = k.map { UniverseItem("x", it, From.Wikidata) }
+        dao.save(Title("m1", "Full", minutes = 100, listedAt = 5, fetchedAt = 9)); dao.updateUniverse(u, listOf(Title("m1", "Light"), Title("m2", "Two")), items("m1", "m2"))
+        assertEquals("a full page is never replaced", 100, dao.title("m1")!!.minutes)
+        dao.saveUniverse(dao.universe("x")!!.copy(followed = 7)); dao.saveItems(listOf(UniverseItem("x", "m9"), items("m2")[0].copy(place = 3)))
+        dao.updateUniverse(u.copy(name = "New"), listOf(Title("m3", "Three")), items("m2", "m3"))
+        assertEquals("New" to 7L, dao.universe("x")!!.let { it.name to it.followed }); assertEquals(mapOf("m9" to null, "m2" to 3, "m3" to null), dao.itemsOf("x").associate { it.title to it.place })
+    }
+
     @Test fun versionOneScoresMoveToTheLatestViewing() {
         val helper = MigrationTestHelper(InstrumentationRegistry.getInstrumentation(), Library::class.java)
         helper.createDatabase("upgrade.db", 1).use { d ->
             d.execSQL("INSERT INTO Viewing (id,title,season,episode,at,minutes) VALUES (1,'m1',0,0,10,100),(2,'m1',0,0,20,100),(3,'t1',1,1,5,40),(4,'t1',1,2,6,40)")
             d.execSQL("INSERT INTO Rating (title,season,episode,score,mood,note) VALUES ('m1',0,0,9.5,'Tense','Good'),('t1',1,1,8,'',''),('t1',0,0,7,'','')")
         }
-        helper.runMigrationsAndValidate("upgrade.db", 6, true).use { d ->
+        helper.runMigrationsAndValidate("upgrade.db", 7, true).use { d ->
             d.query("SELECT id, score, mood, note, spoiler, before FROM Viewing ORDER BY id").use { c ->
                 val rows = generateSequence { if (c.moveToNext()) (0..5).map { c.getString(it) } else null }.toList()
                 assertEquals(listOf("1", null, "", "", "0", "0"), rows[0]); assertEquals(listOf("2", "9.5", "Tense", "Good", "0", "0"), rows[1]); assertEquals(8.0, rows[2][1]!!.toDouble(), 0.0); assertNull(rows[3][1])

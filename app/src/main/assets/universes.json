@@ -1,0 +1,992 @@
+[
+{
+"id": "marvel",
+"name": "Marvel Cinematic Universe",
+"category": "Superheroes",
+"about": "Marvel Studios' heroes, whose films and series share one story.",
+"storyBy": "",
+"titles": [
+{
+"key": "m1726",
+"name": "Iron Man",
+"released": "2008-04-30"
+},
+{
+"key": "m1724",
+"name": "The Incredible Hulk",
+"released": "2008-06-13"
+},
+{
+"key": "m10138",
+"name": "Iron Man 2",
+"released": "2010-04-29"
+},
+{
+"key": "m10195",
+"name": "Thor",
+"released": "2011-04-27"
+},
+{
+"key": "m24428",
+"name": "The Avengers",
+"released": "2011-07-15"
+},
+{
+"key": "m1771",
+"name": "Captain America: The First Avenger",
+"released": "2011-07-22"
+},
+{
+"key": "m68721",
+"name": "Iron Man 3",
+"released": "2013-04-24"
+},
+{
+"key": "t1403",
+"name": "Agents of S.H.I.E.L.D.",
+"released": "2013-09-24"
+},
+{
+"key": "m76338",
+"name": "Thor: The Dark World",
+"released": "2013-10-31"
+},
+{
+"key": "m100402",
+"name": "Captain America: The Winter Soldier",
+"released": "2014-03-26"
+},
+{
+"key": "m118340",
+"name": "Guardians of the Galaxy",
+"released": "2014-07-31"
+},
+{
+"key": "t61550",
+"name": "Agent Carter",
+"released": "2015-01-06"
+},
+{
+"key": "t61889",
+"name": "Daredevil",
+"released": "2015-04-10"
+},
+{
+"key": "m99861",
+"name": "Avengers: Age of Ultron",
+"released": "2015-04-22"
+},
+{
+"key": "m102899",
+"name": "Ant-Man",
+"released": "2015-07-14"
+},
+{
+"key": "t38472",
+"name": "Jessica Jones",
+"released": "2015-11-20"
+},
+{
+"key": "m271110",
+"name": "Captain America: Civil War",
+"released": "2016-04-27"
+},
+{
+"key": "m284052",
+"name": "Doctor Strange",
+"released": "2016-07-08"
+},
+{
+"key": "t62126",
+"name": "Luke Cage",
+"released": "2016-09-30"
+},
+{
+"key": "t62127",
+"name": "Iron Fist",
+"released": "2017-03-17"
+},
+{
+"key": "m283995",
+"name": "Guardians of the Galaxy Vol. 2",
+"released": "2017-04-10"
+},
+{
+"key": "m315635",
+"name": "Spider-Man: Homecoming",
+"released": "2017-06-28"
+},
+{
+"key": "m284053",
+"name": "Thor: Ragnarok",
+"released": "2017-07-28"
+},
+{
+"key": "t62285",
+"name": "The Defenders",
+"released": "2017-08-18"
+},
+{
+"key": "t68716",
+"name": "Inhumans",
+"released": "2017-09-29"
+},
+{
+"key": "t67178",
+"name": "The Punisher",
+"released": "2017-11-17"
+},
+{
+"key": "t67466",
+"name": "Runaways",
+"released": "2017-11-21"
+},
+{
+"key": "m284054",
+"name": "Black Panther",
+"released": "2018-02-14"
+},
+{
+"key": "m299536",
+"name": "Avengers: Infinity War",
+"released": "2018-04-25"
+},
+{
+"key": "t66190",
+"name": "Marvel's Cloak & Dagger",
+"released": "2018-06-07"
+},
+{
+"key": "m363088",
+"name": "Ant-Man and the Wasp",
+"released": "2018-07-04"
+},
+{
+"key": "m299537",
+"name": "Captain Marvel",
+"released": "2019-03-06"
+},
+{
+"key": "m299534",
+"name": "Avengers: Endgame",
+"released": "2019-04-22"
+},
+{
+"key": "m429617",
+"name": "Spider-Man: Far From Home",
+"released": "2019-06-28"
+},
+{
+"key": "t88987",
+"name": "Helstrom",
+"released": "2020"
+},
+{
+"key": "t85271",
+"name": "WandaVision",
+"released": "2021-01-15"
+},
+{
+"key": "t88396",
+"name": "The Falcon and the Winter Soldier",
+"released": "2021-03-19"
+},
+{
+"key": "m453395",
+"name": "Doctor Strange in the Multiverse of Madness",
+"released": "2021-05-06"
+},
+{
+"key": "t84958",
+"name": "Loki",
+"released": "2021-06-09"
+},
+{
+"key": "m497698",
+"name": "Black Widow",
+"released": "2021-07-07"
+},
+{
+"key": "m634649",
+"name": "Spider-Man: No Way Home",
+"released": "2021-07-16"
+},
+{
+"key": "t91363",
+"name": "What If...?",
+"released": "2021-08-11"
+},
+{
+"key": "m566525",
+"name": "Shang-Chi and the Legend of the Ten Rings",
+"released": "2021-09-01"
+},
+{
+"key": "m616037",
+"name": "Thor: Love and Thunder",
+"released": "2021-10-28"
+},
+{
+"key": "m524434",
+"name": "Eternals",
+"released": "2021-11-03"
+},
+{
+"key": "t88329",
+"name": "Hawkeye",
+"released": "2021-11-24"
+},
+{
+"key": "t92782",
+"name": "Ms. Marvel",
+"released": "2022-06-08"
+},
+{
+"key": "t92783",
+"name": "She-Hulk: Attorney at Law",
+"released": "2022-08-18"
+},
+{
+"key": "m894205",
+"name": "Werewolf by Night",
+"released": "2022-10-07"
+},
+{
+"key": "m505642",
+"name": "Black Panther: Wakanda Forever",
+"released": "2022-11-09"
+},
+{
+"key": "m774752",
+"name": "The Guardians of the Galaxy Holiday Special",
+"released": "2022-11-25"
+},
+{
+"key": "m640146",
+"name": "Ant-Man and the Wasp: Quantumania",
+"released": "2023-02-15"
+},
+{
+"key": "m609681",
+"name": "The Marvels",
+"released": "2023-02-16"
+},
+{
+"key": "m447365",
+"name": "Guardians of the Galaxy Vol. 3",
+"released": "2023-04-22"
+},
+{
+"key": "t114472",
+"name": "Secret Invasion",
+"released": "2023-06-21"
+},
+{
+"key": "t122226",
+"name": "Echo",
+"released": "2024-01-10"
+},
+{
+"key": "m533535",
+"name": "Deadpool & Wolverine",
+"released": "2024-05-03"
+},
+{
+"key": "t138501",
+"name": "Agatha All Along",
+"released": "2024-09-18"
+},
+{
+"key": "m822119",
+"name": "Captain America: Brave New World",
+"released": "2025-02-12"
+},
+{
+"key": "t202555",
+"name": "Daredevil: Born Again",
+"released": "2025-03-04"
+},
+{
+"key": "m986056",
+"name": "Thunderbolts*",
+"released": "2025-05-01"
+},
+{
+"key": "t114471",
+"name": "Ironheart",
+"released": "2025-06-24"
+},
+{
+"key": "m617126",
+"name": "The Fantastic Four: First Steps",
+"released": "2025-07-24"
+},
+{
+"key": "m1003598",
+"name": "Avengers: Secret Wars",
+"released": "2025-11-25"
+},
+{
+"key": "t198178",
+"name": "Wonder Man",
+"released": "2026-01-27"
+},
+{
+"key": "m969681",
+"name": "Spider-Man: Brand New Day",
+"released": "2026-07-29"
+},
+{
+"key": "t213375",
+"name": "VisionQuest",
+"released": "2026-10-13"
+},
+{
+"key": "m1003596",
+"name": "Avengers: Doomsday",
+"released": "2026-12-14"
+},
+{
+"key": "m1386618",
+"name": "Black Panther III",
+"released": "2028-12-15"
+}
+]
+},
+{
+"id": "star-wars",
+"name": "Star Wars",
+"category": "Science fiction",
+"about": "The galaxy far, far away, in films, live-action and animated series.",
+"storyBy": "StarWars.com",
+"titles": [
+{
+"key": "m11",
+"name": "Star Wars: Episode IV – A New Hope",
+"released": "1977-05-25",
+"story": 14
+},
+{
+"key": "m74849",
+"name": "The Star Wars Holiday Special",
+"released": "1978-11-17"
+},
+{
+"key": "m1891",
+"name": "Star Wars: Episode V – The Empire Strikes Back",
+"released": "1980-05-17",
+"story": 15
+},
+{
+"key": "m1892",
+"name": "Star Wars: Episode VI – Return of the Jedi",
+"released": "1983-05-25",
+"story": 16
+},
+{
+"key": "m1884",
+"name": "Caravan of Courage: An Ewok Adventure",
+"released": "1984-11-25"
+},
+{
+"key": "t25",
+"name": "Star Wars: Droids",
+"released": "1985-09-07"
+},
+{
+"key": "t3478",
+"name": "Ewoks",
+"released": "1985-09-07"
+},
+{
+"key": "m10372",
+"name": "Ewoks: The Battle for Endor",
+"released": "1985-11-24"
+},
+{
+"key": "m1893",
+"name": "Star Wars: Episode I – The Phantom Menace",
+"released": "1999-05-19",
+"story": 2
+},
+{
+"key": "m1894",
+"name": "Star Wars: Episode II – Attack of the Clones",
+"released": "2002-05-16",
+"story": 3
+},
+{
+"key": "m1895",
+"name": "Star Wars: Episode III – Revenge of the Sith",
+"released": "2005-05-15",
+"story": 6
+},
+{
+"key": "m12180",
+"name": "Star Wars: The Clone Wars",
+"released": "2008-08-14",
+"story": 4
+},
+{
+"key": "t4194",
+"name": "Star Wars: The Clone Wars",
+"released": "2008-10-03",
+"story": 5
+},
+{
+"key": "t60554",
+"name": "Star Wars Rebels",
+"released": "2014-10-03",
+"story": 12
+},
+{
+"key": "m140607",
+"name": "Star Wars: Episode VII – The Force Awakens",
+"released": "2015-12-16",
+"story": 22
+},
+{
+"key": "m330459",
+"name": "Rogue One",
+"released": "2016-12-10",
+"story": 13
+},
+{
+"key": "t71412",
+"name": "Star Wars Forces of Destiny",
+"released": "2017-07-03"
+},
+{
+"key": "m181808",
+"name": "Star Wars: Episode VIII – The Last Jedi",
+"released": "2017-12-09",
+"story": 23
+},
+{
+"key": "m348350",
+"name": "Solo: A Star Wars Story",
+"released": "2018-05-23",
+"story": 9
+},
+{
+"key": "t79093",
+"name": "Star Wars Resistance",
+"released": "2018-10-07"
+},
+{
+"key": "t82856",
+"name": "The Mandalorian",
+"released": "2019-11-12",
+"story": 17
+},
+{
+"key": "m181812",
+"name": "Star Wars: Episode IX – The Rise of Skywalker",
+"released": "2019-12-18",
+"story": 24
+},
+{
+"key": "t105971",
+"name": "Star Wars: The Bad Batch",
+"released": "2021-05-04",
+"story": 7
+},
+{
+"key": "t114478",
+"name": "Star Wars: Visions",
+"released": "2021-09-22"
+},
+{
+"key": "t115036",
+"name": "The Book of Boba Fett",
+"released": "2021-12-29",
+"story": 18
+},
+{
+"key": "t92830",
+"name": "Obi-Wan Kenobi",
+"released": "2022-05-27",
+"story": 10
+},
+{
+"key": "t83867",
+"name": "Andor",
+"released": "2022-09-21",
+"story": 11
+},
+{
+"key": "t203085",
+"name": "Tales of the Jedi",
+"released": "2022-10-26"
+},
+{
+"key": "t202998",
+"name": "Star Wars: Young Jedi Adventures",
+"released": "2023-05-04"
+},
+{
+"key": "t114461",
+"name": "Ahsoka",
+"released": "2023-08-22",
+"story": 19
+},
+{
+"key": "t251091",
+"name": "Star Wars: Tales of the Empire",
+"released": "2024-05-04"
+},
+{
+"key": "t114479",
+"name": "The Acolyte",
+"released": "2024-06-04",
+"story": 1
+},
+{
+"key": "t202879",
+"name": "Star Wars: Skeleton Crew",
+"released": "2024-12-02",
+"story": 20
+},
+{
+"key": "t288055",
+"name": "Star Wars: Tales of the Underworld",
+"released": "2025-05-04"
+},
+{
+"key": "t289219",
+"name": "Star Wars: Maul – Shadow Lord",
+"released": "2026-04-06",
+"story": 8
+},
+{
+"key": "m1228710",
+"name": "The Mandalorian and Grogu",
+"released": "2026-05-14",
+"story": 21
+},
+{
+"key": "m1417668",
+"name": "Star Wars: Starfighter",
+"released": "2027-05-28"
+}
+]
+},
+{
+"id": "dceu",
+"name": "DC Extended Universe",
+"category": "Superheroes",
+"about": "The DC films that began with Man of Steel, and the series tied to them.",
+"storyBy": "",
+"titles": [
+{
+"key": "m49521",
+"name": "Man of Steel",
+"released": "2013-06-10"
+},
+{
+"key": "m209112",
+"name": "Batman v Superman: Dawn of Justice",
+"released": "2016-03-23"
+},
+{
+"key": "m297761",
+"name": "Suicide Squad",
+"released": "2016-08-03"
+},
+{
+"key": "m297762",
+"name": "Wonder Woman",
+"released": "2017-06-01"
+},
+{
+"key": "m141052",
+"name": "Justice League",
+"released": "2017-11-15"
+},
+{
+"key": "m297802",
+"name": "Aquaman",
+"released": "2018-11-26"
+},
+{
+"key": "m287947",
+"name": "Shazam!",
+"released": "2019-04-04"
+},
+{
+"key": "m495764",
+"name": "Birds of Prey",
+"released": "2020-02-06"
+},
+{
+"key": "m464052",
+"name": "Wonder Woman 1984",
+"released": "2020-12-25"
+},
+{
+"key": "m791373",
+"name": "Zack Snyder's Justice League",
+"released": "2021-03-18"
+},
+{
+"key": "m436969",
+"name": "The Suicide Squad",
+"released": "2021-07-30"
+},
+{
+"key": "t110492",
+"name": "Peacemaker",
+"released": "2022-01-13"
+},
+{
+"key": "m436270",
+"name": "Black Adam",
+"released": "2022-10-19"
+},
+{
+"key": "m572802",
+"name": "Aquaman and the Lost Kingdom",
+"released": "2022-12-16"
+},
+{
+"key": "m594767",
+"name": "Shazam! Fury of the Gods",
+"released": "2023-03-14"
+},
+{
+"key": "m298618",
+"name": "The Flash",
+"released": "2023-06-14"
+},
+{
+"key": "m565770",
+"name": "Blue Beetle",
+"released": "2023-08-16"
+}
+]
+},
+{
+"id": "dcu",
+"name": "DC Universe",
+"category": "Superheroes",
+"about": "The DC Studios films and series that share a new continuity.",
+"storyBy": "",
+"titles": [
+{
+"key": "t110492",
+"name": "Peacemaker",
+"released": "2022-01-13"
+},
+{
+"key": "t219543",
+"name": "Creature Commandos",
+"released": "2024-12-05"
+},
+{
+"key": "m1061474",
+"name": "Superman",
+"released": "2025-07-09"
+},
+{
+"key": "m1081003",
+"name": "Supergirl",
+"released": "2026-06-22"
+},
+{
+"key": "t95350",
+"name": "Lanterns",
+"released": "2026-08-16"
+},
+{
+"key": "m1400940",
+"name": "Clayface",
+"released": "2026-10-13"
+},
+{
+"key": "m1523140",
+"name": "Man of Tomorrow",
+"released": "2027-07-09"
+}
+]
+},
+{
+"id": "wizarding-world",
+"name": "Wizarding World",
+"category": "Fantasy",
+"about": "Harry Potter, Fantastic Beasts and their world of magic.",
+"storyBy": "",
+"titles": [
+{
+"key": "m671",
+"name": "Harry Potter and the Philosopher's Stone",
+"released": "2001-11-04"
+},
+{
+"key": "m672",
+"name": "Harry Potter and the Chamber of Secrets",
+"released": "2002-11-03"
+},
+{
+"key": "m673",
+"name": "Harry Potter and the Prisoner of Azkaban",
+"released": "2004-05-31"
+},
+{
+"key": "m674",
+"name": "Harry Potter and the Goblet of Fire",
+"released": "2005-11-06"
+},
+{
+"key": "m675",
+"name": "Harry Potter and the Order of the Phoenix",
+"released": "2007-06-28"
+},
+{
+"key": "m767",
+"name": "Harry Potter and the Half-Blood Prince",
+"released": "2009-07-06"
+},
+{
+"key": "m12444",
+"name": "Harry Potter and the Deathly Hallows – Part 1",
+"released": "2010-11-11"
+},
+{
+"key": "m12445",
+"name": "Harry Potter and the Deathly Hallows – Part 2",
+"released": "2011-07-13"
+},
+{
+"key": "m259316",
+"name": "Fantastic Beasts and Where to Find Them",
+"released": "2016-11-16"
+},
+{
+"key": "m338952",
+"name": "Fantastic Beasts: The Crimes of Grindelwald",
+"released": "2018-11-14"
+},
+{
+"key": "m338953",
+"name": "Fantastic Beasts: The Secrets of Dumbledore",
+"released": "2022-04-07"
+},
+{
+"key": "t224377",
+"name": "Harry Potter",
+"released": "2026-12-25"
+}
+]
+},
+{
+"id": "middle-earth",
+"name": "Middle-earth",
+"category": "Fantasy",
+"about": "Peter Jackson's films of The Lord of the Rings and The Hobbit.",
+"storyBy": "",
+"titles": [
+{
+"key": "m120",
+"name": "The Lord of the Rings: The Fellowship of the Ring",
+"released": "2001-12-19"
+},
+{
+"key": "m121",
+"name": "The Lord of the Rings: The Two Towers",
+"released": "2002-12-05"
+},
+{
+"key": "m122",
+"name": "The Lord of the Rings: The Return of the King",
+"released": "2003-12-01"
+},
+{
+"key": "m49051",
+"name": "The Hobbit: An Unexpected Journey",
+"released": "2012-11-28"
+},
+{
+"key": "m57158",
+"name": "The Hobbit: The Desolation of Smaug",
+"released": "2013-12-02"
+},
+{
+"key": "m122917",
+"name": "The Hobbit: The Battle of the Five Armies",
+"released": "2014-12-01"
+}
+]
+},
+{
+"id": "jurassic-park",
+"name": "Jurassic Park",
+"category": "Science fiction",
+"about": "Dinosaurs brought back to life, from the first park to today.",
+"storyBy": "",
+"titles": [
+{
+"key": "m329",
+"name": "Jurassic Park",
+"released": "1993-06-09"
+},
+{
+"key": "m330",
+"name": "The Lost World: Jurassic Park",
+"released": "1997-05-23"
+},
+{
+"key": "m331",
+"name": "Jurassic Park III",
+"released": "2001-07-18"
+},
+{
+"key": "m135397",
+"name": "Jurassic World",
+"released": "2015-05-29"
+},
+{
+"key": "m351286",
+"name": "Jurassic World: Fallen Kingdom",
+"released": "2018-06-06"
+},
+{
+"key": "m507086",
+"name": "Jurassic World Dominion",
+"released": "2022-06-08"
+},
+{
+"key": "m1234821",
+"name": "Jurassic World Rebirth",
+"released": "2025-07-02"
+}
+]
+},
+{
+"id": "mission-impossible",
+"name": "Mission: Impossible",
+"category": "Action",
+"about": "Ethan Hunt's missions, and the television series they come from.",
+"storyBy": "",
+"titles": [
+{
+"key": "t4357",
+"name": "Mission: Impossible",
+"released": "1966-09-17"
+},
+{
+"key": "t9894",
+"name": "Mission: Impossible",
+"released": "1988-10-23"
+},
+{
+"key": "m954",
+"name": "Mission: Impossible",
+"released": "1996-05-22"
+},
+{
+"key": "m955",
+"name": "Mission: Impossible 2",
+"released": "2000-05-24"
+},
+{
+"key": "m956",
+"name": "Mission: Impossible III",
+"released": "2006-04-24"
+},
+{
+"key": "m56292",
+"name": "Mission: Impossible – Ghost Protocol",
+"released": "2011-12-14"
+},
+{
+"key": "m177677",
+"name": "Mission: Impossible – Rogue Nation",
+"released": "2015-07-23"
+},
+{
+"key": "m353081",
+"name": "Mission: Impossible – Fallout",
+"released": "2018-07-12"
+},
+{
+"key": "m575264",
+"name": "Mission: Impossible – Dead Reckoning Part One",
+"released": "2023-07-12"
+},
+{
+"key": "m575265",
+"name": "Mission: Impossible – The Final Reckoning",
+"released": "2025-05-06"
+}
+]
+},
+{
+"id": "planet-of-the-apes",
+"name": "Planet of the Apes",
+"category": "Science fiction",
+"about": "The original films, the 2001 remake and the later reboot series.",
+"storyBy": "",
+"titles": [
+{
+"key": "m871",
+"name": "Planet of the Apes",
+"released": "1968-02-08"
+},
+{
+"key": "m1685",
+"name": "Beneath the Planet of the Apes",
+"released": "1970-05-01"
+},
+{
+"key": "m1687",
+"name": "Escape from the Planet of the Apes",
+"released": "1971-05-12"
+},
+{
+"key": "m1688",
+"name": "Conquest of the Planet of the Apes",
+"released": "1972-06-29"
+},
+{
+"key": "m1705",
+"name": "Battle for the Planet of the Apes",
+"released": "1973-05-23"
+},
+{
+"key": "t19",
+"name": "Planet of the Apes",
+"released": "1974-09-13"
+},
+{
+"key": "t12443",
+"name": "Return to the Planet of the Apes",
+"released": "1975-09-06"
+},
+{
+"key": "m869",
+"name": "Planet of the Apes",
+"released": "2001-07-27"
+},
+{
+"key": "m61791",
+"name": "Rise of the Planet of the Apes",
+"released": "2011-08-05"
+},
+{
+"key": "m119450",
+"name": "Dawn of the Planet of the Apes",
+"released": "2014-06-26"
+},
+{
+"key": "m281338",
+"name": "War for the Planet of the Apes",
+"released": "2017-07-13"
+},
+{
+"key": "m653346",
+"name": "Kingdom of the Planet of the Apes",
+"released": "2024-05-08"
+}
+]
+}
+]

@@ -77,7 +77,7 @@ class MainActivity : ComponentActivity() {
     override fun onNewIntent(intent: Intent) { super.onNewIntent(intent); go = route(intent) }
 
     /** Other apps can send this too, so only pages that open without changing anything count. */
-    private fun route(i: Intent?) = i?.getStringExtra("go")?.takeIf { Regex("week|night|pick|radar|marathon/\\d{1,9}|title/none/[mt]\\d{1,9}").matches(it) }
+    private fun route(i: Intent?) = i?.getStringExtra("go")?.takeIf { Regex("week|night|pick|radar|marathon/\\d{1,9}|title/none/[mt]\\d{1,9}|person/\\d{1,9}").matches(it) }
 
     /** Home is ready: lets the W finish if it's still drawing (0.8 s at most), then melts it into Home. */
     @RequiresApi(31)
@@ -133,6 +133,10 @@ private fun Root(app: App, go: String?, went: () -> Unit) {
                         page("night") { NightScreen(l, night) }
                         page("week") { WeekScreen(l) }
                         page("marathon/{id}") { a -> MarathonScreen(l, a("id").toLong()) }
+                        page("people") { PeopleScreen(l) }
+                        page("person/{id}") { a -> PersonScreen(l, a("id").toInt()) }
+                        page("universes") { UniversesScreen(l) }
+                        page("universe/{id}") { a -> UniverseScreen(l, a("id")) }
                         page("radar") { RadarScreen(l) }
                         page("backup") { BackupScreen(l) }
                         page("taste") { TasteScreen(l) }

@@ -10,14 +10,31 @@ G = {18: "Drama", 9648: "Mystery", 878: "Science Fiction", 53: "Thriller", 16: "
 FILMS = [(1, "The Long Meridian", 141, "meridian", 878, "Asha Rao"), (2, "Hollow Pines", 109, "pines", 9648, "Asha Rao"), (3, "The Quiet Floor", 96, "pines", 18, "Asha Rao"),
          (4, "Cold Harbour", 111, "beacon", 9648, "Len Voss"), (5, "Perigee", 118, "perigee", 878, "Len Voss"), (6, "Crimson Field", 111, "crimson", 16, "Mio Tanaka"),
          (7, "Paper Moon Oath", 72, "crimson", 16, "Mio Tanaka"), (8, "Last Lamp", 78, "beacon", 18, "Len Voss"), (9, "Salt Road", 155, "meridian", 18, "Asha Rao"),
-         (10, "Neon Tide", 104, "district", 53, "Len Voss"), (11, "A Film With No Poster And A Very Long Name Indeed", 0, None, 18, ""), (12, "Interstellar", 169, "perigee", 878, ""),
+         (10, "Neon Tide", 104, "district", 53, "Len Voss"), (17, "A Film With No Poster And A Very Long Name Indeed", 0, None, 18, ""), (12, "Interstellar", 169, "perigee", 878, ""),
          (13, "Glass Orbit", 102, "perigee", 878, "Len Voss"), (14, "Night Ferry", 99, "beacon", 53, "Mio Tanaka"), (15, "Red Static", 88, "crimson", 27, "Asha Rao"), (16, "Low Sun", 124, "meridian", 18, "Mio Tanaka")]
 # id, name, episodes per season, minutes, picture, days ago the last season began
 SHOWS = [(101, "Rain District", [9, 7], 51, "district", 21), (102, "Night Beacon", [10], 38, "beacon", 200), (103, "Iron Moon", [12], 45, "crimson", 300), (104, "Endless Harbour", [24] * 13, 24, "beacon", 400), (105, "Crimson Voyage", [61,16,15,38,13,52,33,35,73,45,26,14,101,58,62,50,118,33,36,197,46], 24, "crimson", 500)]
 ARCS = {105: {13: "The Long Winter", 14: "Harbour War", 20: "Island of Masks"}}
 # film: (release type, days from today); type 0 is only a worldwide date
-DATES = {1: [(3, 3)], 5: [(3, -12), (4, 5)], 10: [(3, 16)], 13: [(0, 75)], 14: [(4, -4)], 16: [(3, 0)], 11: [(0, 100)]}
+DATES = {1: [(3, 3)], 5: [(3, -12), (4, 5)], 10: [(3, 16)], 13: [(0, 75)], 14: [(4, -4)], 16: [(3, 0)], 17: [(0, 100)]}
 pic = lambda p, k: f"/{p}.jpg" if p else None
+
+PEOPLE = {900: ("Asha Rao", "Directing"), 901: ("Len Voss", "Directing"), 902: ("Mio Tanaka", "Directing"), 903: ("Ira Bell", "Acting"), 904: ("Noor Haddad", "Sound"), 905: ("Tomas Reyes", "Acting")}
+ID = {n: i for i, (n, _) in PEOPLE.items()}
+SERIES = {500: ("The Meridian Collection", [1, 9, 16])}
+UNIVERSE = {t["key"]: t for u in json.load(open(os.path.join(os.path.dirname(__file__), "../app/src/main/assets/universes.json"), encoding="utf-8")) for t in u["titles"]}
+NEWS = []  # GET /3/test/news adds a project for Asha Rao, as if TMDB had just listed it
+def who(name, **x): return dict(id=ID[name], name=name, profile_path=None, known_for_department=PEOPLE[ID[name]][1], **x)
+def crew(f): return [who(n, job=j) for n, j in ((f[5], "Director"), (f[5], "Screenplay"), ("Noor Haddad", "Original Music Composer")) if n]
+def cast(f): return [who("Ira Bell", character="Captain Sol"), who("Tomas Reyes", character=f"Guard {f[0]}")]
+def person(i):
+    n = PEOPLE[i][0]; m = lambda f, **x: dict(film(f), media_type="movie", original_language="en", **x)
+    return dict(id=i, name=n, known_for_department=PEOPLE[i][1], profile_path=None, biography=f"{n} is an invented person used for testing. " * 6, combined_credits={
+        "cast": [m(f, character=c["character"]) for f in FILMS for c in cast(f) if c["id"] == i] + [dict(show(SHOWS[0]), media_type="tv", character="Self", genre_ids=[10767])],
+        "crew": [m(f, job=c["job"]) for f in FILMS for c in crew(f) if c["id"] == i] + ([dict(id=990, title="The Unmade Film", media_type="movie", release_date="", job="Director")] if i == 900 else []) + (NEWS if i == 900 else [])})
+def known(key):
+    t = UNIVERSE[key]; n = int(key[1:]); p = ["meridian", "pines", "beacon", "perigee", "crimson", "district"][n % 6]; d = t["released"] if len(t["released"]) == 10 else t["released"] + "-06-01"; f = (n, t["name"], 0, p, 878, "Asha Rao")
+    return dict(id=n, title=t["name"], name=t["name"], release_date=d, first_air_date=d, poster_path=pic(p, "p"), backdrop_path=pic(p, "b"), overview="A stand-in for testing.", genres=[{"name": "Science Fiction"}], runtime=120, seasons=[], credits={"crew": crew(f), "cast": cast(f)}, **{"watch/providers": WATCH})
 
 def film(f): return dict(id=f[0], title=f[1], release_date=day(-300) if f[0] != 10 else day(16), poster_path=pic(f[3], "p"), backdrop_path=pic(f[3], "b"), overview=f"{f[1]} is an invented film used for testing. A surveyor walks a line across a moving desert.", genre_ids=[f[4]], popularity=20 - f[0])
 def show(s): return dict(id=s[0], name=s[1], first_air_date=day(-900), poster_path=pic(s[4], "p"), backdrop_path=pic(s[4], "b"), overview="An invented series used for testing.", genre_ids=[53], popularity=5)
@@ -30,7 +47,7 @@ def answer(path, q):
     if path == "search/multi":
         t = q["query"][0].lower()
         r = [dict(film(f), media_type="movie") for f in FILMS if t in f[1].lower()] + [dict(show(s), media_type="tv") for s in SHOWS if t in s[1].lower()]
-        if t in "asha rao": r.append(dict(id=900, name="Asha Rao", media_type="person", profile_path=None, known_for=[film(FILMS[0]), film(FILMS[1])]))
+        r += [who(n, media_type="person", known_for=[film(FILMS[0]), film(FILMS[1])]) for n in ID if t in n.lower()]
         return {"results": r}
     if path == "discover/movie":
         lo, hi = next(((q[k + ".gte"][0], q[k + ".lte"][0]) for k in ("release_date", "primary_release_date") if k + ".gte" in q))
@@ -44,7 +61,12 @@ def answer(path, q):
     if m := re.fullmatch(r"(movie|tv)/(\d+)/watch/providers", path): return WATCH if int(m[2]) % 2 == 0 else {"results": {}}
     if m := re.fullmatch(r"movie/(\d+)/release_dates", path):
         return {"results": [{"iso_3166_1": c, "release_dates": [{"release_date": day(n) + "T00:00:00.000Z", "type": t} for t, n in DATES.get(int(m[1]), []) if t]} for c in ("US", "IN")]}
-    if path == "person/900/combined_credits": return {"cast": [], "crew": [dict(film(f), media_type="movie") for f in FILMS if f[5] == "Asha Rao"]}
+    if path == "test/news": NEWS[:] = [dict(id=991, title="Second Meridian", media_type="movie", release_date=day(200), job="Director")]; return {}
+    if m := re.fullmatch(r"person/(\d+)", path): return person(int(m[1])) if int(m[1]) in PEOPLE else None
+    if path == "search/collection": return {"results": [dict(id=i, name=n, overview="An invented film series.", poster_path=pic("meridian", "p")) for i, (n, _) in SERIES.items() if q["query"][0].lower() in n.lower()]}
+    if m := re.fullmatch(r"collection/(\d+)", path):
+        n, ids = SERIES[int(m[1])]; return dict(id=int(m[1]), name=n, overview="An invented film series.", poster_path=pic("meridian", "p"), backdrop_path=pic("meridian", "b"), parts=[film(f) for f in FILMS if f[0] in ids])
+    if (m := re.fullmatch(r"(movie|tv)/(\d+)", path)) and m[1][0] + m[2] in UNIVERSE and not any(x[0] == int(m[2]) for x in FILMS + SHOWS): return known(m[1][0] + m[2])
     if path in ("movie/popular", "trending/all/week"): return {"results": [film(f) for f in FILMS]}
     if path == "trending/movie/week": return {"results": [dict(film(f), media_type="movie") for f in FILMS]}
     if path == "trending/tv/week": return {"results": [dict(show(s), media_type="tv") for s in SHOWS]}
@@ -52,7 +74,7 @@ def answer(path, q):
     if path == "tv/popular": return {"results": [show(s) for s in SHOWS]}
     if m := re.fullmatch(r"movie/(\d+)", path):
         f = next(f for f in FILMS if f[0] == int(m[1]))
-        return dict(film(f), runtime=f[2], vote_average=6 + f[0] % 4, vote_count=900, genres=[{"name": G[f[4]]}], credits={"crew": [{"name": f[5], "job": "Director"}], "cast": [{"name": "Ira Bell"}]}, **{"watch/providers": WATCH if f[0] % 2 else {"results": {}}})
+        return dict(film(f), runtime=f[2], vote_average=6 + f[0] % 4, vote_count=900, genres=[{"name": G[f[4]]}], credits={"crew": crew(f), "cast": cast(f)}, belongs_to_collection=next((dict(id=i, name=n) for i, (n, ids) in SERIES.items() if f[0] in ids), None), **{"watch/providers": WATCH if f[0] % 2 else {"results": {}}})
     if m := re.fullmatch(r"tv/(\d+)", path):
         s = next(s for s in SHOWS if s[0] == int(m[1])); a = q.get("append_to_response", [""])[0]
         d = dict(show(s), vote_average=8.1, vote_count=700, episode_run_time=[s[3]], genres=[{"name": "Thriller"}], seasons=[{"season_number": n, "name": ARCS.get(s[0], {}).get(n, f"Season {n}")} for n in range(len(s[2]) + 1)], created_by=[{"name": "Len Voss"}], **{"watch/providers": WATCH})
