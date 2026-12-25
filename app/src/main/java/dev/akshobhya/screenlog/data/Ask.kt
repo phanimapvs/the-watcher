@@ -345,21 +345,21 @@ private fun Lib.read(s: Step, services: Set<String>, today: LocalDate, zone: Zon
             if (list.isEmpty()) Answer("Nothing you haven't seen on the phone is close to ${like.joinToString(" or ") { it.name }}.") else Answer("Close to ${like.joinToString(", ") { it.name }}, from what's saved on the phone.", shown = list.map { Shown(it.first, it.third) })
         }
         Do.Genres -> {
-            val g = if (s.rules.isEmpty()) map.genres else groups(seen, among, ::score) { it.genreList }; val best = map.favourites(g); val most = map.mostWatched(g)
+            val g = if (s.rules.isEmpty()) map.genres else groups(seen, among, ::score, map.mean) { t -> t.genreList.map { Tag(it) } }; val best = map.favourites(g); val most = map.mostWatched(g)
             if (most.isEmpty() && best.isEmpty()) Answer("Watch and score a few titles first.") else
                 Answer(if (best.isNotEmpty()) "You score ${best[0].name.lowercase()} highest" + (if (most.isNotEmpty()) ", and watch ${most[0].name.lowercase()} most." else ".") else "You watch ${most[0].name.lowercase()} most. No genre has $ENOUGH scores yet, so I can't say which you like best.",
-                    facts = (if (best.isNotEmpty()) best.take(5).map { it.name to "${oneDecimal(it.average!!)} from ${it.scored}" } else most.take(5).map { it.name to clock(it.minutes) }), links = listOf("Taste map" to "taste"))
+                    facts = (if (best.isNotEmpty()) best.take(5).map { it.name to "${oneDecimal(it.average!!)} from ${it.scored}" } else most.take(5).map { it.name to clock(it.minutes) }), links = listOf("Cinema DNA" to "taste"))
         }
-        Do.Rare -> map.genres.filter { it.titles > 0 }.sortedBy { it.titles }.let { g -> if (seen.size < 10 || g.isEmpty()) Answer("I can tell once you've watched 10 titles. You're at ${seen.size}.") else Answer("You rarely watch ${g.take(3).joinToString(", ") { it.name.lowercase() }}.", facts = g.take(5).map { it.name to n(it.titles, "title") }, links = listOf("Taste map" to "taste"), more = listOf("Something outside my usual genres")) }
+        Do.Rare -> map.genres.filter { it.titles > 0 }.sortedBy { it.titles }.let { g -> if (seen.size < 10 || g.isEmpty()) Answer("I can tell once you've watched 10 titles. You're at ${seen.size}.") else Answer("You rarely watch ${g.take(3).joinToString(", ") { it.name.lowercase() }}.", facts = g.take(5).map { it.name to n(it.titles, "title") }, links = listOf("Cinema DNA" to "taste"), more = listOf("Something outside my usual genres")) }
         Do.Taste -> shifts(yearOf(today.year - 1, zone), yearOf(today.year, zone), "${today.year - 1}", "${today.year}").let { x -> if (x.isEmpty()) Answer("There isn't enough history in both ${today.year - 1} and ${today.year} to compare. It takes 5 titles in each.") else Answer(x.joinToString("\n") { "${it.what}: ${it.said}" }, links = listOf("Taste evolution" to "change")) }
         Do.People -> {
             val role = s.role ?: Role.Director
-            val g = groups(seen, among, ::score) { t -> if (role == Role.Director) listOf(t.director).takeIf { t.isFilm }.orEmpty() else if (role == Role.Actor) t.cast.split('|') else creditsOn[t.key].orEmpty().filter { it.role == role }.mapNotNull { artists[it.person]?.name } }.filter { it.scored > 0 }
+            val g = groups(seen, among, ::score, map.mean) { crew(it, role) }.filter { it.scored > 0 }
             // With fewer than two scored titles an average would just be that title.
             val best = map.favourites(g, 2).ifEmpty { map.favourites(g, 1) }.let { if (s.low) it.reversed() else it }.take(s.limit?.coerceIn(1, 20) ?: 5)
             if (best.isEmpty()) Answer("None of the titles you scored has a ${role.label.lowercase()} on record yet. Opening a title's page loads its people.") else
                 Answer("${best[0].name} has your ${if (s.low) "lowest" else "highest"} average, ${oneDecimal(best[0].average!!)} from ${n(best[0].scored, "title")}.", facts = best.map { it.name to "${oneDecimal(it.average!!)} from ${it.scored}" }, shown = best[0].best.take(12).show(),
-                    links = best.take(3).mapNotNull { b -> everyone[plain(b.name)]?.singleOrNull()?.takeIf { it.id > 0 }?.let { it.name to "person/${it.id}" } })
+                    links = best.take(3).filter { it.id.isNotEmpty() }.map { it.name to "person/${it.id}" })
         }
         Do.Follows -> fans.keys.mapNotNull(artists::get).filter { a -> s.role == null || mainRole(a) == s.role }.sortedBy { it.name }.let { f -> val w = s.role?.many?.lowercase() ?: "people"
             if (f.isEmpty()) Answer("You don't follow any $w yet. Open someone's page and tap Follow.", links = listOf("Search" to "search")) else Answer("You follow ${f.size} ${if (f.size == 1) s.role?.label?.lowercase() ?: "person" else w}.", links = f.take(30).map { it.name to "person/${it.id}" }) }

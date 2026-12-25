@@ -40,6 +40,11 @@ def film(f): return dict(original_language=["en", "ja", "ko"][f[0] % 3], origin_
 def show(s): return dict(original_language="en", origin_country=["GB"], id=s[0], name=s[1], first_air_date=day(-900), poster_path=pic(s[4], "p"), backdrop_path=pic(s[4], "b"), overview="An invented series used for testing.", genre_ids=[53], popularity=5)
 def eps(s, n): return [dict(season_number=n, episode_number=e, name=f"Chapter {e}", runtime=s[3], overview="Someone returns an umbrella that recorded a crime.", still_path=pic(["crimson", "district", "beacon", "meridian", "pines", "perigee"][(n + e) % 6], "b") if s[0] in (101, 105) else None,
     air_date=None if s[0] == 101 and n == 2 and e == 7 else day((-s[5] if n == len(s[2]) else -700) + 7 * (e - 1)) if s[0] == 101 else day(-300)) for e in range(1, s[2][n - 1] + 1)]
+WORDS = ["time travel", "artificial intelligence", "sea", "revenge", "aftercreditsstinger"]
+def words(i): return [{"id": 100 + n, "name": w} for n, w in enumerate(WORDS) if (i + n) % 3]
+# Films nobody has on record, for discovery zones: any language or genre you ask for.
+NEW = [(700 + i, n, 90 + 7 * i, p, 18, w) for i, (n, p, w) in enumerate([("Harbour of Kites", "beacon", "Mio Tanaka"), ("The Ninth Window", "pines", "Asha Rao"), ("Salt and Thunder", "crimson", "Len Voss"), ("A Map of Rain", "district", "Mio Tanaka")])]
+FOUND = {}  # what each was last found as, so its own page agrees
 WATCH = {"results": {c: {"flatrate": [{"provider_name": "Lumen"}, {"provider_name": "Tidebox"}]} for c in ("US", "IN")}}
 
 def answer(path, q):
@@ -49,6 +54,14 @@ def answer(path, q):
         r = [dict(film(f), media_type="movie") for f in FILMS if t in f[1].lower()] + [dict(show(s), media_type="tv") for s in SHOWS if t in s[1].lower()]
         r += [who(n, media_type="person", known_for=[film(FILMS[0]), film(FILMS[1])]) for n in ID if t in n.lower()]
         return {"results": r}
+    if path == "discover/movie" and "vote_count.gte" in q:
+        first = q.get("primary_release_date.gte", [f"{D.date.today().year - 9}-01-01"])[0]; ids = [int(x) for x in re.split("[,|]", q.get("with_genres", ["27"])[0])]; r = []
+        for f in (NEW[:3] if "with_genres" in q else NEW[2:]):
+            FOUND[f[0]] = dict(id=f[0], title=f[1], release_date=f"{int(first[:4]) + 4}-03-02", original_language=q.get("with_original_language", ["en"])[0], genre_ids=ids[:2], poster_path=pic(f[3], "p"), backdrop_path=pic(f[3], "b"), overview="Invented."); r.append(FOUND[f[0]])
+        return {"results": r}
+    if (m := re.fullmatch(r"movie/(\d+)", path)) and int(m[1]) in FOUND:
+        f = next(f for f in NEW if f[0] == int(m[1])); d = FOUND[f[0]]
+        return dict(d, runtime=f[2], vote_average=8.2, vote_count=900, genres=[{"name": G.get(i, "Drama")} for i in d["genre_ids"]], credits={"crew": crew(f), "cast": cast(f)}, keywords={"keywords": words(f[0])}, **{"watch/providers": WATCH})
     if path == "discover/movie":
         lo, hi = next(((q[k + ".gte"][0], q[k + ".lte"][0]) for k in ("release_date", "primary_release_date") if k + ".gte" in q))
         kind = {"3|2": 3, "4": 4}.get(q.get("with_release_type", [""])[0]); r = []
@@ -74,10 +87,10 @@ def answer(path, q):
     if path == "tv/popular": return {"results": [show(s) for s in SHOWS]}
     if m := re.fullmatch(r"movie/(\d+)", path):
         f = next(f for f in FILMS if f[0] == int(m[1]))
-        return dict(film(f), runtime=f[2], vote_average=6 + f[0] % 4, vote_count=900, genres=[{"name": G[f[4]]}], credits={"crew": crew(f), "cast": cast(f)}, belongs_to_collection=next((dict(id=i, name=n) for i, (n, ids) in SERIES.items() if f[0] in ids), None), **{"watch/providers": WATCH if f[0] % 2 else {"results": {}}})
+        return dict(film(f), runtime=f[2], vote_average=6 + f[0] % 4, vote_count=900, genres=[{"name": G[f[4]]}], keywords={"keywords": words(f[0])}, credits={"crew": crew(f), "cast": cast(f)}, belongs_to_collection=next((dict(id=i, name=n) for i, (n, ids) in SERIES.items() if f[0] in ids), None), **{"watch/providers": WATCH if f[0] % 2 else {"results": {}}})
     if m := re.fullmatch(r"tv/(\d+)", path):
         s = next(s for s in SHOWS if s[0] == int(m[1])); a = q.get("append_to_response", [""])[0]
-        d = dict(show(s), vote_average=8.1, vote_count=700, episode_run_time=[s[3]], genres=[{"name": "Thriller"}], seasons=[{"season_number": n, "name": ARCS.get(s[0], {}).get(n, f"Season {n}")} for n in range(len(s[2]) + 1)], created_by=[{"name": "Len Voss"}], **{"watch/providers": WATCH})
+        d = dict(show(s), vote_average=8.1, vote_count=700, episode_run_time=[s[3]], genres=[{"name": "Thriller"}], seasons=[{"season_number": n, "name": ARCS.get(s[0], {}).get(n, f"Season {n}")} for n in range(len(s[2]) + 1)], created_by=[{"name": "Len Voss"}], keywords={"results": words(s[0])}, **{"watch/providers": WATCH})
         for n in re.findall(r"season/(\d+)", a): d[f"season/{n}"] = {"episodes": eps(s, int(n))}
         return d
 

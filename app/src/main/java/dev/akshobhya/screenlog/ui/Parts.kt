@@ -296,7 +296,7 @@ fun Nothing(title: String, body: String, action: String? = null, modifier: Modif
 fun Line(i: Ico, name: String, value: String, onClick: () -> Unit) {
     val p = pal; val shape = RoundedCornerShape(26.dp)
     Row(Modifier.fillMaxWidth().tap(shape = shape, onClick = onClick).background(p.surf).border(1.dp, p.line, shape).heightIn(min = 62.dp).padding(18.dp, 8.dp), Arrangement.spacedBy(14.dp), Alignment.CenterVertically) {
-        Icon(i, p.accent); Txt(name, 16, Modifier.weight(1f)); Txt(value, 14, color = p.dim); Icon(Ico.Go, p.dim, 20.dp)
+        Icon(i, p.accent); Txt(name, 16, Modifier.weight(1f)); if (value.isNotEmpty()) Txt(value, 14, Modifier.widthIn(max = 110.dp), color = p.dim); Icon(Ico.Go, p.dim, 20.dp)
     }
 }
 
@@ -318,14 +318,15 @@ fun Meter(name: String, value: String, hint: String, part: Float, modifier: Modi
     }
 }
 
-/** Upright bars with a label under each. The tallest is bright. */
+/** Upright bars with a label under each, and with [say] what they stand for above. The tallest is bright. With [open], a bar that isn't empty can be tapped. */
 @Composable
-fun Columns(bars: List<Triple<String, Float, String>>, modifier: Modifier = Modifier, height: Dp = 96.dp) {
+fun Columns(bars: List<Triple<String, Float, String>>, modifier: Modifier = Modifier, height: Dp = 96.dp, say: Boolean = false, open: ((Int) -> Unit)? = null) {
     val p = pal; val top = bars.maxOfOrNull { it.second }?.takeIf { it > 0 } ?: 1f; val grow = remember { Animatable(0f) }
     LaunchedEffect(Unit) { grow.animateTo(1f, tween(600, easing = FastOutSlowInEasing)) }
     Row(modifier.fillMaxWidth(), Arrangement.spacedBy(if (bars.size > 8) 4.dp else 10.dp)) {
-        bars.forEach { (name, v, said) ->
-            Column(Modifier.weight(1f).semantics(mergeDescendants = true) { contentDescription = "$name, $said" }, horizontalAlignment = Alignment.CenterHorizontally) {
+        bars.forEachIndexed { i, (name, v, said) ->
+            Column(Modifier.weight(1f).then(if (open != null && v > 0) Modifier.tap(shape = RoundedCornerShape(8.dp)) { open(i) } else Modifier).semantics(mergeDescendants = true) { contentDescription = "$name, $said" }, horizontalAlignment = Alignment.CenterHorizontally) {
+                if (say) Txt(said, 13, Modifier.padding(bottom = 5.dp).clearAndSetSemantics {}, lines = 1)
                 Box(Modifier.fillMaxWidth().height(height).drawBehind {
                     val w = size.width.coerceAtMost(34.dp.toPx()); val h = (size.height * v / top * grow.value).coerceAtLeast(3.dp.toPx())
                     drawRoundRect(if (v <= 0) p.track else if (v == top) p.accent else p.mid, Offset((size.width - w) / 2, size.height - h), Size(w, h), CornerRadius(minOf(7.dp.toPx(), h / 2)))

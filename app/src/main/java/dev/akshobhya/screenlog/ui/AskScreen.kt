@@ -145,13 +145,14 @@ private fun Reply(l: Lib, s: AskState, a: Answer, newest: Boolean) {
 
 /** One recommendation: what it is, why it's here, and what you can do with it. */
 @Composable
-private fun Idea(l: Lib, x: Shown) {
+fun Idea(l: Lib, x: Shown, where: Boolean = false) {
     val ui = LocalUi.current; val p = pal; val t = l.titles[x.t.key] ?: x.t; val shape = RoundedCornerShape(24.dp); val listed = t.listedAt != null; val match = l.taste.match(t)
     Row(Modifier.fillMaxWidth().tap("Open ${t.name}", shape) { ui.scope.launch { ui.repo.remember(t); ui.go("title/ask/${t.key}") } }.background(p.surf).border(1.dp, p.line, shape).padding(10.dp), Arrangement.spacedBy(12.dp), Alignment.CenterVertically) {
         Art(t, "w185", Modifier.size(70.dp, 104.dp).clip(RoundedCornerShape(16.dp)), shared = "ask")
         Column(Modifier.weight(1f), Arrangement.spacedBy(4.dp)) {
             Txt(t.name, 17, lines = 2); Txt(listOfNotNull(t.year, t.minutes?.let(::clock), t.genreList.take(2).joinToString(", ").ifEmpty { null }).joinToString(" · "), 13, weight = Medium, color = p.dim, lines = 2)
             Txt(x.why, 14, weight = Medium, color = p.text, height = 19.sp); if (match != null && t.key !in l.seen) Txt("$match% match", 13, color = p.accent)
+            if (where) Txt(if (!t.streamingKnown(System.currentTimeMillis())) "Streaming not known" else if (t.watchOn.isEmpty()) "Not streaming in your country" else "On ${t.watchOn.split('|').take(3).joinToString(", ")}", 13, weight = Medium, color = p.dim, lines = 2)
         }
         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
             MarkBtn(if (listed) Ico.Check else Ico.Plus, if (listed) "Take ${t.name} off To watch" else "Add ${t.name} to To watch", listed, size = 44.dp) { ui.toggleList(t, t.listedAt) }

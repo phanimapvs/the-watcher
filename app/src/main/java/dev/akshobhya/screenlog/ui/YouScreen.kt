@@ -59,7 +59,7 @@ fun YouScreen(l: Lib) {
             Line(Ico.Star, "Your $book yearbook", if (remember(l, book) { l.yearOf(book, zone).enough }) "Ready" else "After 5 titles") { ui.go("year/$book") }
             Line(Ico.Book, "Journal", remember(l) { l.viewings.count { it.isMemory } }.let { if (it == 0) "" else if (it == 1) "1 memory" else "$it memories" }) { ui.go("journal") }
             Line(Ico.Week, "Timeline", "") { ui.go("timeline") }
-            Line(Ico.Chart, "Taste map", l.map.average?.let { "${it.second} scores" } ?: "") { ui.go("taste") }
+            Line(Ico.Chart, "Cinema DNA", l.map.scored.size.let { if (it == 0) "" else "$it scored" }) { ui.go("taste") }
             Line(Ico.Again, "Rewatches", remember(l) { l.rewatched().size }.let { if (it == 0) "" else titles(it) }) { ui.go("again") }
             Line(Ico.Swap, "Taste evolution", "") { ui.go("change") }
         }

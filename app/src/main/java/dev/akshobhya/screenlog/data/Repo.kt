@@ -35,13 +35,15 @@ class Lib(titles: List<Title>, episodes: List<Episode>, val viewings: List<Viewi
     val listed = titles.filter { it.listedAt != null }.sortedByDescending { it.listedAt }
     val taste = Taste(titles.mapNotNull { t -> rated[t.key]?.let(::scoreOf)?.let { t to it } })
     fun score(key: String) = rated[key]?.let(::scoreOf)
-    /** Worked out once, when a screen first asks. */
-    val map by lazy { TasteMap(this) }
+    /** Cinema DNA, each worked out once, when a screen first asks. */
+    val maps = java.util.concurrent.ConcurrentHashMap<Filter, TasteMap>()
+    val map get() = dna(Filter())
     val plans = extras.plans
     val planned = extras.planned.groupBy { it.plan }
     val follows = extras.follows.associateBy { it.title }
 
     val artists = extras.cast.artists.associateBy { it.id }
+    val byName by lazy { artists.values.groupBy { it.name } }
     val creditsOf = extras.cast.credits.groupBy { it.person }
     val creditsOn = extras.cast.credits.groupBy { it.title }
     val fans = extras.cast.fans.associateBy { it.person }
@@ -122,6 +124,15 @@ class Repo(private val dao: LibraryDao, private val tmdb: Tmdb, private val buil
         }.also { ideas = it; ideasAt = System.currentTimeMillis() }
     }
 
+    private val explored = java.util.concurrent.ConcurrentHashMap<String, List<Pair<Title, String>>>()
+    /** Three titles for a discovery zone, asked for only when you open it. TMDB hears the zone and at most three genres, never your history. */
+    suspend fun explore(l: Lib, z: Zone): List<Pair<Title, String>> = explored[z.area.name + z.id] ?: coroutineScope {
+        val today = LocalDate.now(); val like = withContext(Dispatchers.Default) { l.liked() }
+        val near = async { tmdb.discover(z, like, 200, today) }; val any = async { tmdb.discover(z, emptyList(), 50, today) }
+        val pool = l.titles.values + near.await() + any.await()
+        withContext(Dispatchers.Default) { l.suggest(z, pool, today) }.onEach { (t, _) -> remember(t); try { refresh(t.key) } catch (_: TmdbProblem) { /* shown without its length and services */ } }.also { if (it.isNotEmpty()) explored[z.area.name + z.id] = it }
+    }
+
     /** Loads someone's page and filmography, unless that was done in the last three days. */
     suspend fun loadPerson(id: Int) {
         if (System.currentTimeMillis() - (dao.artist(id)?.fetchedAt ?: 0) < 3 * DAY) return
@@ -198,8 +209,8 @@ class Repo(private val dao: LibraryDao, private val tmdb: Tmdb, private val buil
     /** Loads the full page, unless it was loaded in the last three days. */
     suspend fun refresh(key: String) {
         val old = dao.title(key)
-        // Pages saved before the app kept people load once more.
-        if (old != null && System.currentTimeMillis() - old.fetchedAt < 3 * 86_400_000L && dao.creditsOn(key) > 0 && old.language != null) return
+        // Pages saved before the app kept people or keywords load once more.
+        if (old != null && System.currentTimeMillis() - old.fetchedAt < 3 * 86_400_000L && dao.creditsOn(key) > 0 && old.language != null && old.keywords != null) return
         val page = tmdb.open(key)
         if (page.episodes.isNotEmpty()) dao.saveEpisodes(key, page.episodes)
         dao.save(page.title.copy(listedAt = dao.title(key)?.listedAt)); dao.saveCrew(page.people, page.credits)
@@ -225,9 +236,9 @@ class Repo(private val dao: LibraryDao, private val tmdb: Tmdb, private val buil
         val old = System.currentTimeMillis() - 150 * 86_400_000L
         dao.forget(old)
         l.follows.values.filter { System.currentTimeMillis() - it.checked > 86_400_000L }.sortedBy { it.checked }.take(10).forEach { try { check(it) } catch (_: TmdbProblem) { return } }
-        // To watch is renewed monthly, because streaming services change. Titles saved before the app kept languages load once more.
+        // To watch is renewed monthly, because streaming services change. Titles saved before the app kept languages or keywords load once more, and one that TMDB no longer has doesn't stop the rest.
         val month = System.currentTimeMillis() - 30 * DAY
-        l.library.filter { it.fetchedAt < old || it.language == null || it.listedAt != null && it.fetchedAt < month }.sortedByDescending { it.listedAt }.take(20).forEach { try { refresh(it.key) } catch (_: TmdbProblem) { return } }
+        l.library.filter { it.fetchedAt < old || it.language == null || it.keywords == null || it.listedAt != null && it.fetchedAt < month }.sortedByDescending { it.listedAt }.take(20).forEach { try { refresh(it.key) } catch (_: TmdbProblem.Server) { } catch (_: TmdbProblem) { return } }
         l.universes.values.firstOrNull { it.fetchedAt in 1 until old }?.let { u -> dao.saveUniverse(u.copy(fetchedAt = 0)); try { loadUniverse(u.id) } catch (_: TmdbProblem) { return } }
     }
 

@@ -48,6 +48,8 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
+import dev.akshobhya.screenlog.data.Area
+import dev.akshobhya.screenlog.data.Filter
 import dev.akshobhya.screenlog.data.Asker
 import dev.akshobhya.screenlog.data.Auto
 import dev.akshobhya.screenlog.data.Talks
@@ -147,7 +149,9 @@ private fun Root(app: App, go: String?, went: () -> Unit) {
                         page("again") { RewatchScreen(l) }
                         page("journal") { JournalScreen(l) }
                         page("timeline") { TimelineScreen(l) }
-                        page("change") { ChangeScreen(l) }
+                        page("change") { TasteScreen(l, 4) }
+                        page("facts/{f}/{name}/{keys}") { a -> FactsScreen(l, Filter.of(a("f")), a("name"), a("keys").split(',')) }
+                        page("zone/{area}/{id}") { a -> ZoneScreen(l, Area.valueOf(a("area")), a("id")) }
                         page("year/{y}") { a -> YearbookScreen(l, a("y").toInt()) }
                         page("day/{d}") { a -> DayScreen(l, LocalDate.ofEpochDay(a("d").toLong())) }
                         page("log/{key}") { a -> LogScreen(l, a("key")) }

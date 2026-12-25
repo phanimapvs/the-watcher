@@ -4,7 +4,7 @@
   <img alt="Android 8.0 or newer" src="https://img.shields.io/badge/Android-8.0%2B-3DDCBF?style=flat-square&labelColor=0D1413">
   <img alt="Kotlin 2.2" src="https://img.shields.io/badge/Kotlin-2.2-3DDCBF?style=flat-square&labelColor=0D1413">
   <img alt="Jetpack Compose" src="https://img.shields.io/badge/Jetpack-Compose-3DDCBF?style=flat-square&labelColor=0D1413">
-  <img alt="Version 0.9.0" src="https://img.shields.io/badge/version-0.9.0-3DDCBF?style=flat-square&labelColor=0D1413">
+  <img alt="Version 0.10.0" src="https://img.shields.io/badge/version-0.10.0-3DDCBF?style=flat-square&labelColor=0D1413">
   <img alt="No accounts, ads or trackers" src="https://img.shields.io/badge/accounts%2C_ads%2C_trackers-none-3DDCBF?style=flat-square&labelColor=0D1413">
 </p>
 
@@ -32,11 +32,11 @@
 
 ## Explore
 
-<img src="docs/readme/explore.webp" alt="A film series with progress and timeline, the To watch list sorted by length, and a taste map of genres and directors" width="100%">
+<img src="docs/readme/explore.webp" alt="A film series with progress and timeline, the To watch list sorted by length, and a map of favourite genres and directors" width="100%">
 
 - **93 universes and film series** are built in. You can remove any of them or make your own.
 - **Smart collections** fill themselves from rules, such as unseen thrillers under two hours.
-- **Taste map and yearbook** show what you really like.
+- **Cinema DNA and yearbook** show what you really like, how sure that is, what you haven't explored yet and how your taste changes.
 - **People** you follow, with their films and series.
 
 ## Ask your cinema

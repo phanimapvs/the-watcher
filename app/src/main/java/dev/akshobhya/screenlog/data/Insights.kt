@@ -85,41 +85,9 @@ fun Lib.why(t: Title): String? {
         near.isNotEmpty() -> gave(near) + ", also ${near[0].first.genreList.filter { it in t.genreList }.take(2).joinToString(" and ") { it.lowercase() }}."
         else -> null
     }
-    val genre = map.genres.filter { it.name in t.genreList && it.scored >= ENOUGH && it.average!! >= 7.5 }.maxByOrNull { it.average!! }
+    val genre = map.genres.filter { it.name in t.genreList && it.scored >= ENOUGH && it.average!! >= 7.5 }.maxByOrNull { it.adjusted!! }
         ?.let { "Your ${it.name.lowercase()} scores average ${oneDecimal(it.average!!)}, from ${it.scored} titles." }
     return listOfNotNull(first, genre).joinToString(" ").ifEmpty { null }
-}
-
-/** Fewer scores than this say little about a taste. */
-const val ENOUGH = 3
-
-/** A genre, person or decade: how much of it you watched, and how you scored it. */
-data class Group(val name: String, val titles: Int, val minutes: Int, val scored: Int, val average: Double?, val first: Long?, val best: List<Title>)
-
-/** One entry per name [of] gives, counting [views] and the scores that go with them. */
-fun groups(views: Map<String, List<Viewing>>, titles: Collection<Title>, score: (String) -> Double?, of: (Title) -> List<String>): List<Group> =
-    titles.filter { it.key in views || score(it.key) != null }.flatMap { t -> of(t).filter { it.isNotEmpty() }.distinct().map { it to t } }.groupBy({ it.first }, { it.second }).map { (name, list) ->
-        val v = list.flatMap { views[it.key].orEmpty() }; val s = list.mapNotNull { t -> score(t.key)?.let { t to it } }.sortedByDescending { it.second }
-        Group(name, list.count { it.key in views }, v.sumOf { it.minutes }, s.size, if (s.isEmpty()) null else s.map { it.second }.average(), v.minOfOrNull { it.at }, s.map { it.first })
-    }
-
-class TasteMap(private val l: Lib) {
-    private fun by(only: (Title) -> Boolean = { true }, of: (Title) -> List<String>) = groups(l.seen, l.titles.values.filter(only), l::score, of)
-    val genres = by { it.genreList }
-    /** TMDB gives series a creator rather than a director. */
-    val directors = by({ it.isFilm }) { listOf(it.director) }
-    val actors = by { it.cast.split('|') }
-    val decades = by { t -> listOfNotNull(t.year?.toIntOrNull()?.let { "${it / 10 * 10}s" }) }.sortedBy { it.name }
-    val average = l.viewings.mapNotNull { it.score }.let { if (it.isEmpty()) null else it.average() to it.size }
-    val films = l.viewings.filter { it.title[0] == 'm' }.sumOf { it.minutes }
-    val series = l.viewings.sumOf { it.minutes } - films
-
-    fun favourites(g: List<Group>, enough: Int = ENOUGH) = g.filter { it.scored >= enough }.sortedWith(compareByDescending<Group> { it.average }.thenByDescending { it.scored })
-    fun mostWatched(g: List<Group>) = g.filter { it.titles > 0 }.sortedWith(compareByDescending<Group> { it.minutes }.thenByDescending { it.titles })
-    /** Genres you first watched in the last three months, though you've been logging for longer. */
-    fun fresh(now: Long) = (now - 90 * DAY).let { since -> if (genres.none { (it.first ?: now) < since }) emptyList() else genres.filter { (it.first ?: 0) >= since } }
-    /** One title each, once you've watched ten. */
-    fun rare(watched: Int) = if (watched < 10) emptyList() else genres.filter { it.titles == 1 }
 }
 
 const val DAY = 86_400_000L

@@ -129,7 +129,7 @@ class LibraryTest {
             d.execSQL("INSERT INTO Viewing (id,title,season,episode,at,minutes) VALUES (1,'m1',0,0,10,100),(2,'m1',0,0,20,100),(3,'t1',1,1,5,40),(4,'t1',1,2,6,40)")
             d.execSQL("INSERT INTO Rating (title,season,episode,score,mood,note) VALUES ('m1',0,0,9.5,'Tense','Good'),('t1',1,1,8,'',''),('t1',0,0,7,'','')")
         }
-        helper.runMigrationsAndValidate("upgrade.db", 9, true).use { d ->
+        helper.runMigrationsAndValidate("upgrade.db", 10, true).use { d ->
             d.query("SELECT id, score, mood, note, spoiler, before FROM Viewing ORDER BY id").use { c ->
                 val rows = generateSequence { if (c.moveToNext()) (0..5).map { c.getString(it) } else null }.toList()
                 assertEquals(listOf("1", null, "", "", "0", "0"), rows[0]); assertEquals(listOf("2", "9.5", "Tense", "Good", "0", "0"), rows[1]); assertEquals(8.0, rows[2][1]!!.toDouble(), 0.0); assertNull(rows[3][1])

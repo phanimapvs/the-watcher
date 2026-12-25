@@ -48,7 +48,7 @@ class InsightsTest {
     @Test fun tasteTellsLovedFromOften() {
         val l = lib((1..3).map { film(it, "Animation") } + (4..8).map { film(it) } + film(9, "War"), (1..3).map { saw("m$it", 200, 9.0) } + (4..8).map { saw("m$it", 100, 6.0) } + saw("m9", 5, 10.0))
         assertEquals("one ten isn't a favourite", "Animation", l.map.favourites(l.map.genres)[0].name); assertEquals("Drama", l.map.mostWatched(l.map.genres)[0].name)
-        assertEquals(listOf("War"), l.map.fresh(now).map { it.name }); assertEquals(9, l.map.average!!.second); assertTrue(l.map.rare(9).isEmpty())
+        assertEquals(listOf("War"), l.map.fresh(now).map { it.name }); assertEquals(9, l.map.scored.size); assertTrue(l.map.rare().isEmpty())
         assertTrue("just started logging", lib(listOf(film(1)), listOf(saw("m1", 3))).map.fresh(now).isEmpty())
     }
 

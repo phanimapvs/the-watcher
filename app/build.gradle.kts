@@ -13,8 +13,8 @@ android {
         applicationId = "dev.akshobhya.screenlog"
         minSdk = 26
         targetSdk = 36
-        versionCode = 11
-        versionName = "0.9.0"
+        versionCode = 12
+        versionName = "0.10.0"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         buildConfigField("String", "API", "\"https://api.themoviedb.org/3/\"")
         buildConfigField("String", "IMG", "\"https://image.tmdb.org/t/p/\"")

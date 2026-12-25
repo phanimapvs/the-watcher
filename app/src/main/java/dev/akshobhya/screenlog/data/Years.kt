@@ -19,12 +19,15 @@ class Period(private val l: Lib, val views: List<Viewing>) {
     val scores = views.mapNotNull { it.score }
     val average = if (scores.isEmpty()) null else scores.average()
     /** A film's latest score in this time, or the average of a series' episodes. */
-    private fun score(key: String): Double? = by[key].orEmpty().filter { it.score != null }.let { v -> if (v.isEmpty()) null else if (key[0] == 'm') v.maxBy { it.at }.score else v.map { it.score!! }.average() }
+    private fun score(key: String): Double? = scoreIn(by[key].orEmpty())
     val scored = titles.mapNotNull { t -> score(t.key)?.let { t to it } }.sortedByDescending { it.second }
-    val genres by lazy { groups(by, titles, ::score) { it.genreList }.sortedByDescending { it.minutes } }
-    val directors by lazy { groups(by, titles.filter { it.isFilm }, ::score) { listOf(it.director) } }
+    private val mean = if (scored.isEmpty()) null else scored.map { it.second }.average()
+    val genres by lazy { groups(by, titles, ::score, mean) { t -> t.genreList.map { Tag(it) } }.sortedByDescending { it.minutes } }
+    val directors by lazy { groups(by, titles, ::score, mean) { l.crew(it, Role.Director) } }
     /** Under five titles a comparison or a yearbook would say more than you did. */
     val enough get() = by.size >= 5
+    /** How many of its titles, in percent, have this genre. */
+    fun part(genre: String) = if (titles.isEmpty()) 0 else titles.count { genre in it.genreList } * 100 / titles.size
     fun share(minutes: Int) = if (this.minutes == 0) 0 else (minutes * 100L / this.minutes).toInt()
 }
 
@@ -54,13 +57,19 @@ fun Lib.shifts(a: Period, b: Period, before: String, after: String): List<Shift>
     val ga = a.genres.firstOrNull(); val gb = b.genres.firstOrNull()
     if (ga != null && gb != null && a.minutes > 0 && b.minutes > 0) out += Shift("Your main genre", if (ga.name == gb.name) "${ga.name} led both times." else "From ${ga.name.lowercase()} in $before to ${gb.name.lowercase()} in $after.")
     // New to you means never watched before that time, not just missing from the other one.
-    val start = b.views.minOf { it.at }; val known = viewings.filter { it.at < start }.map { it.title }.toSet().mapNotNull(titles::get).flatMap { it.genreList }.toSet()
+    val start = b.views.minOf { it.at }; val past = viewings.filter { it.at < start }.map { it.title }.toSet().mapNotNull(titles::get); val known = past.flatMap { it.genreList }.toSet()
     val new = b.genres.map { it.name }.filter { it !in known }
     if (new.isNotEmpty()) out += Shift("New genres", "You watched ${new.take(3).joinToString(" and ") { it.lowercase() }} for the first time in $after.")
-    val loved = b.directors.filter { it.scored >= 2 && it.average!! >= 8 && a.directors.none { d -> d.name == it.name && d.scored >= 2 && d.average!! >= 8 } }.sortedByDescending { it.average }.take(2)
+    val loved = b.directors.filter { it.scored >= 2 && it.average!! >= 8 && a.directors.none { d -> d.name == it.name && d.scored >= 2 && d.average!! >= 8 } }.sortedByDescending { it.adjusted }.take(2)
     if (loved.isNotEmpty()) out += Shift("New favourites", loved.joinToString(" ") { "${it.name}: ${it.scored} films, ${oneDecimal(it.average!!)} on average." })
     val fa = a.share(a.filmMinutes); val fb = b.share(b.filmMinutes)
     if (abs(fa - fb) >= 10) out += Shift(if (fb > fa) "More films" else "More series", "Films took $fa% of your time in $before and $fb% in $after.")
+    val moved = (a.genres + b.genres).map { it.name }.distinct().maxByOrNull { abs(a.part(it) - b.part(it)) }?.takeIf { abs(a.part(it) - b.part(it)) >= 10 }
+    if (moved != null) out += Shift(if (b.part(moved) > a.part(moved)) "More ${moved.lowercase()}" else "Less ${moved.lowercase()}", "In $before, ${a.part(moved)}% of your titles were ${moved.lowercase()}. In $after, ${b.part(moved)}% were.")
+    fun new(what: String, of: (Title) -> List<String>) { val was = past.flatMap(of).toSet(); val now = b.titles.flatMap(of).distinct().filter { it !in was }; if (now.isNotEmpty()) out += Shift("$what new to you", now.take(3).joinToString(", ") + if (now.size > 3) " and ${now.size - 3} more." else ".") }
+    new("Directors") { t -> crew(t, Role.Director).map { it.name } }; new("Composers") { t -> crew(t, Role.Composer).map { it.name } }; new("Decades") { listOfNotNull(it.decade) }
+    val again = b.views.count { it.score != null && isAgain(it) }
+    if (again > 0) out += Shift("Where the scores come from", "Of your ${b.scores.size} scores in $after, $again ${if (again == 1) "is" else "are"} for something you had already seen. The others are for new viewings.")
     return out
 }
 
@@ -81,7 +90,7 @@ fun Lib.yearbook(year: Int, zone: ZoneId): List<Leaf> {
     if (best != null) out += Leaf("Your highest score", oneDecimal(best.second), "${best.first.name}.", best.first)
     if (worst != null && p.scored.size >= 5 && worst.second < 6) out += Leaf("Your lowest score", oneDecimal(worst.second), "${worst.first.name}. They can't all be good.", worst.first)
     p.genres.firstOrNull()?.takeIf { it.minutes > 0 }?.let { g -> out += Leaf("Most-watched genre", g.name, "${clock(g.minutes)} across ${n(g.titles, "title")}.", p.titles.firstOrNull { g.name in it.genreList }) }
-    p.directors.filter { it.scored >= 2 }.maxWithOrNull(compareBy({ it.average }, { it.scored }))?.let { d -> out += Leaf("Favourite director", d.name, "${d.scored} films, ${oneDecimal(d.average!!)} on average.", d.best.firstOrNull()) }
+    p.directors.filter { it.scored >= 2 }.maxWithOrNull(compareBy({ it.adjusted }, { it.scored }))?.let { d -> out += Leaf("Favourite director", d.name, "${d.scored} films, ${oneDecimal(d.average!!)} on average.", d.best.firstOrNull()) }
     p.views.filter(::isAgain).groupBy { it.title }.maxByOrNull { it.value.size }?.let { (k, v) -> titles[k]?.let { t -> out += Leaf("Back for more", t.name, if (!t.isFilm) "You watched ${n(v.size, "episode")} again." else if (v.size == 1) "You watched it again." else "You watched it again ${v.size} times.", t) } }
     if (p.scores.size >= 5) out += Leaf("Your average", oneDecimal(p.average!!), "From ${p.scores.size} scores.")
     val per = p.views.groupBy { dayOf(it.at, zone).monthValue }

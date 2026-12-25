@@ -1,5 +1,7 @@
 package dev.akshobhya.screenlog.ui
 
+import kotlinx.coroutines.withContext
+import kotlinx.coroutines.Dispatchers
 import android.app.DatePickerDialog
 import androidx.compose.foundation.*
 import androidx.compose.foundation.layout.*
@@ -111,18 +113,28 @@ private data class Span(val name: String, val from: LocalDate, val to: LocalDate
 private fun year(y: Int) = Span("$y", LocalDate.of(y, 1, 1), LocalDate.of(y, 12, 31))
 private fun half(y: Int, n: Int) = if (n == 1) Span("early $y", LocalDate.of(y, 1, 1), LocalDate.of(y, 6, 30)) else Span("late $y", LocalDate.of(y, 7, 1), LocalDate.of(y, 12, 31))
 
+/** Two stretches of time with everything counted from them. */
+private class Sides(val a: Period, val b: Period, val names: Pair<String, String>, val weeks: Pair<Double, Double>, val said: List<Shift>)
+
+/** The last part of Cinema DNA. */
 @Composable
-fun ChangeScreen(l: Lib) {
+fun Evolution(l: Lib) {
     val p = pal; val zone = ZoneId.systemDefault(); val now = LocalDate.now()
     val years = remember(l) { l.viewings.map { dayOf(it.at, zone).year }.distinct().sorted() }
     var mode by rememberSaveable { mutableIntStateOf(0) }; var ya by rememberSaveable { mutableIntStateOf(years.getOrElse(years.size - 2) { now.year - 1 }) }; var yb by rememberSaveable { mutableIntStateOf(years.lastOrNull() ?: now.year) }
+    var look by rememberSaveable { mutableIntStateOf(0) }
     val own = rememberSaveable { mutableStateOf(listOf(now.minusMonths(12), now.minusMonths(6).minusDays(1), now.minusMonths(6), now).map { it.toEpochDay() }) }
     fun d(i: Int) = LocalDate.ofEpochDay(own.value[i])
     val (a, b) = when (mode) { 0 -> year(ya) to year(yb); 1 -> half(yb, 1) to half(yb, 2); else -> Span("the first dates", d(0), d(1)) to Span("the second dates", d(2), d(3)) }
-    val pa = remember(l, a) { l.period(a.from, a.to, zone) }; val pb = remember(l, b) { l.period(b.from, b.to, zone) }
-    val names = if (mode == 2) "First" to "Second" else a.name.replaceFirstChar { it.uppercase() } to b.name.replaceFirstChar { it.uppercase() }
-    Column(Modifier.fillMaxSize().statusBarsPadding().verticalScroll(rememberScrollState()).navigationBarsPadding().padding(bottom = 28.dp), Arrangement.spacedBy(12.dp)) {
-        Top("Taste evolution")
+    // Time that hasn't happened yet doesn't count against how often you watched.
+    fun weeks(s: Span) = ((minOf(s.to, now).toEpochDay() - s.from.toEpochDay() + 1) / 7.0).coerceAtLeast(1.0)
+    val sides = produceState<Sides?>(null, l, a, b) {
+        value = withContext(Dispatchers.Default) {
+            val pa = l.period(a.from, a.to, zone); val pb = l.period(b.from, b.to, zone)
+            Sides(pa, pb, if (mode == 2) "First" to "Second" else a.name.replaceFirstChar { it.uppercase() } to b.name.replaceFirstChar { it.uppercase() }, weeks(a) to weeks(b), l.shifts(pa, pb, a.name, b.name))
+        }
+    }.value
+    Column(Modifier.fillMaxWidth(), Arrangement.spacedBy(12.dp)) {
         Chips { listOf("Two years", "Halves of a year", "My own dates").forEachIndexed { i, n -> Chip(n, mode == i) { mode = i } } }
         val all = (years + now.year).distinct()
         if (mode == 0) { YearRow("From", all, ya) { ya = it }; YearRow("To", all, yb) { yb = it } }
@@ -133,32 +145,35 @@ fun ChangeScreen(l: Lib) {
                 listOf(i, i + 1).forEach { k -> DateChip(d(k)) { x -> own.value = own.value.toMutableList().also { o -> o[k] = x.toEpochDay(); if (o[i] > o[i + 1]) o[if (k == i) i + 1 else i] = x.toEpochDay() } } }
             }
         }
+        val s = sides ?: return@Column; val pa = s.a; val pb = s.b; val names = s.names
         if (!pa.enough || !pb.enough) return@Column Card(Modifier.padding(horizontal = 14.dp)) {
             Heading("Not enough to compare yet", size = 18)
             Txt("Each side needs at least 5 titles. ${names.first} has ${pa.by.size} and ${names.second.lowercase()} has ${pb.by.size}, so any change shown here would be a guess.", 15, Modifier.padding(top = 8.dp), Medium, p.text, height = 21.sp)
         }
         Card(Modifier.padding(horizontal = 14.dp)) {
             Row(Modifier.fillMaxWidth()) { Txt("", 14, Modifier.weight(1.1f)); Txt(names.first, 15, Modifier.weight(1f), Heavy, p.dim); Txt(names.second, 15, Modifier.weight(1f), Heavy, p.accent) }
-            // Time that hasn't happened yet doesn't count against how often you watched.
-            fun weeks(s: Span) = ((minOf(s.to, now).toEpochDay() - s.from.toEpochDay() + 1) / 7.0).coerceAtLeast(1.0)
-            listOf(Triple("Films", "${pa.films}", "${pb.films}"), Triple("Episodes", "${pa.episodes}", "${pb.episodes}"), Triple("Time", clock(pa.minutes / 60 * 60), clock(pb.minutes / 60 * 60)), Triple("A week", clock((pa.minutes / weeks(a)).toInt()), clock((pb.minutes / weeks(b)).toInt())), Triple("Average", pa.average?.let(::oneDecimal) ?: "–", pb.average?.let(::oneDecimal) ?: "–"), Triple("On films", "${pa.share(pa.filmMinutes)}%", "${pb.share(pb.filmMinutes)}%")).forEach { (n, x, y) ->
+            listOf(Triple("Films", "${pa.films}", "${pb.films}"), Triple("Series", "${pa.by.size - pa.films}", "${pb.by.size - pb.films}"), Triple("Episodes", "${pa.episodes}", "${pb.episodes}"), Triple("Time", clock(pa.minutes / 60 * 60), clock(pb.minutes / 60 * 60)), Triple("A week", clock((pa.minutes / s.weeks.first).toInt()), clock((pb.minutes / s.weeks.second).toInt())), Triple("Average", pa.average?.let(::oneDecimal) ?: "–", pb.average?.let(::oneDecimal) ?: "–"), Triple("On films", "${pa.share(pa.filmMinutes)}%", "${pb.share(pb.filmMinutes)}%")).forEach { (n, x, y) ->
                 Row(Modifier.fillMaxWidth().padding(top = 12.dp)) { Txt(n, 15, Modifier.weight(1.1f), Medium, p.text); Txt(x, 17, Modifier.weight(1f), Heavy); Txt(y, 17, Modifier.weight(1f), Heavy) }
             }
+            Txt("The average counts every score you gave in that time, on the day you watched.", 13, Modifier.padding(top = 12.dp), Medium, p.dim, height = 18.sp)
         }
         Card(Modifier.padding(horizontal = 14.dp)) {
-            Heading("Where your time went", size = 18); Txt("The share of each genre, ${names.first.lowercase()} above and ${names.second.lowercase()} below. A title counts for each of its genres", 14, Modifier.padding(top = 5.dp, bottom = 6.dp), Medium, p.dim, height = 19.sp)
-            val genres = remember(pa, pb) { (pa.genres.take(5) + pb.genres.take(5)).map { it.name }.distinct().sortedByDescending { g -> pb.genres.firstOrNull { it.name == g }?.minutes ?: 0 }.take(7) }
+            Heading("Genres", size = 18)
+            Switch(listOf("Time", "Titles", "Scores"), look, Modifier.padding(top = 12.dp, bottom = 10.dp)) { look = it }
+            Txt(when (look) { 0 -> "The share of your time"; 1 -> "The share of your titles"; else -> "Your average, for genres with $ENOUGH scored titles each time" } + ", ${names.first.lowercase()} above and ${names.second.lowercase()} below. A title counts for each of its genres.", 14, Modifier.padding(bottom = 6.dp), Medium, p.dim, height = 19.sp)
+            fun of(x: Period, g: String): Double? { val k = x.genres.firstOrNull { it.name == g }; return when (look) { 0 -> x.share(k?.minutes ?: 0).toDouble(); 1 -> x.part(g).toDouble(); else -> k?.takeIf { it.scored >= ENOUGH }?.average } }
+            val genres = (pa.genres + pb.genres).map { it.name }.distinct().filter { of(pa, it) != null && of(pb, it) != null }.sortedByDescending { of(pb, it)!! + of(pa, it)!! / 100 }.take(7)
+            if (genres.isEmpty()) Txt("No genre has that many scores both times.", 15, Modifier.padding(vertical = 8.dp), Medium, p.text)
             genres.forEach { g ->
-                val x = pa.share(pa.genres.firstOrNull { it.name == g }?.minutes ?: 0); val y = pb.share(pb.genres.firstOrNull { it.name == g }?.minutes ?: 0)
-                Row(Modifier.padding(top = 10.dp), verticalAlignment = Alignment.CenterVertically) { Txt(g, 15, Modifier.weight(1f), lines = 1); Txt("$x% to $y%", 14, color = p.accent) }
+                val x = of(pa, g)!!; val y = of(pb, g)!!; val full = if (look == 2) 10.0 else 100.0
+                Row(Modifier.padding(top = 10.dp), verticalAlignment = Alignment.CenterVertically) { Txt(g, 15, Modifier.weight(1f), lines = 1); Txt(if (look == 2) "${oneDecimal(x)} to ${oneDecimal(y)}" else "${x.toInt()}% to ${y.toInt()}%", 14, color = p.accent) }
                 Box(Modifier.padding(top = 6.dp).fillMaxWidth().height(16.dp).drawBehind {
                     val h = 7.dp.toPx(); val r = CornerRadius(h / 2)
-                    listOf(x to p.track, y to p.accent).forEachIndexed { i, (v, c) -> if (v > 0) drawRoundRect(c, Offset(0f, i * (h + 2.dp.toPx())), Size((size.width * v / 100).coerceAtLeast(h), h), r) }
+                    listOf(x to p.track, y to p.accent).forEachIndexed { i, (v, c) -> if (v > 0) drawRoundRect(c, Offset(0f, i * (h + 2.dp.toPx())), Size((size.width * v / full).toFloat().coerceAtLeast(h), h), r) }
                 })
             }
         }
-        val said = remember(pa, pb) { l.shifts(pa, pb, a.name, b.name) }
-        said.forEach { s -> Card(Modifier.padding(horizontal = 14.dp)) { Txt(s.what, 14, color = p.accent); Txt(s.said, 16, Modifier.padding(top = 6.dp), Medium, height = 23.sp) } }
+        s.said.forEach { x -> Card(Modifier.padding(horizontal = 14.dp)) { Txt(x.what, 14, color = p.accent); Txt(x.said, 16, Modifier.padding(top = 6.dp), Medium, height = 23.sp) } }
     }
 }
 
@@ -168,7 +183,7 @@ private fun YearRow(name: String, years: List<Int>, on: Int, set: (Int) -> Unit)
 }
 
 @Composable
-private fun DateChip(d: LocalDate, set: (LocalDate) -> Unit) {
+fun DateChip(d: LocalDate, set: (LocalDate) -> Unit) {
     val ctx = LocalContext.current
     Chip(d.format(DateTimeFormatter.ofPattern("d MMM yyyy")), false) { DatePickerDialog(ctx, { _, y, m, x -> set(LocalDate.of(y, m + 1, x)) }, d.year, d.monthValue - 1, d.dayOfMonth).apply { datePicker.maxDate = System.currentTimeMillis() }.show() }
 }

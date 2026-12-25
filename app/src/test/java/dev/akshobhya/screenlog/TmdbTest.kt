@@ -11,6 +11,7 @@ import org.junit.Assert.*
 import org.junit.Before
 import org.junit.Test
 import java.net.InetAddress
+import java.time.LocalDate
 import java.net.UnknownHostException
 
 class TmdbTest {
@@ -81,6 +82,22 @@ class TmdbTest {
         assertEquals("A", likedLately(l)?.name)
         val ideas = Ideas(a, row.takeLast(1), row, row).newTo(l)
         assertEquals(listOf("D"), ideas.similar.map { it.name }); assertTrue(ideas.films.isEmpty()); assertTrue(ideas.series.isEmpty())
+    }
+
+    @Test fun keywordsForFilmsAndSeries() = runBlocking {
+        answer("""{"id":7,"title":"A","keywords":{"keywords":[{"id":4379,"name":"time travel"},{"id":4379,"name":"time travel"},{"id":5,"name":"cat|dog"}]}}""")
+        val t = tmdb.open("m7").title; assertEquals("no doubles", "4379 time travel|5 cat/dog", t.keywords); assertEquals(listOf("time travel", "cat/dog"), t.keywordList)
+        assertTrue(server.takeRequest().url.queryParameter("append_to_response")!!.endsWith(",keywords"))
+        answer("""{"id":8,"name":"B","keywords":{"results":[{"id":9,"name":"sea"}]}}"""); assertEquals("9 sea", tmdb.open("t8").title.keywords)
+        answer("""{"id":7,"title":"A"}"""); assertEquals("asked, and it has none", "", tmdb.open("m7").title.keywords); assertNull("not asked yet", Title("m1", "").keywords)
+    }
+
+    @Test fun aZoneSendsNothingButTheZoneAndGenres() = runBlocking {
+        val today = LocalDate.of(2026, 12, 25); suspend fun asked(z: Zone, like: List<String>): Map<String, String?> { answer("""{"results":[{"id":1,"title":"A","genre_ids":[18]}]}"""); assertEquals("m1", tmdb.discover(z, like, 200, today)[0].key); val u = server.takeRequest().url; return u.queryParameterNames.associateWith(u::queryParameter) - "api_key" }
+        val ja = asked(Zone(Area.Language, "ja", "Japanese"), listOf("Science Fiction", "Drama")); assertEquals("878|18", ja["with_genres"]); assertEquals("ja", ja["with_original_language"]); assertEquals("2026-12-25", ja["primary_release_date.lte"])
+        assertEquals("37,18", asked(Zone(Area.Genre, "Western", "Western"), listOf("Western", "Drama"))["with_genres"]); assertEquals("37", asked(Zone(Area.Genre, "Western", "Western"), emptyList())["with_genres"])
+        val old = asked(Zone(Area.Decade, "1970s", "1970s"), emptyList()); assertEquals("1970-01-01" to "1979-12-31", old["primary_release_date.gte"] to old["primary_release_date.lte"])
+        assertEquals(setOf("sort_by", "include_adult", "vote_count.gte", "primary_release_date.gte", "primary_release_date.lte"), old.keys)
     }
 
     @Test fun missingFieldsAreNull() = runBlocking {

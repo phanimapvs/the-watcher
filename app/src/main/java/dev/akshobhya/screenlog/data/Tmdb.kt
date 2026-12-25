@@ -68,6 +68,8 @@ data class Page(val title: Title, val episodes: List<Episode>, val people: List<
 @Serializable private data class Dates(val results: List<DatesIn> = emptyList())
 @Serializable private data class SeasonRef(@SerialName("season_number") val number: Int, val name: String? = null)
 @Serializable private data class Land(@SerialName("iso_3166_1") val code: String = "")
+/** TMDB names the list differently for films and series. */
+@Serializable private data class Words(val keywords: List<Named> = emptyList(), val results: List<Named> = emptyList())
 @Serializable private data class Detail(
     val id: Int,
     val title: String? = null,
@@ -90,6 +92,7 @@ data class Page(val title: Title, val episodes: List<Episode>, val people: List<
     @SerialName("vote_average") val vote: Double = 0.0,
     @SerialName("vote_count") val votes: Int = 0,
     @SerialName("watch/providers") val offers: Regions = Regions(),
+    val keywords: Words = Words(),
 ) {
     /** Where it comes from; where it was made when TMDB doesn't say. */
     val country get() = from.ifEmpty { madeIn.map { it.code } }.filter { it.isNotEmpty() }.joinToString("|")
@@ -107,6 +110,9 @@ data class Page(val title: Title, val episodes: List<Episode>, val people: List<
 
 // TMDB's own genre ids; search results carry only the numbers.
 private val GENRES = mapOf(28 to "Action", 12 to "Adventure", 16 to "Animation", 35 to "Comedy", 80 to "Crime", 99 to "Documentary", 18 to "Drama", 10751 to "Family", 14 to "Fantasy", 36 to "History", 27 to "Horror", 10402 to "Music", 9648 to "Mystery", 10749 to "Romance", 878 to "Science Fiction", 10770 to "TV Movie", 53 to "Thriller", 10752 to "War", 37 to "Western", 10759 to "Action & Adventure", 10762 to "Kids", 10763 to "News", 10764 to "Reality", 10765 to "Sci-Fi & Fantasy", 10766 to "Soap", 10767 to "Talk", 10768 to "War & Politics")
+
+/** What films can be; the others are for television. */
+val FILM_GENRES = GENRES.filterKeys { it < 10759 }.values.sorted()
 
 private fun String?.orNull() = this?.takeIf { it.isNotBlank() }
 
@@ -192,6 +198,17 @@ class Tmdb(
 
     val country get() = region()
 
+    /** Well-liked films in a discovery zone, with one of the genres in [like] if there are any. */
+    suspend fun discover(z: Zone, like: List<String>, votes: Int, today: LocalDate): List<Title> {
+        val ids = GENRES.entries.associate { (id, n) -> n to "$id" }; val near = like.filter { it != z.id }.mapNotNull(ids::get)
+        // TMDB reads a comma as "and", a bar as "or".
+        val genres = if (z.area == Area.Genre) listOfNotNull(ids[z.id], near.firstOrNull()).joinToString(",") else near.joinToString("|")
+        val from = z.id.dropLast(1).toIntOrNull().takeIf { z.area == Area.Decade }
+        val query = listOfNotNull("sort_by" to "vote_average.desc", "include_adult" to "false", "vote_count.gte" to "$votes", if (genres.isEmpty()) null else "with_genres" to genres, if (z.area == Area.Language) "with_original_language" to z.id else null,
+            from?.let { "primary_release_date.gte" to "$it-01-01" }, "primary_release_date.lte" to minOf(today, LocalDate.of((from ?: 9000) + 9, 12, 31)).toString())
+        return read<Hits>(get("discover/movie", *query.toTypedArray())).results.mapNotNull { title(it.copy(type = "movie")) }
+    }
+
     /** What came out in the last month and what comes in the next four. TMDB's list for your country gives the date there; the worldwide list only fills gaps, as an estimate. */
     suspend fun releases(today: LocalDate): List<Release> = coroutineScope {
         val r = region()
@@ -243,7 +260,7 @@ class Tmdb(
     suspend fun open(key: String): Page {
         val film = key[0] == 'm'
         val id = key.substring(1)
-        val d = read<Detail>(get(if (film) "movie/$id" else "tv/$id", "append_to_response" to "credits,watch/providers"))
+        val d = read<Detail>(get(if (film) "movie/$id" else "tv/$id", "append_to_response" to "credits,watch/providers,keywords"))
         val title = Title(
             key = key, name = (d.title ?: d.name).orEmpty(), released = (d.released ?: d.firstAired).orNull(),
             poster = d.poster, backdrop = d.backdrop,
@@ -255,6 +272,7 @@ class Tmdb(
             fetchedAt = now(), vote = d.vote.takeIf { d.votes >= 50 },
             seasons = d.seasons.filter { it.number > 0 && !it.name.isNullOrBlank() && !it.name.trim().equals("Season ${it.number}", ignoreCase = true) }.joinToString("\n") { "${it.number} ${it.name!!.trim()}" },
             collection = d.collection?.id, collectionName = d.collection?.name.orEmpty(), language = d.language.orEmpty(), country = d.country,
+            keywords = (d.keywords.keywords + d.keywords.results).filter { it.name.isNotBlank() }.distinctBy { it.id }.joinToString("|") { "${it.id} ${it.name.trim().replace('|', '/')}" },
         )
         // TMDB adds up to 20 extra parts to one answer, so a whole series is usually two requests.
         val episodes = if (film) emptyList() else d.seasons.map { it.number }.filter { it > 0 }.chunked(20).flatMap { numbers ->

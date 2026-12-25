@@ -48,7 +48,10 @@ data class Title(
     /** TMDB's two-letter codes. Null until a page has been loaded that says; empty when TMDB doesn't know. */
     val language: String? = null,
     @ColumnInfo(defaultValue = "") val country: String = "",
+    /** TMDB's story keywords, each its number, a space and its name. Null until a page has been loaded that says; as fresh as [fetchedAt]. */
+    val keywords: String? = null,
 ) {
+    val keywordList get() = keywords.orEmpty().split('|').filter { it.isNotEmpty() }.map { it.substringAfter(' ') }
     fun seasonName(n: Int) = "Season $n" + (seasons.lineSequence().firstOrNull { it.startsWith("$n ") }?.let { ", " + it.substringAfter(' ') } ?: "")
     val isFilm get() = key[0] == 'm'
     val id get() = key.substring(1).toInt()
@@ -335,8 +338,8 @@ data class Watched(val title: String, val ids: List<Long>, val listedAt: Long?, 
 
 @Database(
     entities = [Title::class, Episode::class, Viewing::class, Rating::class, Recent::class, Track::class, Sitting::class, Shelf::class, ShelfItem::class, Plan::class, PlanItem::class, Follow::class,
-        Artist::class, Credit::class, Fan::class, Universe::class, UniverseItem::class, Smart::class], version = 9,
-    autoMigrations = [AutoMigration(1, 2, ScoresJoinViewings::class), AutoMigration(2, 3), AutoMigration(3, 4), AutoMigration(4, 5), AutoMigration(5, 6), AutoMigration(6, 7), AutoMigration(7, 8), AutoMigration(8, 9)],
+        Artist::class, Credit::class, Fan::class, Universe::class, UniverseItem::class, Smart::class], version = 10,
+    autoMigrations = [AutoMigration(1, 2, ScoresJoinViewings::class), AutoMigration(2, 3), AutoMigration(3, 4), AutoMigration(4, 5), AutoMigration(5, 6), AutoMigration(6, 7), AutoMigration(7, 8), AutoMigration(8, 9), AutoMigration(9, 10)],
 )
 abstract class Library : RoomDatabase() {
     abstract fun dao(): LibraryDao
