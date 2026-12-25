@@ -100,12 +100,16 @@ class H(BaseHTTPRequestHandler):
     def do_GET(self):
         u = urlparse(self.path); q = parse_qs(u.query); code, kind = 200, "application/json"
         if u.path == "/ai/v1/models": body = json.dumps({"data": [{"id": "small-test"}, {"id": "big-test"}, {"id": "text-embedding-x"}]}).encode(); code = 401 if self.headers.get("Authorization") == "Bearer bad" else 200
+        elif u.path == "/update": v = open(UPDATE).read().strip() if os.path.exists(UPDATE) else ""; code = 200 if v else 503; body = json.dumps({"tag_name": f"v{v}", "body": "Intro\n\n- A first new thing\n- A second new thing", "assets": [{"browser_download_url": f"https://github.com/phanimapvs/the-watcher/releases/download/v{v}/The-Watcher-{v}.apk"}]}).encode()
         elif u.path.startswith("/t/p/"): body, kind = open(os.path.join(ART, os.path.basename(u.path)), "rb").read(), "image/jpeg"
         else:
             key = q.get("api_key", [self.headers.get("Authorization", "")])[0]
             r = None if key.startswith("bad") else answer(u.path.removeprefix("/3/"), q)
             code = 401 if key.startswith("bad") else 200 if r is not None else 404; body = json.dumps(r or {}).encode()
         self.send_response(code); self.send_header("Content-Type", kind); self.send_header("Content-Length", str(len(body))); self.end_headers(); self.wfile.write(body)
+
+# The version /update answers with. Without this file it fails.
+UPDATE = os.path.join(os.path.dirname(__file__), "update.txt")
 
 # A stand-in for an AI service, at http://10.0.2.2:8099/ai/v1. It answers by keyword and prints what it was sent.
 def n(name, year=None, kind="film", why=""): return {"name": name, "year": year, "kind": kind, "why": why}

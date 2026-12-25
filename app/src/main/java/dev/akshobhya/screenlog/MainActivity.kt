@@ -53,6 +53,7 @@ import dev.akshobhya.screenlog.data.Filter
 import dev.akshobhya.screenlog.data.Asker
 import dev.akshobhya.screenlog.data.Auto
 import dev.akshobhya.screenlog.data.Talks
+import dev.akshobhya.screenlog.data.newer
 import dev.akshobhya.screenlog.ui.*
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -105,7 +106,7 @@ private fun Root(app: App, go: String?, went: () -> Unit) {
     val nav = rememberNavController()
     var undo by remember { mutableStateOf<UndoItem?>(null) }
     val ui = remember {
-        Ui(app.repo, app.settings, app.photos, app.ai, app.scope, { r -> nav.navigate(r) { launchSingleTop = true } }, { nav.popBackStack() }, { t, a -> undo = UndoItem(t, a) })
+        Ui(app.repo, app.settings, app.photos, app.ai, app.updates, app.scope, { r -> nav.navigate(r) { launchSingleTop = true } }, { nav.popBackStack() }, { t, a -> undo = UndoItem(t, a) })
     }
     val lib by app.repo.lib.collectAsStateWithLifecycle()
     ReportDrawnWhen { lib != null }
@@ -174,6 +175,9 @@ private fun Root(app: App, go: String?, went: () -> Unit) {
             AnimatedVisibility(tab != null && undo == null, Modifier.align(Alignment.BottomEnd), enter = scaleIn() + fadeIn(), exit = scaleOut() + fadeOut()) {
                 IconBtn(Ico.Plus, "Log something you watched", Modifier.navigationBarsPadding().padding(end = 18.dp, bottom = 98.dp), pal.accent, pal.ink, 56.dp) { ui.go("log/-") }
             }
+            val update by app.settings.update.collectAsStateWithLifecycle()
+            // Only on Home, so it never lands on something you're typing. It may have been installed since it was found.
+            if (tab == Tab.Home && l != null) update?.takeIf { newer(it.version, BuildConfig.VERSION_NAME) }?.let { UpdateSheet(it) { app.settings.setUpdate(null) } }
             UndoBar(undo, Modifier.align(Alignment.BottomCenter).navigationBarsPadding().padding(bottom = 98.dp)) { undo = null }
         }
     }

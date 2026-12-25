@@ -13,11 +13,12 @@ android {
         applicationId = "dev.akshobhya.screenlog"
         minSdk = 26
         targetSdk = 36
-        versionCode = 13
-        versionName = "0.10.1"
+        versionCode = 14
+        versionName = "0.11.0"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         buildConfigField("String", "API", "\"https://api.themoviedb.org/3/\"")
         buildConfigField("String", "IMG", "\"https://image.tmdb.org/t/p/\"")
+        buildConfigField("String", "UPDATES", "\"https://api.github.com/repos/phanimapvs/the-watcher/releases/latest\"")
     }
     buildTypes {
         debug {
@@ -26,6 +27,7 @@ android {
             if (project.hasProperty("fake")) {
                 buildConfigField("String", "API", "\"http://10.0.2.2:8099/3/\"")
                 buildConfigField("String", "IMG", "\"http://10.0.2.2:8099/t/p/\"")
+                buildConfigField("String", "UPDATES", "\"http://10.0.2.2:8099/update\"")
             }
         }
         release {
@@ -41,6 +43,7 @@ android {
             matchingFallbacks += "release"
             buildConfigField("String", "API", "\"http://10.0.2.2:8099/3/\"")
             buildConfigField("String", "IMG", "\"http://10.0.2.2:8099/t/p/\"")
+            buildConfigField("String", "UPDATES", "\"http://10.0.2.2:8099/update\"")
         }
     }
     compileOptions {

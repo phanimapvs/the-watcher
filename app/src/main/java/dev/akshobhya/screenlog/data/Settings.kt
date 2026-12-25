@@ -54,6 +54,16 @@ class Settings(context: Context) {
     val news: StateFlow<Boolean> = _news
     fun setNews(on: Boolean) { _news.value = on; prefs.edit { putBoolean("news", on) } }
 
+    /** A newer version the weekly check found and you haven't been told about. */
+    private val _update = MutableStateFlow(runCatching { Json.decodeFromString<Update>(prefs.getString("update", null)!!) }.getOrNull())
+    val update: StateFlow<Update?> = _update
+    fun setUpdate(u: Update?) { _update.value = u; prefs.edit { putString("update", u?.let { Json.encodeToString(it) }) } }
+
+    /** When GitHub last answered the weekly check. */
+    var checked: Long
+        get() = prefs.getLong("checked", 0)
+        set(v) = prefs.edit { putLong("checked", v) }
+
     /** The version of the built-in universes that is in the library. */
     var seeded: Int
         get() = prefs.getInt("seeded", 0)

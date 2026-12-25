@@ -20,7 +20,9 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.LocalUriHandler
+import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextStyle
@@ -32,6 +34,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import dev.akshobhya.screenlog.BuildConfig
 import dev.akshobhya.screenlog.data.*
 import kotlinx.coroutines.launch
+import java.io.IOException
 import java.time.LocalDate
 import java.time.ZoneId
 
@@ -92,7 +95,8 @@ fun SettingsScreen(l: Lib) {
             Heading("About and credits", size = 18); val c = Modifier.padding(top = 10.dp)
             Txt("This application uses TMDB and the TMDB APIs but is not endorsed, certified, or otherwise approved by TMDB.", 14, c, Medium, p.dim, height = 20.sp)
             Txt("Streaming information comes from JustWatch. Built-in universes come from Wikidata, and the Star Wars story order from StarWars.com. The typeface is Figtree, under the SIL Open Font License.", 14, c, Medium, p.dim, height = 20.sp)
-            Txt("Version ${BuildConfig.VERSION_NAME}. Everything you save stays on this phone.", 14, c, Medium, p.dim, height = 20.sp)
+            Txt("Version ${BuildConfig.VERSION_NAME}. Everything you save stays on this phone. Once a week the app asks GitHub whether there's a newer version.", 14, c, Medium, p.dim, height = 20.sp)
+            CheckNow()
         }
     }
 }
@@ -106,6 +110,30 @@ private fun Swatch(t: ThemeName, on: Boolean, modifier: Modifier, pick: () -> Un
             Row(Modifier.fillMaxWidth(), Arrangement.SpaceBetween) { Box(Modifier.size(24.dp, 20.dp).background(c.mid, r)); Box(Modifier.size(24.dp, 20.dp).background(c.accent, RoundedCornerShape(10.dp)), Alignment.Center) { if (on) Icon(Ico.Check, c.ink, 14.dp, 3.4f) } }
         }
         Txt(t.name, 14, color = if (on) c.accent else pal.text, lines = 1)
+    }
+}
+
+/** Asks GitHub now instead of waiting for the weekly check. */
+@Composable
+private fun CheckNow() {
+    val ui = LocalUi.current; val scope = rememberCoroutineScope(); var busy by remember { mutableStateOf(false) }; var said by remember { mutableStateOf<String?>(null) }; var found by remember { mutableStateOf<Update?>(null) }
+    Chip(if (busy) "Checking…" else "Check for updates", false, Modifier.padding(top = 12.dp)) {
+        if (!busy) scope.launch { busy = true; said = null; try { found = ui.updates.check(); if (found == null) said = "You have the newest version." } catch (e: IOException) { said = "GitHub can't be reached. Try again later." }; busy = false }
+    }
+    said?.let { Txt(it, 14, Modifier.padding(top = 10.dp).semantics { liveRegion = LiveRegionMode.Polite }, color = pal.accent) }
+    found?.let { UpdateSheet(it) { found = null; ui.settings.setUpdate(null) } }
+}
+
+/** A newer version, and its download. Closing it is fine: the next weekly check brings it back. */
+@Composable
+fun UpdateSheet(u: Update, close: () -> Unit) {
+    val p = pal; val links = LocalUriHandler.current
+    Sheet("Version ${u.version} is out", close) {
+        Column(Modifier.weight(1f, fill = false).verticalScroll(rememberScrollState()), Arrangement.spacedBy(8.dp)) {
+            u.news.forEach { Txt("• $it", 15, weight = Medium, color = p.text, height = 21.sp) }
+            Txt("Your browser downloads it. Open the file and tap Update. Don't uninstall the app first: that would delete your library.", 14, Modifier.padding(top = 6.dp), Medium, p.dim, height = 20.sp)
+        }
+        Row(Modifier.padding(top = 18.dp), Arrangement.spacedBy(10.dp)) { BigBtn("Later", null, solid = false, onClick = close); BigBtn("Download", null, Modifier.weight(1f)) { links.openUri(u.link); close() } }
     }
 }
 

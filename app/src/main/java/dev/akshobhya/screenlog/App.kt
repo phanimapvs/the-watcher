@@ -20,6 +20,7 @@ import dev.akshobhya.screenlog.data.Seed
 import dev.akshobhya.screenlog.data.Photos
 import dev.akshobhya.screenlog.data.Settings
 import dev.akshobhya.screenlog.data.Tmdb
+import dev.akshobhya.screenlog.data.Updates
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -44,12 +45,13 @@ class App : Application(), SingletonImageLoader.Factory {
     val photos by lazy { Photos(this) }
     private val http by lazy { OkHttpClient.Builder().dns(SafeDns()).connectTimeout(8, TimeUnit.SECONDS).callTimeout(20, TimeUnit.SECONDS).build() }
     val ai by lazy { Ai(http, { settings.ai.value }, settings::aiKey) }
+    val updates by lazy { Updates(http, BuildConfig.UPDATES, BuildConfig.VERSION_NAME) }
     val repo by lazy {
         Repo(Library.open(this).dao(), Tmdb(http, BuildConfig.API.toHttpUrl(), region = ::country, key = { settings.key() }), { assets.open("titles.txt").bufferedReader().readLines() }, scope, cacheDir.resolve("radar.json"))
     }
 
     override fun onCreate() {
-        super.onCreate()
+        super.onCreate(); UpdateCheck.plan(this)
         // Whenever a plan or something you follow changes, also from an undo.
         scope.launch { repo.lib.filterNotNull().map { listOf(it.plans, it.planned, it.follows) }.distinctUntilChanged().collect { Reminders.run(this@App) } }
         scope.launch { if (settings.seeded < SEED) { withContext(Dispatchers.IO) { repo.seed(Json.decodeFromString<List<Seed>>(assets.open("universes.json").bufferedReader().readText())) }; settings.seeded = SEED } }

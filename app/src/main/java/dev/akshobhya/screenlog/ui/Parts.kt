@@ -87,6 +87,7 @@ import dev.akshobhya.screenlog.data.Photos
 import dev.akshobhya.screenlog.data.Repo
 import dev.akshobhya.screenlog.data.Settings
 import dev.akshobhya.screenlog.data.Title
+import dev.akshobhya.screenlog.data.Updates
 import dev.akshobhya.screenlog.data.clock
 import dev.akshobhya.screenlog.data.oneDecimal
 import androidx.compose.ui.semantics.clearAndSetSemantics
@@ -97,7 +98,7 @@ import kotlinx.coroutines.CoroutineScope
 /** What every screen can reach. */
 @Stable
 class Ui(
-    val repo: Repo, val settings: Settings, val photos: Photos, val ai: Ai, val scope: CoroutineScope,
+    val repo: Repo, val settings: Settings, val photos: Photos, val ai: Ai, val updates: Updates, val scope: CoroutineScope,
     val go: (String) -> Unit, val back: () -> Unit,
     /** Shows a short bar with an Undo button. */
     val undo: (String, suspend () -> Unit) -> Unit,
