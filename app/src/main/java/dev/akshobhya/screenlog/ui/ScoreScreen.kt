@@ -41,7 +41,6 @@ import kotlin.math.cos
 import kotlin.math.roundToInt
 import kotlin.math.sin
 
-private val MOODS = listOf("Tense", "Beautiful", "Moving", "Funny", "Slow", "Scary")
 
 /** One viewing's own page. It closes by itself if that viewing is undone. */
 @Composable

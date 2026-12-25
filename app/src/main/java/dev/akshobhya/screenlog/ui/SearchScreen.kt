@@ -82,7 +82,7 @@ fun SearchScreen(l: Lib, s: SearchState) {
             a == null -> {
                 item(key = "more") {
                     Column(Modifier.padding(14.dp, 10.dp), Arrangement.spacedBy(10.dp)) {
-                        Line(Ico.Orbit, "Universes and film series", "") { ui.go("universes") }; Line(Ico.User, "People you follow", if (l.fans.isEmpty()) "" else "${l.fans.size}") { ui.go("people") }
+                        Line(Ico.Spark, "Ask your cinema", "") { ui.go("ask") }; Line(Ico.Orbit, "Universes and film series", "") { ui.go("universes") }; Line(Ico.User, "People you follow", if (l.fans.isEmpty()) "" else "${l.fans.size}") { ui.go("people") }
                     }
                 }
                 if (l.recents.isNotEmpty()) item(key = "recents") {

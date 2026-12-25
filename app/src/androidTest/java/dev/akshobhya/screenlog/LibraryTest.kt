@@ -109,13 +109,27 @@ class LibraryTest {
         assertEquals("New" to 7L, dao.universe("x")!!.let { it.name to it.followed }); assertEquals(mapOf("m9" to null, "m2" to 3, "m3" to null), dao.itemsOf("x").associate { it.title to it.place })
     }
 
+    @Test fun aRemovedUniverseStaysRemovedAfterAnUpdate() = runBlocking {
+        val u = Universe("x", "X", source = From.Wikidata); val i = listOf(UniverseItem("x", "m1", From.Wikidata))
+        dao.updateUniverse(u, listOf(Title("m1", "One")), i); dao.saveUniverse(u.copy(hidden = true)); dao.updateUniverse(u.copy(name = "New"), listOf(Title("m1", "One")), i)
+        assertEquals(true to "New", dao.universe("x")!!.let { it.hidden to it.name })
+    }
+
+    @Test fun deletingASmartCollectionLeavesTitlesAlone() = runBlocking {
+        dao.save(Title("m1", "One")); val r = rules(Rule(Trait.Kind, Op.Is, KINDS.take(1))).toJson()
+        val a = dao.saveSmart(Smart(name = "A", rules = r, at = 1)); val b = dao.saveSmart(Smart(name = "B", rules = r, at = 2))
+        dao.arrangeSmarts(listOf(b, a)); assertEquals(listOf("B", "A"), dao.smarts().first().map { it.name }); assertNotNull(dao.smarts().first()[0].read())
+        dao.saveSmart(dao.smarts().first()[1].copy(pinned = true)); assertEquals(listOf("A", "B"), dao.smarts().first().map { it.name })
+        dao.deleteSmart(a); assertEquals(listOf("B"), dao.smarts().first().map { it.name }); assertNotNull(dao.title("m1"))
+    }
+
     @Test fun versionOneScoresMoveToTheLatestViewing() {
         val helper = MigrationTestHelper(InstrumentationRegistry.getInstrumentation(), Library::class.java)
         helper.createDatabase("upgrade.db", 1).use { d ->
             d.execSQL("INSERT INTO Viewing (id,title,season,episode,at,minutes) VALUES (1,'m1',0,0,10,100),(2,'m1',0,0,20,100),(3,'t1',1,1,5,40),(4,'t1',1,2,6,40)")
             d.execSQL("INSERT INTO Rating (title,season,episode,score,mood,note) VALUES ('m1',0,0,9.5,'Tense','Good'),('t1',1,1,8,'',''),('t1',0,0,7,'','')")
         }
-        helper.runMigrationsAndValidate("upgrade.db", 7, true).use { d ->
+        helper.runMigrationsAndValidate("upgrade.db", 9, true).use { d ->
             d.query("SELECT id, score, mood, note, spoiler, before FROM Viewing ORDER BY id").use { c ->
                 val rows = generateSequence { if (c.moveToNext()) (0..5).map { c.getString(it) } else null }.toList()
                 assertEquals(listOf("1", null, "", "", "0", "0"), rows[0]); assertEquals(listOf("2", "9.5", "Tense", "Good", "0", "0"), rows[1]); assertEquals(8.0, rows[2][1]!!.toDouble(), 0.0); assertNull(rows[3][1])

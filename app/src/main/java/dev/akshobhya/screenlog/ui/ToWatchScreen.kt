@@ -33,12 +33,13 @@ fun ToWatchScreen(l: Lib) {
     val list = if (tab == 0) films else shows
     val total = if (tab == 0) films.sumOf { it.minutes ?: 0 } else left.values.sumOf { e -> e.sumOf { it.minutes ?: 0 } }
 
-    val services by ui.settings.services.collectAsStateWithLifecycle(); var making by remember { mutableStateOf(false) }
+    val services by ui.settings.services.collectAsStateWithLifecycle(); var making by remember { mutableStateOf(false) }; var ordering by remember { mutableStateOf(false) }
 
     if (making) ShelfEditor(l, null, null) { making = false }
+    if (ordering) SmartOrder(l) { ordering = false }
     LazyColumn(Modifier.fillMaxSize().statusBarsPadding(), contentPadding = PaddingValues(bottom = DockSpace)) {
         item(key = "switch") { Switch(listOf("Movies ${films.size}", "Series ${shows.size}", "Collections"), tab, Modifier.horizontalScroll(rememberScrollState()).padding(14.dp, 6.dp)) { tab = it } }
-        if (tab == 2) return@LazyColumn shelves(l, services, { making = true }, ui.go)
+        if (tab == 2) return@LazyColumn shelves(l, services, { making = true }, { ordering = true }, { ui.buildSmart("", null) }, ui.go)
         if (list.isEmpty()) item {
             Nothing(if (tab == 0) "No films saved yet" else "No series saved yet", "Tap the plus on anything you find and it waits for you here.", "Find something", Modifier.padding(top = 80.dp)) { ui.go("search") }
         } else item {

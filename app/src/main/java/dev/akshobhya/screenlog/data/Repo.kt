@@ -19,7 +19,7 @@ import java.io.File
 import java.time.LocalDate
 
 /** Statuses, places in films, collections and plans. */
-class Extras(val tracks: List<Track> = emptyList(), val sittings: List<Sitting> = emptyList(), val shelves: List<Shelf> = emptyList(), val items: List<ShelfItem> = emptyList(), val plans: List<Plan> = emptyList(), val planned: List<PlanItem> = emptyList(), val follows: List<Follow> = emptyList(), val cast: Cast = Cast())
+class Extras(val tracks: List<Track> = emptyList(), val sittings: List<Sitting> = emptyList(), val shelves: List<Shelf> = emptyList(), val items: List<ShelfItem> = emptyList(), val plans: List<Plan> = emptyList(), val planned: List<PlanItem> = emptyList(), val follows: List<Follow> = emptyList(), val cast: Cast = Cast(), val smarts: List<Smart> = emptyList())
 /** People and universes. */
 class Cast(val artists: List<Artist> = emptyList(), val credits: List<Credit> = emptyList(), val fans: List<Fan> = emptyList(), val universes: List<Universe> = emptyList(), val items: List<UniverseItem> = emptyList())
 
@@ -45,14 +45,19 @@ class Lib(titles: List<Title>, episodes: List<Episode>, val viewings: List<Viewi
     val creditsOf = extras.cast.credits.groupBy { it.person }
     val creditsOn = extras.cast.credits.groupBy { it.title }
     val fans = extras.cast.fans.associateBy { it.person }
-    val universes = extras.cast.universes.associateBy { it.id }
-    val inUniverse = extras.cast.items.groupBy { it.universe }
+    /** Everyone by plain name, for questions. Directors and actors of older pages have a name only, so their number is 0. */
+    val everyone by lazy { artists.values.groupBy { plain(it.name) }.let { known -> known + titles.flatMap { listOf(it.director) + it.cast.split('|') }.filter { ' ' in it }.distinct().map { Artist(0, it) }.groupBy { plain(it.name) }.filterKeys { it !in known } } }
+    val universes = extras.cast.universes.filter { !it.hidden }.associateBy { it.id }
+    val removed = extras.cast.universes.filter { it.hidden }.sortedBy { it.name }
+    val inUniverse = removed.mapTo(HashSet()) { it.id }.let { gone -> extras.cast.items.filter { it.universe !in gone } }.groupBy { it.universe }
     /** A title can be part of several. */
-    val universesOf = extras.cast.items.groupBy({ it.title }, { it.universe })
+    val universesOf = inUniverse.values.flatten().groupBy({ it.title }, { it.universe })
 
     val tracks = extras.tracks.associateBy { it.title }
     val sittings = extras.sittings.groupBy { it.title }
     val shelves = extras.shelves
+    val smarts = extras.smarts
+    val found = java.util.concurrent.ConcurrentHashMap<Triple<RuleSet, Set<String>, LocalDate>, Matches>()
     val onShelf = extras.items.groupBy({ it.shelf }, { it.title })
     /** The minute you stopped a film at, while it's unfinished. */
     fun place(key: String): Int? = sittings[key]?.firstOrNull { it.viewing == null }?.minute
@@ -86,7 +91,7 @@ data class SearchAnswer(val found: Found, val correctedTo: String?)
 
 class Repo(private val dao: LibraryDao, private val tmdb: Tmdb, private val builtIn: () -> List<String>, scope: CoroutineScope, private val radarFile: File) {
     val lib: StateFlow<Lib?> = combine(
-        dao.titles(), dao.episodes(), dao.viewings(), combine(dao.ratings(), dao.recents(), ::Pair), combine(dao.tracks(), dao.sittings(), dao.shelves(), dao.shelfItems(), combine(combine(dao.plans(), dao.planItems(), dao.follows(), ::Triple), combine(dao.artists(), dao.credits(), dao.fans(), dao.universes(), dao.universeItems(), ::Cast), ::Pair)) { a, b, c, d, (x, cast) -> val (p, i, f) = x; Extras(a, b, c, d, p, i, f, cast) },
+        dao.titles(), dao.episodes(), dao.viewings(), combine(dao.ratings(), dao.recents(), ::Pair), combine(dao.tracks(), dao.sittings(), dao.shelves(), dao.shelfItems(), combine(combine(dao.plans(), dao.planItems(), dao.follows(), ::Triple), combine(dao.artists(), dao.credits(), dao.fans(), dao.universes(), dao.universeItems(), ::Cast), dao.smarts(), ::Triple)) { a, b, c, d, (x, cast, s) -> val (p, i, f) = x; Extras(a, b, c, d, p, i, f, cast, s) },
     ) { t, e, v, (r, last), x -> Lib(t, e, v, r, last, x) }
         .flowOn(Dispatchers.Default).stateIn(scope, SharingStarted.WhileSubscribed(5_000), null)
 
@@ -174,7 +179,18 @@ class Repo(private val dao: LibraryDao, private val tmdb: Tmdb, private val buil
     suspend fun saveUniverse(u: Universe) = dao.saveUniverse(u)
     suspend fun saveUniverseItems(items: List<UniverseItem>) = dao.saveItems(items)
     suspend fun putIn(universe: String, t: Title, on: Boolean) { remember(t); if (on) dao.saveItems(listOf(UniverseItem(universe, t.key))) else dao.dropItem(universe, t.key) }
-    suspend fun deleteUniverse(u: Universe): suspend () -> Unit { val items = dao.itemsOf(u.id); dao.deleteUniverse(u.id); return { dao.putUniverse(u, items) } }
+    /** Your own and TMDB's are deleted; built-in ones only hide. Your titles stay either way. */
+    suspend fun deleteUniverse(u: Universe): suspend () -> Unit {
+        if (u.source == From.Wikidata) { dao.saveUniverse(u.copy(hidden = true, followed = null)); return { dao.saveUniverse(u) } }
+        val items = dao.itemsOf(u.id); dao.deleteUniverse(u.id); return { dao.putUniverse(u, items) }
+    }
+    private val peeked = java.util.Collections.synchronizedSet(HashSet<String>())
+    /** Pictures for a universe's card, before its page has been opened. Each title is asked for once per start. */
+    suspend fun peek(list: List<Title>) {
+        val new = list.filter { it.poster == null && it.fetchedAt == 0L && peeked.add(it.key) }
+        val got = coroutineScope { new.map { t -> async { try { tmdb.glance(t.key).title } catch (_: TmdbProblem.Server) { null } catch (_: TmdbProblem) { peeked.remove(t.key); null } } }.mapNotNull { it.await() } }
+        if (got.isNotEmpty()) dao.saveLights(got)
+    }
 
     /** Saves a search result so its page can open at once, without losing what is already known. */
     suspend fun remember(t: Title) = dao.saveLight(t)
@@ -183,13 +199,21 @@ class Repo(private val dao: LibraryDao, private val tmdb: Tmdb, private val buil
     suspend fun refresh(key: String) {
         val old = dao.title(key)
         // Pages saved before the app kept people load once more.
-        if (old != null && System.currentTimeMillis() - old.fetchedAt < 3 * 86_400_000L && dao.creditsOn(key) > 0) return
+        if (old != null && System.currentTimeMillis() - old.fetchedAt < 3 * 86_400_000L && dao.creditsOn(key) > 0 && old.language != null) return
         val page = tmdb.open(key)
         if (page.episodes.isNotEmpty()) dao.saveEpisodes(key, page.episodes)
         dao.save(page.title.copy(listedAt = dao.title(key)?.listedAt)); dao.saveCrew(page.people, page.credits)
         // Films marked before their length was known.
         if (page.title.isFilm && page.title.minutes != null) dao.fillMinutes(key, page.title.minutes)
     }
+
+    // Straight from the database, for steps that follow each other before the library has caught up.
+    suspend fun saved(key: String) = dao.title(key)
+    suspend fun episodesOf(key: String) = dao.episodes().first().filter { it.show == key }
+    suspend fun viewingsOf(key: String) = dao.viewings().first().filter { it.title == key }
+    suspend fun ratingOf(key: String) = dao.ratings().first().firstOrNull { it.title == key && it.season == 0 && it.episode == 0 }
+    /** A plain search, without guessing at typing mistakes. */
+    suspend fun lookUp(name: String) = tmdb.search(name).titles
 
     suspend fun opened(key: String) = dao.saveRecent(Recent(key, System.currentTimeMillis()))
     suspend fun clearRecents() = dao.clearRecents()
@@ -201,15 +225,17 @@ class Repo(private val dao: LibraryDao, private val tmdb: Tmdb, private val buil
         val old = System.currentTimeMillis() - 150 * 86_400_000L
         dao.forget(old)
         l.follows.values.filter { System.currentTimeMillis() - it.checked > 86_400_000L }.sortedBy { it.checked }.take(10).forEach { try { check(it) } catch (_: TmdbProblem) { return } }
-        l.library.filter { it.fetchedAt < old }.sortedByDescending { it.listedAt }.take(10).forEach { try { refresh(it.key) } catch (_: TmdbProblem) { return } }
+        // To watch is renewed monthly, because streaming services change. Titles saved before the app kept languages load once more.
+        val month = System.currentTimeMillis() - 30 * DAY
+        l.library.filter { it.fetchedAt < old || it.language == null || it.listedAt != null && it.fetchedAt < month }.sortedByDescending { it.listedAt }.take(20).forEach { try { refresh(it.key) } catch (_: TmdbProblem) { return } }
         l.universes.values.firstOrNull { it.fetchedAt in 1 until old }?.let { u -> dao.saveUniverse(u.copy(fetchedAt = 0)); try { loadUniverse(u.id) } catch (_: TmdbProblem) { return } }
     }
 
     /** Watching a film takes it off To watch. Null if it was already marked. */
     suspend fun watchFilm(t: Title, rewatch: Boolean) = dao.watch(listOf(Viewing(title = t.key, at = System.currentTimeMillis(), minutes = t.minutes ?: 0)), rewatch)
 
-    suspend fun watchEpisodes(list: List<Episode>, rewatch: Boolean = false): Watched? {
-        val now = System.currentTimeMillis()
+    suspend fun watchEpisodes(list: List<Episode>, rewatch: Boolean = false, at: Long? = null): Watched? {
+        val now = at ?: System.currentTimeMillis()
         return dao.watch(list.map { Viewing(title = it.show, season = it.season, episode = it.number, at = now, minutes = it.minutes ?: 0) }, rewatch)
     }
 
@@ -238,6 +264,10 @@ class Repo(private val dao: LibraryDao, private val tmdb: Tmdb, private val buil
     suspend fun deleteShelf(s: Shelf, titles: List<String>): suspend () -> Unit { dao.deleteShelf(s.id); return { dao.saveShelf(s); dao.arrange(s.id, titles) } }
     suspend fun arrange(shelf: Long, titles: List<String>) = dao.arrange(shelf, titles)
     suspend fun putOn(shelf: Long, t: Title, on: Boolean) { remember(t); dao.putOn(shelf, t.key, on) }
+
+    suspend fun saveSmart(s: Smart): Long = dao.saveSmart(s).let { if (s.id != 0L) s.id else it }
+    suspend fun deleteSmart(s: Smart): suspend () -> Unit { dao.deleteSmart(s.id); return { dao.saveSmart(s) } }
+    suspend fun arrangeSmarts(ids: List<Long>) = dao.arrangeSmarts(ids)
 
     suspend fun savePlan(p: Plan, items: List<PlanItem>): Long = dao.savePlan(p, items)
     suspend fun deletePlan(p: Plan, items: List<PlanItem>): suspend () -> Unit { dao.deletePlan(p.id); return { dao.savePlan(p, items) } }
@@ -275,7 +305,7 @@ class Repo(private val dao: LibraryDao, private val tmdb: Tmdb, private val buil
         val mine = (l.library.map { it.key } + planned.map { it.title } + follows.map { it.title } + views.map { it.title } + ratings.map { it.title } + l.keptUniverses().flatMap { u -> l.inUniverse[u.id].orEmpty().map { it.title } }).toSet()
         val fans = dao.fans().first()
         return Copy(at = System.currentTimeMillis(), titles = dao.titles().first().filter { it.key in mine }, episodes = dao.episodes().first().filter { it.show in mine }, viewings = views, ratings = ratings, tracks = dao.tracks().first(), sittings = dao.sittings().first(), shelves = dao.shelves().first(), items = items, plans = plans, planned = planned, follows = follows, choices = choices,
-            people = fans.mapNotNull { dao.artist(it.person) }, fans = fans, universes = l.keptUniverses(), members = l.keptUniverses().flatMap { l.inUniverse[it.id].orEmpty() })
+            people = fans.mapNotNull { dao.artist(it.person) }, fans = fans, universes = l.keptUniverses(), members = l.keptUniverses().flatMap { l.inUniverse[it.id].orEmpty() }, smarts = dao.smarts().first())
     }
 
     /** Finds a title from a spreadsheet: in your library, or else by asking TMDB. Null when nothing has that name and year. */

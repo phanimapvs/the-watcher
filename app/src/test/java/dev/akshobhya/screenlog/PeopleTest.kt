@@ -81,4 +81,11 @@ class PeopleTest {
         all.forEach { s -> assertEquals(s.id, s.titles.size, s.titles.distinctBy { it.key }.size); assertTrue(s.titles.all { Regex("[mt]\\d+").matches(it.key) && Regex("\\d{4}(-\\d\\d-\\d\\d)?").matches(it.released) }); assertEquals("a story order names its source", s.titles.any { it.story != null }, s.storyBy.isNotEmpty()) }
         assertEquals("t114479", all.first { it.id == "star-wars" }.titles.minBy { it.story ?: 999 }.key)
     }
+
+    @Test fun aRemovedUniverseIsOutOfSight() {
+        val u = Universe("lotr", "Rings", source = From.Wikidata); val t = Title("m1", "One", listedAt = 1, collection = 9, collectionName = "Nine")
+        fun lib(hidden: Boolean) = Lib(listOf(t), emptyList(), emptyList(), emptyList(), emptyList(), Extras(cast = Cast(universes = listOf(u.copy(hidden = hidden)), items = listOf(UniverseItem("lotr", "m1", From.Wikidata)))))
+        lib(false).let { assertEquals(listOf("lotr"), it.universesOf["m1"]); assertTrue("already in one", it.unopened().isEmpty()) }
+        lib(true).let { assertTrue(it.universes.isEmpty() && it.universesOf.isEmpty() && it.inUniverse.isEmpty()); assertEquals(listOf("Rings"), it.removed.map { r -> r.name }); assertEquals(9, it.unopened()[0].first) }
+    }
 }

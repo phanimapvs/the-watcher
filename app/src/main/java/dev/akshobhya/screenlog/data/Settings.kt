@@ -8,6 +8,8 @@ import androidx.core.content.edit
 import dev.akshobhya.screenlog.ui.ThemeName
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.serialization.encodeToString
+import kotlinx.serialization.json.Json
 import java.security.KeyStore
 import javax.crypto.Cipher
 import javax.crypto.KeyGenerator
@@ -75,19 +77,28 @@ class Settings(context: Context) {
     @Volatile private var cached: String? = null
 
     /** Null when no key is saved, or when Android can no longer unlock it (the person then pastes it again). */
-    fun key(): String? = cached ?: runCatching {
-        val (iv, data) = secret.getString("key", null)!!.split(':').map { Base64.decode(it, Base64.NO_WRAP) }
+    fun key(): String? = cached ?: unlock("key")?.also { cached = it }
+    private fun unlock(name: String): String? = runCatching {
+        val (iv, data) = secret.getString(name, null)!!.split(':').map { Base64.decode(it, Base64.NO_WRAP) }
         String(Cipher.getInstance(MODE).apply { init(Cipher.DECRYPT_MODE, master(), GCMParameterSpec(128, iv)) }.doFinal(data))
-    }.getOrNull()?.also { cached = it }
+    }.getOrNull()
 
     fun setKey(value: String?) {
-        cached = value
-        if (value == null) secret.edit { remove("key") } else {
-            val c = Cipher.getInstance(MODE).apply { init(Cipher.ENCRYPT_MODE, master()) }
-            secret.edit { putString("key", listOf(c.iv, c.doFinal(value.toByteArray())).joinToString(":") { Base64.encodeToString(it, Base64.NO_WRAP) }) }
-        }
-        _hasKey.value = value != null
+        cached = value; lock("key", value); _hasKey.value = value != null
     }
+    private fun lock(name: String, value: String?) {
+        if (value == null) secret.edit { remove(name) } else {
+            val c = Cipher.getInstance(MODE).apply { init(Cipher.ENCRYPT_MODE, master()) }
+            secret.edit { putString(name, listOf(c.iv, c.doFinal(value.toByteArray())).joinToString(":") { Base64.encodeToString(it, Base64.NO_WRAP) }) }
+        }
+    }
+
+    /** The optional AI. Off until you turn it on with a key of your own; each service keeps its own key, locked like TMDB's. */
+    private val _ai = MutableStateFlow(runCatching { Json.decodeFromString<AiChoice>(prefs.getString("ai", null)!!) }.getOrDefault(AiChoice()))
+    val ai: StateFlow<AiChoice> = _ai
+    fun setAi(c: AiChoice) { _ai.value = c; prefs.edit { putString("ai", Json.encodeToString(c)) } }
+    fun aiKey(p: Provider) = unlock("ai_${p.name}")
+    fun setAiKey(p: Provider, value: String?) = lock("ai_${p.name}", value)
 
     private fun master(): SecretKey {
         val store = KeyStore.getInstance("AndroidKeyStore").apply { load(null) }

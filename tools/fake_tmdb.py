@@ -36,8 +36,8 @@ def known(key):
     t = UNIVERSE[key]; n = int(key[1:]); p = ["meridian", "pines", "beacon", "perigee", "crimson", "district"][n % 6]; d = t["released"] if len(t["released"]) == 10 else t["released"] + "-06-01"; f = (n, t["name"], 0, p, 878, "Asha Rao")
     return dict(id=n, title=t["name"], name=t["name"], release_date=d, first_air_date=d, poster_path=pic(p, "p"), backdrop_path=pic(p, "b"), overview="A stand-in for testing.", genres=[{"name": "Science Fiction"}], runtime=120, seasons=[], credits={"crew": crew(f), "cast": cast(f)}, **{"watch/providers": WATCH})
 
-def film(f): return dict(id=f[0], title=f[1], release_date=day(-300) if f[0] != 10 else day(16), poster_path=pic(f[3], "p"), backdrop_path=pic(f[3], "b"), overview=f"{f[1]} is an invented film used for testing. A surveyor walks a line across a moving desert.", genre_ids=[f[4]], popularity=20 - f[0])
-def show(s): return dict(id=s[0], name=s[1], first_air_date=day(-900), poster_path=pic(s[4], "p"), backdrop_path=pic(s[4], "b"), overview="An invented series used for testing.", genre_ids=[53], popularity=5)
+def film(f): return dict(original_language=["en", "ja", "ko"][f[0] % 3], origin_country=[["US", "JP", "KR"][f[0] % 3]], id=f[0], title=f[1], release_date=day(-300) if f[0] != 10 else day(16), poster_path=pic(f[3], "p"), backdrop_path=pic(f[3], "b"), overview=f"{f[1]} is an invented film used for testing. A surveyor walks a line across a moving desert.", genre_ids=[f[4]], popularity=20 - f[0])
+def show(s): return dict(original_language="en", origin_country=["GB"], id=s[0], name=s[1], first_air_date=day(-900), poster_path=pic(s[4], "p"), backdrop_path=pic(s[4], "b"), overview="An invented series used for testing.", genre_ids=[53], popularity=5)
 def eps(s, n): return [dict(season_number=n, episode_number=e, name=f"Chapter {e}", runtime=s[3], overview="Someone returns an umbrella that recorded a crime.", still_path=pic(["crimson", "district", "beacon", "meridian", "pines", "perigee"][(n + e) % 6], "b") if s[0] in (101, 105) else None,
     air_date=None if s[0] == 101 and n == 2 and e == 7 else day((-s[5] if n == len(s[2]) else -700) + 7 * (e - 1)) if s[0] == 101 else day(-300)) for e in range(1, s[2][n - 1] + 1)]
 WATCH = {"results": {c: {"flatrate": [{"provider_name": "Lumen"}, {"provider_name": "Tidebox"}]} for c in ("US", "IN")}}
@@ -86,11 +86,28 @@ class H(BaseHTTPRequestHandler):
     def log_message(self, *a): pass
     def do_GET(self):
         u = urlparse(self.path); q = parse_qs(u.query); code, kind = 200, "application/json"
-        if u.path.startswith("/t/p/"): body, kind = open(os.path.join(ART, os.path.basename(u.path)), "rb").read(), "image/jpeg"
+        if u.path == "/ai/v1/models": body = json.dumps({"data": [{"id": "small-test"}, {"id": "big-test"}, {"id": "text-embedding-x"}]}).encode(); code = 401 if self.headers.get("Authorization") == "Bearer bad" else 200
+        elif u.path.startswith("/t/p/"): body, kind = open(os.path.join(ART, os.path.basename(u.path)), "rb").read(), "image/jpeg"
         else:
             key = q.get("api_key", [self.headers.get("Authorization", "")])[0]
             r = None if key.startswith("bad") else answer(u.path.removeprefix("/3/"), q)
             code = 401 if key.startswith("bad") else 200 if r is not None else 404; body = json.dumps(r or {}).encode()
         self.send_response(code); self.send_header("Content-Type", kind); self.send_header("Content-Length", str(len(body))); self.end_headers(); self.wfile.write(body)
+
+# A stand-in for an AI service, at http://10.0.2.2:8099/ai/v1. It answers by keyword and prints what it was sent.
+def n(name, year=None, kind="film", why=""): return {"name": name, "year": year, "kind": kind, "why": why}
+SAID = [
+    ("dream", [{"do": "Suggest", "names": [n("Glass Orbit", 2026, why="Someone wakes up in the same orbit every day."), n("Red Static", 2026, why="A radio that plays tomorrow's news."), n("Low Sun", why="Two people share one dream."), n("A Film That Was Never Made", 1999, why="Made up.")]}], "It sounds like one of these."),
+    ("everything", [{"do": "List", "names": [n(x) for x in ("Glass Orbit", "Red Static", "Low Sun", "Night Ferry", "Salt Road")]}], ""),
+    ("lamp stories", [{"do": "AddUniverse", "text": "The Lamp stories", "names": [n("Last Lamp"), n("Night Ferry"), n("Rain District", kind="series"), n("Not A Real One")]}], ""),
+    ("loved", [{"do": "Watch", "names": [n("Salt Road")]}, {"do": "Score", "names": [n("Salt Road")], "number": 9}], ""),
+    ("cosy", [{"do": "Find", "rules": [{"trait": "Genre", "op": "Is", "values": ["Comedy", "Family"]}]}, {"do": "DropTables", "names": []}], ""),
+]
+def post(h):
+    body = json.loads(h.rfile.read(int(h.headers["Content-Length"]))); asked = body["messages"][-1]["content"]; print("AI got:", asked.replace("\n", " / "), flush=True)
+    steps, say = next(((s, t) for w, s, t in SAID if w in asked.split("Asked now:")[-1].lower()), ([], "I only help with films and series."))
+    out = json.dumps({"choices": [{"message": {"role": "assistant", "content": "```json\n" + json.dumps({"steps": steps, "say": say}) + "\n```"}}]}).encode()
+    ok = h.headers.get("Authorization") != "Bearer bad"; h.send_response(200 if ok else 401); h.send_header("Content-Type", "application/json"); h.send_header("Content-Length", str(len(out))); h.end_headers(); h.wfile.write(out)
+H.do_POST = post
 
 if __name__ == "__main__": ThreadingHTTPServer(("127.0.0.1", 8099), H).serve_forever()

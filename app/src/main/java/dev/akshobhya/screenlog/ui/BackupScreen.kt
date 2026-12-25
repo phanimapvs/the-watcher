@@ -121,7 +121,7 @@ fun BackupScreen(l: Lib) {
                 Heading(if (b.isEmpty) "Nothing new in this file" else "This adds", size = 18)
                 listOfNotNull(
                     n(films, "film viewing"), n(episodes, "episode viewing"), n(b.lists, "title on To watch", "titles on To watch"), n(b.ratings.size, "score of a whole series or an old one", "scores of whole series or old ones"), n(b.tracks.size, "status", "statuses"),
-                    n(b.sittings.size, "saved place", "saved places"), n(b.shelves.size, "collection"), n(b.plans.size, "plan"), n(b.follows.size, "title you follow", "titles you follow"), n(b.fans.size, "person you follow", "people you follow"), n(b.universes.size, "universe"),
+                    n(b.sittings.size, "saved place", "saved places"), n(b.shelves.size, "collection"), n(b.smarts.size, "smart collection"), n(b.plans.size, "plan"), n(b.follows.size, "title you follow", "titles you follow"), n(b.fans.size, "person you follow", "people you follow"), n(b.universes.size, "universe"),
                 ).forEach { Txt(it, 17, Modifier.padding(top = 8.dp), Heavy) }
                 b.viewings.takeIf { it.isNotEmpty() }?.let { v -> Txt("From ${monthName(v.minOf { it.at })} to ${monthName(v.maxOf { it.at })}", 14, Modifier.padding(top = 8.dp), Medium, p.dim) }
                 if (b.same.isNotEmpty()) Txt("${n(b.same.size, "viewing")} ${if (b.same.size == 1) "is" else "are"} in your history already and won't be added twice.", 15, Modifier.padding(top = 12.dp), Medium, p.text, height = 21.sp)

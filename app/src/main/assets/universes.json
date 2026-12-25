@@ -782,9 +782,24 @@
 "id": "middle-earth",
 "name": "Middle-earth",
 "category": "Fantasy",
-"about": "Peter Jackson's films of The Lord of the Rings and The Hobbit.",
+"about": "The Lord of the Rings, The Hobbit and the series and films set in the same world.",
 "storyBy": "",
 "titles": [
+{
+"key": "m1362",
+"name": "The Hobbit",
+"released": "1977-11-27"
+},
+{
+"key": "m123",
+"name": "The Lord of the Rings",
+"released": "1978-11-15"
+},
+{
+"key": "m1361",
+"name": "The Return of the King",
+"released": "1980-05-11"
+},
 {
 "key": "m120",
 "name": "The Lord of the Rings: The Fellowship of the Ring",
@@ -814,6 +829,21 @@
 "key": "m122917",
 "name": "The Hobbit: The Battle of the Five Armies",
 "released": "2014-12-01"
+},
+{
+"key": "t84773",
+"name": "The Lord of the Rings: The Rings of Power",
+"released": "2022-09-02"
+},
+{
+"key": "m839033",
+"name": "The Lord of the Rings: The War of the Rohirrim",
+"released": "2024-12-05"
+},
+{
+"key": "m1090869",
+"name": "The Lord of the Rings: The Hunt for Gollum",
+"released": "2027-12-17"
 }
 ]
 },
@@ -850,9 +880,19 @@
 "released": "2018-06-06"
 },
 {
+"key": "t93741",
+"name": "Jurassic World Camp Cretaceous",
+"released": "2020-09-18"
+},
+{
 "key": "m507086",
 "name": "Jurassic World Dominion",
 "released": "2022-06-08"
+},
+{
+"key": "t237512",
+"name": "Jurassic World: Chaos Theory",
+"released": "2024-05-24"
 },
 {
 "key": "m1234821",
@@ -986,6 +1026,3917 @@
 "key": "m653346",
 "name": "Kingdom of the Planet of the Apes",
 "released": "2024-05-08"
+}
+]
+},
+{
+"id": "hunger-games",
+"name": "The Hunger Games",
+"category": "Science fiction",
+"about": "Panem and the games its twelve districts are forced to play.",
+"storyBy": "",
+"titles": [
+{
+"key": "m70160",
+"name": "The Hunger Games",
+"released": "2012-03-21"
+},
+{
+"key": "m101299",
+"name": "The Hunger Games: Catching Fire",
+"released": "2013-11-11"
+},
+{
+"key": "m131631",
+"name": "The Hunger Games: Mockingjay – Part 1",
+"released": "2014-11-19"
+},
+{
+"key": "m131634",
+"name": "The Hunger Games: Mockingjay – Part 2",
+"released": "2015-11-18"
+},
+{
+"key": "m695721",
+"name": "The Hunger Games: The Ballad of Songbirds and Snakes",
+"released": "2023-11-15"
+},
+{
+"key": "m1300968",
+"name": "The Hunger Games: Sunrise on the Reaping",
+"released": "2026-10-28"
+}
+]
+},
+{
+"id": "pirates",
+"name": "Pirates of the Caribbean",
+"category": "Adventure",
+"about": "Captain Jack Sparrow and the cursed seas.",
+"storyBy": "",
+"titles": [
+{
+"key": "m22",
+"name": "Pirates of the Caribbean: The Curse of the Black Pearl",
+"released": "2003-07-09"
+},
+{
+"key": "m58",
+"name": "Pirates of the Caribbean: Dead Man's Chest",
+"released": "2006-07-07"
+},
+{
+"key": "m285",
+"name": "Pirates of the Caribbean: At World's End",
+"released": "2007-05-23"
+},
+{
+"key": "m1865",
+"name": "Pirates of the Caribbean: On Stranger Tides",
+"released": "2011-05-18"
+},
+{
+"key": "m166426",
+"name": "Pirates of the Caribbean: Dead Men Tell no Tales",
+"released": "2017-05-24"
+}
+]
+},
+{
+"id": "x-men",
+"name": "X-Men",
+"category": "Superheroes",
+"about": "Fox's films about mutants, with Wolverine and Deadpool, and the series tied to them.",
+"storyBy": "",
+"titles": [
+{
+"key": "m36657",
+"name": "X-Men",
+"released": "2000-07-13"
+},
+{
+"key": "t668",
+"name": "X-Men: Evolution",
+"released": "2000-11-04"
+},
+{
+"key": "m36658",
+"name": "X2",
+"released": "2003-05-01"
+},
+{
+"key": "m36668",
+"name": "X-Men: The Last Stand",
+"released": "2006-05-24"
+},
+{
+"key": "t6549",
+"name": "Wolverine and the X-Men",
+"released": "2009-01-23"
+},
+{
+"key": "m2080",
+"name": "X-Men Origins: Wolverine",
+"released": "2009-04-29"
+},
+{
+"key": "m49538",
+"name": "X-Men: First Class",
+"released": "2011-05-25"
+},
+{
+"key": "m76170",
+"name": "The Wolverine",
+"released": "2013-07-25"
+},
+{
+"key": "m127585",
+"name": "X-Men: Days of Future Past",
+"released": "2014-05-21"
+},
+{
+"key": "m293660",
+"name": "Deadpool",
+"released": "2016-02-10"
+},
+{
+"key": "m246655",
+"name": "X-Men: Apocalypse",
+"released": "2016-05-18"
+},
+{
+"key": "m263115",
+"name": "Logan",
+"released": "2017-02-17"
+},
+{
+"key": "m383498",
+"name": "Deadpool 2",
+"released": "2018-05-15"
+},
+{
+"key": "m320288",
+"name": "Dark Phoenix",
+"released": "2019-02-13"
+},
+{
+"key": "m340102",
+"name": "The New Mutants",
+"released": "2020-08-27"
+},
+{
+"key": "t138502",
+"name": "X-Men '97",
+"released": "2024-03-20"
+},
+{
+"key": "m533535",
+"name": "Deadpool & Wolverine",
+"released": "2024-05-03"
+}
+]
+},
+{
+"id": "spider-man",
+"name": "Spider-Man films",
+"category": "Superheroes",
+"about": "Every film run of Spider-Man, live action and animated.",
+"storyBy": "",
+"titles": [
+{
+"key": "m225914",
+"name": "The Amazing Spider-Man",
+"released": "1977-09-14"
+},
+{
+"key": "m438561",
+"name": "Spider-Man",
+"released": "1978"
+},
+{
+"key": "m225925",
+"name": "Spider-Man Strikes Back",
+"released": "1978-05-08"
+},
+{
+"key": "m225938",
+"name": "Spider-Man: The Dragon's Challenge",
+"released": "1979-07-06"
+},
+{
+"key": "m557",
+"name": "Spider-Man",
+"released": "2002-05-03"
+},
+{
+"key": "m558",
+"name": "Spider-Man 2",
+"released": "2004-06-30"
+},
+{
+"key": "m559",
+"name": "Spider-Man 3",
+"released": "2007-05-01"
+},
+{
+"key": "m1930",
+"name": "The Amazing Spider-Man",
+"released": "2012-06-28"
+},
+{
+"key": "m102382",
+"name": "The Amazing Spider-Man 2",
+"released": "2014-04-17"
+},
+{
+"key": "m315635",
+"name": "Spider-Man: Homecoming",
+"released": "2017-06-28"
+},
+{
+"key": "m324857",
+"name": "Spider-Man: Into the Spider-Verse",
+"released": "2018-12-13"
+},
+{
+"key": "m429617",
+"name": "Spider-Man: Far From Home",
+"released": "2019-06-28"
+},
+{
+"key": "m634649",
+"name": "Spider-Man: No Way Home",
+"released": "2021-07-16"
+},
+{
+"key": "m569094",
+"name": "Spider-Man: Across the Spider-Verse",
+"released": "2023-06-01"
+},
+{
+"key": "m969681",
+"name": "Spider-Man: Brand New Day",
+"released": "2026-07-29"
+},
+{
+"key": "m911916",
+"name": "Spider-Man: Beyond the Spider-Verse",
+"released": "2027-06-18"
+}
+]
+},
+{
+"id": "dark-knight",
+"name": "The Dark Knight trilogy",
+"category": "Superheroes",
+"about": "Christopher Nolan's three Batman films.",
+"storyBy": "",
+"titles": [
+{
+"key": "m272",
+"name": "Batman Begins",
+"released": "2005-06-15"
+},
+{
+"key": "m155",
+"name": "The Dark Knight",
+"released": "2008-07-18"
+},
+{
+"key": "m49026",
+"name": "The Dark Knight Rises",
+"released": "2012-07-20"
+}
+]
+},
+{
+"id": "arrowverse",
+"name": "Arrowverse",
+"category": "Superheroes",
+"about": "The linked DC television series that began with Arrow.",
+"storyBy": "",
+"titles": [
+{
+"key": "t1412",
+"name": "Arrow",
+"released": "2012-10-10"
+},
+{
+"key": "t60735",
+"name": "The Flash",
+"released": "2014-10-07"
+},
+{
+"key": "t60743",
+"name": "Constantine",
+"released": "2014-10-24"
+},
+{
+"key": "t62688",
+"name": "Supergirl",
+"released": "2015-10-26"
+},
+{
+"key": "t62643",
+"name": "Legends of Tomorrow",
+"released": "2016-01-21"
+},
+{
+"key": "t75486",
+"name": "Freedom Fighters: The Ray",
+"released": "2017-12-08"
+},
+{
+"key": "t71663",
+"name": "Black Lightning",
+"released": "2018-01-16"
+},
+{
+"key": "t89247",
+"name": "Batwoman",
+"released": "2019-10-06"
+},
+{
+"key": "t80986",
+"name": "Stargirl",
+"released": "2020-05-18"
+},
+{
+"key": "t95057",
+"name": "Superman & Lois",
+"released": "2021-02-23"
+}
+]
+},
+{
+"id": "the-boys",
+"name": "The Boys",
+"category": "Superheroes",
+"about": "Superheroes gone wrong, and the series around them.",
+"storyBy": "",
+"titles": [
+{
+"key": "t76479",
+"name": "The Boys",
+"released": "2019-07-26"
+},
+{
+"key": "t152483",
+"name": "The Boys Presents: Diabolical",
+"released": "2022-03-04"
+},
+{
+"key": "t205715",
+"name": "Gen V",
+"released": "2023-09-29"
+},
+{
+"key": "t259878",
+"name": "Vought Rising",
+"released": "2027-03-03"
+}
+]
+},
+{
+"id": "fast-furious",
+"name": "Fast & Furious",
+"category": "Action",
+"about": "Street racing, heists and family.",
+"storyBy": "",
+"titles": [
+{
+"key": "m9799",
+"name": "The Fast and the Furious",
+"released": "2001-06-22"
+},
+{
+"key": "m584",
+"name": "2 Fast 2 Furious",
+"released": "2003-06-03"
+},
+{
+"key": "m9615",
+"name": "The Fast and the Furious: Tokyo Drift",
+"released": "2006-06-04"
+},
+{
+"key": "m13804",
+"name": "Fast & Furious",
+"released": "2009-03-12"
+},
+{
+"key": "m51497",
+"name": "Fast Five",
+"released": "2011-04-15"
+},
+{
+"key": "m82992",
+"name": "Fast & Furious 6",
+"released": "2013-05-22"
+},
+{
+"key": "m168259",
+"name": "Furious 7",
+"released": "2015-03-26"
+},
+{
+"key": "m337339",
+"name": "The Fate of the Furious",
+"released": "2017-04-04"
+},
+{
+"key": "m384018",
+"name": "Hobbs & Shaw",
+"released": "2019-08-01"
+},
+{
+"key": "t95594",
+"name": "Fast & Furious: Spy Racers",
+"released": "2019-12-26"
+},
+{
+"key": "m385128",
+"name": "F9",
+"released": "2021-06-24"
+},
+{
+"key": "m385687",
+"name": "Fast X",
+"released": "2023-05-17"
+},
+{
+"key": "m755679",
+"name": "Fast Forever",
+"released": "2028-03-17"
+}
+]
+},
+{
+"id": "james-bond",
+"name": "James Bond",
+"category": "Action",
+"about": "Agent 007, from Dr. No to today.",
+"storyBy": "",
+"titles": [
+{
+"key": "m646",
+"name": "Dr. No",
+"released": "1962-10-05"
+},
+{
+"key": "m657",
+"name": "From Russia with Love",
+"released": "1963-10-10"
+},
+{
+"key": "m658",
+"name": "Goldfinger",
+"released": "1964-09-17"
+},
+{
+"key": "m660",
+"name": "Thunderball",
+"released": "1965-12-09"
+},
+{
+"key": "m12208",
+"name": "Casino Royale",
+"released": "1967-04-14"
+},
+{
+"key": "m667",
+"name": "You Only Live Twice",
+"released": "1967-06-12"
+},
+{
+"key": "m668",
+"name": "On Her Majesty's Secret Service",
+"released": "1969-12-19"
+},
+{
+"key": "m681",
+"name": "Diamonds Are Forever",
+"released": "1971-12-14"
+},
+{
+"key": "m253",
+"name": "Live and Let Die",
+"released": "1973-06-27"
+},
+{
+"key": "m682",
+"name": "The Man with the Golden Gun",
+"released": "1974-12-19"
+},
+{
+"key": "m691",
+"name": "The Spy Who Loved Me",
+"released": "1977-08-25"
+},
+{
+"key": "m698",
+"name": "Moonraker",
+"released": "1979-06-26"
+},
+{
+"key": "m699",
+"name": "For Your Eyes Only",
+"released": "1981-06-26"
+},
+{
+"key": "m700",
+"name": "Octopussy",
+"released": "1983-06-06"
+},
+{
+"key": "m36670",
+"name": "Never Say Never Again",
+"released": "1983-10-07"
+},
+{
+"key": "m707",
+"name": "A View to a Kill",
+"released": "1985-05-24"
+},
+{
+"key": "m708",
+"name": "The Living Daylights",
+"released": "1987-06-27"
+},
+{
+"key": "m709",
+"name": "Licence to Kill",
+"released": "1989-07-07"
+},
+{
+"key": "m710",
+"name": "GoldenEye",
+"released": "1995-11-17"
+},
+{
+"key": "m714",
+"name": "Tomorrow Never Dies",
+"released": "1997-12-18"
+},
+{
+"key": "m36643",
+"name": "The World Is Not Enough",
+"released": "1999-11-08"
+},
+{
+"key": "m36669",
+"name": "Die Another Day",
+"released": "2002-11-22"
+},
+{
+"key": "m36557",
+"name": "Casino Royale",
+"released": "2006-11-14"
+},
+{
+"key": "m10764",
+"name": "Quantum of Solace",
+"released": "2008-10-29"
+},
+{
+"key": "m37724",
+"name": "Skyfall",
+"released": "2012-10-23"
+},
+{
+"key": "m206647",
+"name": "Spectre",
+"released": "2015-10-26"
+},
+{
+"key": "m370172",
+"name": "No Time to Die",
+"released": "2019-10-25"
+}
+]
+},
+{
+"id": "john-wick",
+"name": "John Wick",
+"category": "Action",
+"about": "The assassin who came back, and the world of the Continental.",
+"storyBy": "",
+"titles": [
+{
+"key": "m245891",
+"name": "John Wick",
+"released": "2014-10-24"
+},
+{
+"key": "m324552",
+"name": "John Wick: Chapter 2",
+"released": "2017-02-10"
+},
+{
+"key": "m458156",
+"name": "John Wick: Chapter 3 – Parabellum",
+"released": "2019-05-15"
+},
+{
+"key": "m603692",
+"name": "John Wick: Chapter 4",
+"released": "2023-03-22"
+},
+{
+"key": "t72710",
+"name": "The Continental: From the World of John Wick",
+"released": "2023-09-22"
+},
+{
+"key": "m541671",
+"name": "Ballerina",
+"released": "2025-06-05"
+}
+]
+},
+{
+"id": "bourne",
+"name": "Bourne",
+"category": "Action",
+"about": "An agent without a memory, hunted by the people who made him.",
+"storyBy": "",
+"titles": [
+{
+"key": "t25397",
+"name": "The Bourne Identity",
+"released": "1988-05-08"
+},
+{
+"key": "m2501",
+"name": "The Bourne Identity",
+"released": "2002-06-06"
+},
+{
+"key": "m2502",
+"name": "The Bourne Supremacy",
+"released": "2004-07-15"
+},
+{
+"key": "m2503",
+"name": "The Bourne Ultimatum",
+"released": "2007-07-25"
+},
+{
+"key": "m49040",
+"name": "The Bourne Legacy",
+"released": "2012-07-30"
+},
+{
+"key": "m324668",
+"name": "Jason Bourne",
+"released": "2016-07-28"
+},
+{
+"key": "t83949",
+"name": "Treadstone",
+"released": "2019-09-24"
+}
+]
+},
+{
+"id": "rocky",
+"name": "Rocky and Creed",
+"category": "Drama",
+"about": "Rocky Balboa's fights, and Adonis Creed's after him.",
+"storyBy": "",
+"titles": [
+{
+"key": "m1366",
+"name": "Rocky",
+"released": "1976-11-21"
+},
+{
+"key": "m1367",
+"name": "Rocky II",
+"released": "1979-06-15"
+},
+{
+"key": "m1371",
+"name": "Rocky III",
+"released": "1982-05-28"
+},
+{
+"key": "m1374",
+"name": "Rocky IV",
+"released": "1985-11-27"
+},
+{
+"key": "m1375",
+"name": "Rocky V",
+"released": "1990-11-16"
+},
+{
+"key": "m1246",
+"name": "Rocky Balboa",
+"released": "2006-12-20"
+},
+{
+"key": "m312221",
+"name": "Creed",
+"released": "2015-11-25"
+},
+{
+"key": "m480530",
+"name": "Creed II",
+"released": "2018-11-21"
+},
+{
+"key": "m677179",
+"name": "Creed III",
+"released": "2023-03-01"
+}
+]
+},
+{
+"id": "rambo",
+"name": "Rambo",
+"category": "Action",
+"about": "John Rambo, a soldier who can't leave the war behind.",
+"storyBy": "",
+"titles": [
+{
+"key": "m1368",
+"name": "First Blood",
+"released": "1982-10-22"
+},
+{
+"key": "m1369",
+"name": "Rambo: First Blood Part II",
+"released": "1985-05-22"
+},
+{
+"key": "t2762",
+"name": "Rambo: The Force of Freedom",
+"released": "1986-09-15"
+},
+{
+"key": "m1370",
+"name": "Rambo III",
+"released": "1988-05-25"
+},
+{
+"key": "m7555",
+"name": "Rambo",
+"released": "2008-01-25"
+},
+{
+"key": "m522938",
+"name": "Rambo: Last Blood",
+"released": "2019-09-19"
+},
+{
+"key": "m1150369",
+"name": "John Rambo",
+"released": "2027-06-04"
+}
+]
+},
+{
+"id": "indiana-jones",
+"name": "Indiana Jones",
+"category": "Adventure",
+"about": "The archaeologist with the hat and the whip.",
+"storyBy": "",
+"titles": [
+{
+"key": "m85",
+"name": "Raiders of the Lost Ark",
+"released": "1981-06-12"
+},
+{
+"key": "m87",
+"name": "Indiana Jones and the Temple of Doom",
+"released": "1984-05-23"
+},
+{
+"key": "m89",
+"name": "Indiana Jones and the Last Crusade",
+"released": "1989-05-24"
+},
+{
+"key": "t661",
+"name": "The Young Indiana Jones Chronicles",
+"released": "1992-03-04"
+},
+{
+"key": "m222066",
+"name": "Young Indiana Jones and the Hollywood Follies",
+"released": "1994-10-15"
+},
+{
+"key": "m222054",
+"name": "Young Indiana Jones and the Attack of the Hawkmen",
+"released": "1995-10-08"
+},
+{
+"key": "m222041",
+"name": "Young Indiana Jones: Travels with Father",
+"released": "1996-06-16"
+},
+{
+"key": "m222059",
+"name": "The Adventures of Young Indiana Jones: Tales of Innocence",
+"released": "1999-07-14"
+},
+{
+"key": "m222062",
+"name": "Young Indiana Jones and the Treasure of the Peacock's Eye",
+"released": "1999-10-26"
+},
+{
+"key": "m222058",
+"name": "The Adventures of Young Indiana Jones: Daredevils of the Desert",
+"released": "1999-11-21"
+},
+{
+"key": "m417775",
+"name": "The Adventures of Young Indiana Jones: Masks of Evil",
+"released": "1999-11-28"
+},
+{
+"key": "m217",
+"name": "Indiana Jones and the Kingdom of the Crystal Skull",
+"released": "2008-05-21"
+},
+{
+"key": "m335977",
+"name": "Indiana Jones and the Dial of Destiny",
+"released": "2023-05-18"
+}
+]
+},
+{
+"id": "matrix",
+"name": "The Matrix",
+"category": "Science fiction",
+"about": "The world as you know it is a simulation.",
+"storyBy": "",
+"titles": [
+{
+"key": "m603",
+"name": "The Matrix",
+"released": "1999-03-31"
+},
+{
+"key": "m55931",
+"name": "The Animatrix",
+"released": "2003"
+},
+{
+"key": "m604",
+"name": "The Matrix Reloaded",
+"released": "2003-05-15"
+},
+{
+"key": "m605",
+"name": "The Matrix Revolutions",
+"released": "2003-11-05"
+},
+{
+"key": "m624860",
+"name": "The Matrix Resurrections",
+"released": "2021-12-17"
+}
+]
+},
+{
+"id": "terminator",
+"name": "Terminator",
+"category": "Science fiction",
+"about": "Machines from the future, sent to change the past.",
+"storyBy": "",
+"titles": [
+{
+"key": "m218",
+"name": "The Terminator",
+"released": "1984-10-26"
+},
+{
+"key": "m280",
+"name": "Terminator 2: Judgment Day",
+"released": "1991-07-03"
+},
+{
+"key": "m296",
+"name": "Terminator 3: Rise of the Machines",
+"released": "2003-07-02"
+},
+{
+"key": "t433",
+"name": "Terminator: The Sarah Connor Chronicles",
+"released": "2008-01-13"
+},
+{
+"key": "m534",
+"name": "Terminator Salvation",
+"released": "2009-05-21"
+},
+{
+"key": "m87101",
+"name": "Terminator Genisys",
+"released": "2015-06-25"
+},
+{
+"key": "m290859",
+"name": "Terminator: Dark Fate",
+"released": "2019-10-23"
+},
+{
+"key": "t239287",
+"name": "Terminator Zero",
+"released": "2024-08-29"
+}
+]
+},
+{
+"id": "alien",
+"name": "Alien",
+"category": "Science fiction",
+"about": "The perfect organism, and the people who keep finding it.",
+"storyBy": "",
+"titles": [
+{
+"key": "m348",
+"name": "Alien",
+"released": "1979-05-25"
+},
+{
+"key": "m679",
+"name": "Aliens",
+"released": "1986-07-18"
+},
+{
+"key": "m8077",
+"name": "Alien 3",
+"released": "1992-05-22"
+},
+{
+"key": "m8078",
+"name": "Alien Resurrection",
+"released": "1997-11-26"
+},
+{
+"key": "m70981",
+"name": "Prometheus",
+"released": "2012-05-30"
+},
+{
+"key": "m126889",
+"name": "Alien: Covenant",
+"released": "2017-05-12"
+},
+{
+"key": "m945961",
+"name": "Alien: Romulus",
+"released": "2024-08-15"
+},
+{
+"key": "t157239",
+"name": "Alien: Earth",
+"released": "2025-08-12"
+}
+]
+},
+{
+"id": "predator",
+"name": "Predator",
+"category": "Science fiction",
+"about": "Hunters from space who come to Earth for sport.",
+"storyBy": "",
+"titles": [
+{
+"key": "m106",
+"name": "Predator",
+"released": "1987-06-12"
+},
+{
+"key": "m169",
+"name": "Predator 2",
+"released": "1990-11-21"
+},
+{
+"key": "m395",
+"name": "Alien vs. Predator",
+"released": "2004-08-13"
+},
+{
+"key": "m440",
+"name": "Aliens vs. Predator: Requiem",
+"released": "2007-12-25"
+},
+{
+"key": "m34851",
+"name": "Predators",
+"released": "2010-07-08"
+},
+{
+"key": "m346910",
+"name": "The Predator",
+"released": "2018-09-13"
+},
+{
+"key": "m766507",
+"name": "Prey",
+"released": "2022-07-21"
+},
+{
+"key": "m1376434",
+"name": "Predator: Killer of Killers",
+"released": "2025-06-06"
+},
+{
+"key": "m1242898",
+"name": "Predator: Badlands",
+"released": "2025-11-05"
+}
+]
+},
+{
+"id": "back-to-the-future",
+"name": "Back to the Future",
+"category": "Science fiction",
+"about": "Marty, Doc and a car that travels through time.",
+"storyBy": "",
+"titles": [
+{
+"key": "m105",
+"name": "Back to the Future",
+"released": "1985-07-03"
+},
+{
+"key": "m165",
+"name": "Back to the Future Part II",
+"released": "1989-11-22"
+},
+{
+"key": "m196",
+"name": "Back to the Future Part III",
+"released": "1990-05-25"
+},
+{
+"key": "t4745",
+"name": "Back to the Future: The Animated Series",
+"released": "1991-09-07"
+}
+]
+},
+{
+"id": "transformers",
+"name": "Transformers",
+"category": "Science fiction",
+"about": "Autobots and Decepticons, in films and series.",
+"storyBy": "",
+"titles": [
+{
+"key": "t4269",
+"name": "The Transformers",
+"released": "1984-09-17"
+},
+{
+"key": "m1857",
+"name": "The Transformers: The Movie",
+"released": "1986-08-08"
+},
+{
+"key": "t19237",
+"name": "Transformers: The Headmasters",
+"released": "1987-07-03"
+},
+{
+"key": "t19553",
+"name": "Transformers: Victory",
+"released": "1989-03-14"
+},
+{
+"key": "t20469",
+"name": "Transformers: Robots in Disguise",
+"released": "2000-04-05"
+},
+{
+"key": "t982",
+"name": "Transformers: Armada",
+"released": "2002-08-23"
+},
+{
+"key": "t10085",
+"name": "Transformers: Cybertron",
+"released": "2005-07-02"
+},
+{
+"key": "m1858",
+"name": "Transformers",
+"released": "2007-06-12"
+},
+{
+"key": "t10548",
+"name": "Transformers: Animated",
+"released": "2007-12-26"
+},
+{
+"key": "m8373",
+"name": "Transformers: Revenge of the Fallen",
+"released": "2009-06-19"
+},
+{
+"key": "t32910",
+"name": "Transformers: Prime",
+"released": "2010-11-26"
+},
+{
+"key": "m38356",
+"name": "Transformers: Dark of the Moon",
+"released": "2011-06-23"
+},
+{
+"key": "m91314",
+"name": "Transformers: Age of Extinction",
+"released": "2014-06-19"
+},
+{
+"key": "t63090",
+"name": "Transformers: Robots in Disguise",
+"released": "2015-02-09"
+},
+{
+"key": "m335988",
+"name": "Transformers: The Last Knight",
+"released": "2017-06-21"
+},
+{
+"key": "t104000",
+"name": "Transformers: Titans Return",
+"released": "2017-11-14"
+},
+{
+"key": "t85521",
+"name": "Transformers: Rescue Bots Academy",
+"released": "2018-12-08"
+},
+{
+"key": "m424783",
+"name": "Bumblebee",
+"released": "2018-12-20"
+},
+{
+"key": "t157747",
+"name": "Transformers: EarthSpark",
+"released": "2022-11-11"
+},
+{
+"key": "m667538",
+"name": "Transformers: Rise of the Beasts",
+"released": "2023-06-07"
+},
+{
+"key": "m698687",
+"name": "Transformers One",
+"released": "2024-09-13"
+}
+]
+},
+{
+"id": "star-trek",
+"name": "Star Trek",
+"category": "Science fiction",
+"about": "The voyages of Starfleet, in films and series.",
+"storyBy": "",
+"titles": [
+{
+"key": "t253",
+"name": "Star Trek: The Original Series",
+"released": "1966-09-08"
+},
+{
+"key": "t1992",
+"name": "Star Trek: The Animated Series",
+"released": "1973-09-08"
+},
+{
+"key": "m152",
+"name": "Star Trek: The Motion Picture",
+"released": "1979-12-06"
+},
+{
+"key": "m154",
+"name": "Star Trek II: The Wrath of Khan",
+"released": "1982-06-04"
+},
+{
+"key": "m157",
+"name": "Star Trek III: The Search for Spock",
+"released": "1984-06-01"
+},
+{
+"key": "m168",
+"name": "Star Trek IV: The Voyage Home",
+"released": "1986-11-26"
+},
+{
+"key": "t655",
+"name": "Star Trek: The Next Generation",
+"released": "1987-09-28"
+},
+{
+"key": "m172",
+"name": "Star Trek V: The Final Frontier",
+"released": "1989-06-09"
+},
+{
+"key": "m174",
+"name": "Star Trek VI: The Undiscovered Country",
+"released": "1991-12-06"
+},
+{
+"key": "t580",
+"name": "Star Trek: Deep Space Nine",
+"released": "1993-01-03"
+},
+{
+"key": "m193",
+"name": "Star Trek: Generations",
+"released": "1994-11-18"
+},
+{
+"key": "t1855",
+"name": "Star Trek: Voyager",
+"released": "1995-01-16"
+},
+{
+"key": "m199",
+"name": "Star Trek: First Contact",
+"released": "1996-11-18"
+},
+{
+"key": "m200",
+"name": "Star Trek: Insurrection",
+"released": "1998-12-11"
+},
+{
+"key": "t314",
+"name": "Star Trek: Enterprise",
+"released": "2001-09-26"
+},
+{
+"key": "m201",
+"name": "Star Trek: Nemesis",
+"released": "2002-12-13"
+},
+{
+"key": "m13475",
+"name": "Star Trek",
+"released": "2009-05-06"
+},
+{
+"key": "m54138",
+"name": "Star Trek Into Darkness",
+"released": "2013-04-23"
+},
+{
+"key": "m188927",
+"name": "Star Trek Beyond",
+"released": "2016-07-07"
+},
+{
+"key": "t67198",
+"name": "Star Trek: Discovery",
+"released": "2017-09-24"
+},
+{
+"key": "t82491",
+"name": "Star Trek: Short Treks",
+"released": "2018-10-04"
+},
+{
+"key": "t85949",
+"name": "Star Trek: Picard",
+"released": "2020-01-23"
+},
+{
+"key": "t85948",
+"name": "Star Trek: Lower Decks",
+"released": "2020-08-06"
+},
+{
+"key": "t103516",
+"name": "Star Trek: Strange New Worlds",
+"released": "2021-05-05"
+},
+{
+"key": "t106393",
+"name": "Star Trek: Prodigy",
+"released": "2021-10-28"
+},
+{
+"key": "t249278",
+"name": "Star Trek: Very Short Treks",
+"released": "2023-09-08"
+},
+{
+"key": "m1114894",
+"name": "Star Trek: Section 31",
+"released": "2025-01-24"
+},
+{
+"key": "t223530",
+"name": "Star Trek: Starfleet Academy",
+"released": "2026"
+}
+]
+},
+{
+"id": "stargate",
+"name": "Stargate",
+"category": "Science fiction",
+"about": "A ring that opens a way to other worlds.",
+"storyBy": "",
+"titles": [
+{
+"key": "m2164",
+"name": "Stargate",
+"released": "1994-10-28"
+},
+{
+"key": "t4629",
+"name": "Stargate SG-1",
+"released": "1997-07-27"
+},
+{
+"key": "t2580",
+"name": "Stargate Infinity",
+"released": "2002-09-14"
+},
+{
+"key": "t2290",
+"name": "Stargate Atlantis",
+"released": "2004-07-16"
+},
+{
+"key": "m13001",
+"name": "Stargate: The Ark of Truth",
+"released": "2008-03-11"
+},
+{
+"key": "m12914",
+"name": "Stargate: Continuum",
+"released": "2008-07-29"
+},
+{
+"key": "t5148",
+"name": "Stargate Universe",
+"released": "2009-10-02"
+},
+{
+"key": "m1793543",
+"name": "Stargate Origins: Catherine",
+"released": "2018"
+}
+]
+},
+{
+"id": "monsterverse",
+"name": "MonsterVerse",
+"category": "Science fiction",
+"about": "Godzilla, Kong and the other Titans.",
+"storyBy": "",
+"titles": [
+{
+"key": "m124905",
+"name": "Godzilla",
+"released": "2014-05-14"
+},
+{
+"key": "m293167",
+"name": "Kong: Skull Island",
+"released": "2017-03-09"
+},
+{
+"key": "m373571",
+"name": "Godzilla: King of the Monsters",
+"released": "2019-05-13"
+},
+{
+"key": "m399566",
+"name": "Godzilla vs. Kong",
+"released": "2021-03-31"
+},
+{
+"key": "t202411",
+"name": "Monarch: Legacy of Monsters",
+"released": "2023-11-17"
+},
+{
+"key": "m823464",
+"name": "Godzilla x Kong: The New Empire",
+"released": "2024-03-27"
+},
+{
+"key": "m1288438",
+"name": "Godzilla x Kong: Supernova",
+"released": "2027-03-26"
+}
+]
+},
+{
+"id": "avatar",
+"name": "Avatar",
+"category": "Science fiction",
+"about": "James Cameron's Pandora.",
+"storyBy": "",
+"titles": [
+{
+"key": "m19995",
+"name": "Avatar",
+"released": "2009-12-16"
+},
+{
+"key": "m76600",
+"name": "Avatar: The Way of Water",
+"released": "2022-12-14"
+},
+{
+"key": "m83533",
+"name": "Avatar: Fire and Ash",
+"released": "2025-12-01"
+},
+{
+"key": "m216527",
+"name": "Avatar 4",
+"released": "2029-12-21"
+},
+{
+"key": "m393209",
+"name": "Avatar 5",
+"released": "2031-12-19"
+}
+]
+},
+{
+"id": "dune",
+"name": "Dune",
+"category": "Science fiction",
+"about": "The desert planet Arrakis, in every film and series version.",
+"storyBy": "",
+"titles": [
+{
+"key": "m841",
+"name": "Dune",
+"released": "1984-12-14"
+},
+{
+"key": "t19566",
+"name": "Frank Herbert's Dune",
+"released": "2000-12-03"
+},
+{
+"key": "t9156",
+"name": "Frank Herbert's Children of Dune",
+"released": "2003-03-16"
+},
+{
+"key": "m438631",
+"name": "Dune",
+"released": "2021-09-03"
+},
+{
+"key": "m693134",
+"name": "Dune: Part Two",
+"released": "2023-10-18"
+},
+{
+"key": "t90228",
+"name": "Dune: Prophecy",
+"released": "2024-11-17"
+},
+{
+"key": "m1170608",
+"name": "Dune: Part Three",
+"released": "2026-12-02"
+}
+]
+},
+{
+"id": "blade-runner",
+"name": "Blade Runner",
+"category": "Science fiction",
+"about": "Replicants and the people who hunt them.",
+"storyBy": "",
+"titles": [
+{
+"key": "m78",
+"name": "Blade Runner",
+"released": "1982-06-25"
+},
+{
+"key": "m335984",
+"name": "Blade Runner 2049",
+"released": "2017-10-04"
+},
+{
+"key": "t84553",
+"name": "Blade Runner: Black Lotus",
+"released": "2021"
+},
+{
+"key": "t171802",
+"name": "Blade Runner 2099",
+"released": "2026-11-25"
+}
+]
+},
+{
+"id": "mad-max",
+"name": "Mad Max",
+"category": "Action",
+"about": "Survival on the roads of a ruined world.",
+"storyBy": "",
+"titles": [
+{
+"key": "m9659",
+"name": "Mad Max",
+"released": "1979-04-12"
+},
+{
+"key": "m8810",
+"name": "Mad Max 2",
+"released": "1981-12-24"
+},
+{
+"key": "m9355",
+"name": "Mad Max Beyond Thunderdome",
+"released": "1985-07-12"
+},
+{
+"key": "m76341",
+"name": "Mad Max: Fury Road",
+"released": "2015-05-13"
+},
+{
+"key": "m786892",
+"name": "Furiosa: A Mad Max Saga",
+"released": "2024-05-15"
+}
+]
+},
+{
+"id": "men-in-black",
+"name": "Men in Black",
+"category": "Science fiction",
+"about": "The agents who keep the aliens among us a secret.",
+"storyBy": "",
+"titles": [
+{
+"key": "m607",
+"name": "Men in Black",
+"released": "1997-07-02"
+},
+{
+"key": "t1153",
+"name": "Men in Black: The Series",
+"released": "1997-10-11"
+},
+{
+"key": "m608",
+"name": "Men in Black II",
+"released": "2002-07-03"
+},
+{
+"key": "m41154",
+"name": "Men in Black 3",
+"released": "2012-05-23"
+},
+{
+"key": "m479455",
+"name": "Men in Black: International",
+"released": "2019-06-12"
+}
+]
+},
+{
+"id": "ghostbusters",
+"name": "Ghostbusters",
+"category": "Comedy",
+"about": "Who you're going to call, in films and animated series.",
+"storyBy": "",
+"titles": [
+{
+"key": "m620",
+"name": "Ghostbusters",
+"released": "1984-06-08"
+},
+{
+"key": "t2286",
+"name": "The Real Ghostbusters",
+"released": "1986-09-13"
+},
+{
+"key": "m2978",
+"name": "Ghostbusters II",
+"released": "1989-06-16"
+},
+{
+"key": "t4793",
+"name": "Extreme Ghostbusters",
+"released": "1997-09-01"
+},
+{
+"key": "m43074",
+"name": "Ghostbusters",
+"released": "2016-07-15"
+},
+{
+"key": "m425909",
+"name": "Ghostbusters: Afterlife",
+"released": "2021-11-11"
+},
+{
+"key": "m967847",
+"name": "Ghostbusters: Frozen Empire",
+"released": "2024-03-14"
+}
+]
+},
+{
+"id": "divergent",
+"name": "Divergent",
+"category": "Science fiction",
+"about": "A city divided into factions, and one who fits none.",
+"storyBy": "",
+"titles": [
+{
+"key": "m157350",
+"name": "Divergent",
+"released": "2014-03-18"
+},
+{
+"key": "m262500",
+"name": "The Divergent Series: Insurgent",
+"released": "2015-03-11"
+},
+{
+"key": "m262504",
+"name": "The Divergent Series: Allegiant",
+"released": "2016-03-08"
+}
+]
+},
+{
+"id": "maze-runner",
+"name": "Maze Runner",
+"category": "Science fiction",
+"about": "The Gladers and what lies beyond the maze.",
+"storyBy": "",
+"titles": [
+{
+"key": "m198663",
+"name": "The Maze Runner",
+"released": "2014-09-18"
+},
+{
+"key": "m294254",
+"name": "Maze Runner: The Scorch Trials",
+"released": "2015-09-15"
+},
+{
+"key": "m336843",
+"name": "Maze Runner: The Death Cure",
+"released": "2018-01-12"
+}
+]
+},
+{
+"id": "tron",
+"name": "Tron",
+"category": "Science fiction",
+"about": "Life inside the computer.",
+"storyBy": "",
+"titles": [
+{
+"key": "m97",
+"name": "Tron",
+"released": "1982-07-09"
+},
+{
+"key": "m20526",
+"name": "Tron: Legacy",
+"released": "2010-12-16"
+},
+{
+"key": "t34356",
+"name": "Tron: Uprising",
+"released": "2012-05-18"
+},
+{
+"key": "m533533",
+"name": "Tron: Ares",
+"released": "2025-10-09"
+}
+]
+},
+{
+"id": "resident-evil",
+"name": "Resident Evil",
+"category": "Horror",
+"about": "The Umbrella Corporation and its outbreaks.",
+"storyBy": "",
+"titles": [
+{
+"key": "m1576",
+"name": "Resident Evil",
+"released": "2002"
+},
+{
+"key": "m1577",
+"name": "Resident Evil: Apocalypse",
+"released": "2004-09-10"
+},
+{
+"key": "m7737",
+"name": "Resident Evil: Extinction",
+"released": "2007-09-21"
+},
+{
+"key": "m13648",
+"name": "Resident Evil: Degeneration",
+"released": "2008-10-18"
+},
+{
+"key": "m35791",
+"name": "Resident Evil: Afterlife",
+"released": "2010-09-10"
+},
+{
+"key": "m71679",
+"name": "Resident Evil: Retribution",
+"released": "2012-09-13"
+},
+{
+"key": "m133121",
+"name": "Resident Evil: Damnation",
+"released": "2012-09-24"
+},
+{
+"key": "m173897",
+"name": "Resident Evil: The Final Chapter",
+"released": "2016-12-26"
+},
+{
+"key": "m400136",
+"name": "Resident Evil: Vendetta",
+"released": "2017"
+},
+{
+"key": "t110642",
+"name": "Resident Evil: Infinite Darkness",
+"released": "2021-07-08"
+},
+{
+"key": "m460458",
+"name": "Resident Evil: Welcome to Raccoon City",
+"released": "2021-11-19"
+},
+{
+"key": "t108296",
+"name": "Resident Evil",
+"released": "2022-07-14"
+},
+{
+"key": "m1083862",
+"name": "Resident Evil: Death Island",
+"released": "2023-06-22"
+},
+{
+"key": "m1423191",
+"name": "Resident Evil",
+"released": "2026-09-15"
+}
+]
+},
+{
+"id": "twilight",
+"name": "Twilight",
+"category": "Fantasy",
+"about": "Bella, Edward and Jacob.",
+"storyBy": "",
+"titles": [
+{
+"key": "m8966",
+"name": "Twilight",
+"released": "2008-11-17"
+},
+{
+"key": "m18239",
+"name": "The Twilight Saga: New Moon",
+"released": "2009-11-16"
+},
+{
+"key": "m24021",
+"name": "The Twilight Saga: Eclipse",
+"released": "2010-06-24"
+},
+{
+"key": "m50619",
+"name": "The Twilight Saga: Breaking Dawn – Part 1",
+"released": "2011-10-30"
+},
+{
+"key": "m50620",
+"name": "The Twilight Saga: Breaking Dawn – Part 2",
+"released": "2012-11-12"
+}
+]
+},
+{
+"id": "narnia",
+"name": "The Chronicles of Narnia",
+"category": "Fantasy",
+"about": "Through the wardrobe.",
+"storyBy": "",
+"titles": [
+{
+"key": "m411",
+"name": "The Chronicles of Narnia: The Lion, the Witch and the Wardrobe",
+"released": "2005-12-08"
+},
+{
+"key": "m2454",
+"name": "The Chronicles of Narnia: Prince Caspian",
+"released": "2008-05-15"
+},
+{
+"key": "m10140",
+"name": "The Chronicles of Narnia: The Voyage of the Dawn Treader",
+"released": "2010-12-09"
+}
+]
+},
+{
+"id": "game-of-thrones",
+"name": "Game of Thrones",
+"category": "Fantasy",
+"about": "Westeros, before and during the war for the throne.",
+"storyBy": "",
+"titles": [
+{
+"key": "t1399",
+"name": "Game of Thrones",
+"released": "2011-04-17"
+},
+{
+"key": "t94997",
+"name": "House of the Dragon",
+"released": "2022-08-21"
+},
+{
+"key": "t224372",
+"name": "A Knight of the Seven Kingdoms",
+"released": "2026-01-18"
+},
+{
+"key": "m1380804",
+"name": "Game of Thrones: Aegon's Conquest",
+"released": "2029"
+}
+]
+},
+{
+"id": "the-witcher",
+"name": "The Witcher",
+"category": "Fantasy",
+"about": "Geralt of Rivia and the Continent.",
+"storyBy": "",
+"titles": [
+{
+"key": "m57278",
+"name": "The Hexer",
+"released": "2001"
+},
+{
+"key": "t17625",
+"name": "The Hexer",
+"released": "2001-11-09"
+},
+{
+"key": "t71912",
+"name": "The Witcher",
+"released": "2019-12-20"
+},
+{
+"key": "m666243",
+"name": "The Witcher: Nightmare of the Wolf",
+"released": "2021-08-23"
+},
+{
+"key": "t106541",
+"name": "The Witcher: Blood Origin",
+"released": "2022-12-25"
+},
+{
+"key": "m1571470",
+"name": "The Rats: A Witcher Tale",
+"released": "2025"
+},
+{
+"key": "m1203329",
+"name": "The Witcher: Sirens of the Deep",
+"released": "2025-02-11"
+}
+]
+},
+{
+"id": "the-last-airbender",
+"name": "Avatar: The Last Airbender",
+"category": "Fantasy",
+"about": "The four nations and the Avatar, animated and live action.",
+"storyBy": "",
+"titles": [
+{
+"key": "t246",
+"name": "Avatar: The Last Airbender",
+"released": "2005-02-21"
+},
+{
+"key": "m10196",
+"name": "The Last Airbender",
+"released": "2010-07-29"
+},
+{
+"key": "t33880",
+"name": "The Legend of Korra",
+"released": "2012-04-14"
+},
+{
+"key": "m980431",
+"name": "Avatar Aang: The Last Airbender",
+"released": "2026-01-30"
+},
+{
+"key": "t284833",
+"name": "Avatar: Seven Havens",
+"released": "2026-10-09"
+}
+]
+},
+{
+"id": "conjuring",
+"name": "The Conjuring Universe",
+"category": "Horror",
+"about": "The Warrens' cases, Annabelle and the Nun.",
+"storyBy": "",
+"titles": [
+{
+"key": "m138843",
+"name": "The Conjuring",
+"released": "2013-06-08"
+},
+{
+"key": "m250546",
+"name": "Annabelle",
+"released": "2014-10-09"
+},
+{
+"key": "m259693",
+"name": "The Conjuring 2",
+"released": "2016-06-09"
+},
+{
+"key": "m396422",
+"name": "Annabelle: Creation",
+"released": "2017-08-10"
+},
+{
+"key": "m439079",
+"name": "The Nun",
+"released": "2018-09-06"
+},
+{
+"key": "m480414",
+"name": "The Curse of La Llorona",
+"released": "2019-04-18"
+},
+{
+"key": "m521029",
+"name": "Annabelle Comes Home",
+"released": "2019-06-26"
+},
+{
+"key": "m423108",
+"name": "The Conjuring: The Devil Made Me Do It",
+"released": "2021-06-03"
+},
+{
+"key": "m968051",
+"name": "The Nun II",
+"released": "2023-09-07"
+},
+{
+"key": "m1038392",
+"name": "The Conjuring: Last Rites",
+"released": "2025-09-04"
+},
+{
+"key": "m1544162",
+"name": "The Conjuring: First Communion",
+"released": "2027-09-10"
+}
+]
+},
+{
+"id": "saw",
+"name": "Saw",
+"category": "Horror",
+"about": "Jigsaw's games.",
+"storyBy": "",
+"titles": [
+{
+"key": "m176",
+"name": "Saw",
+"released": "2004-01-19"
+},
+{
+"key": "m215",
+"name": "Saw II",
+"released": "2005-10-28"
+},
+{
+"key": "m214",
+"name": "Saw III",
+"released": "2006-10-27"
+},
+{
+"key": "m663",
+"name": "Saw IV",
+"released": "2007-10-25"
+},
+{
+"key": "m11917",
+"name": "Saw V",
+"released": "2008-10-23"
+},
+{
+"key": "m22804",
+"name": "Saw VI",
+"released": "2009-10-22"
+},
+{
+"key": "m41439",
+"name": "Saw 3D",
+"released": "2010-10-21"
+},
+{
+"key": "m298250",
+"name": "Jigsaw",
+"released": "2017-10-26"
+},
+{
+"key": "m602734",
+"name": "Spiral",
+"released": "2020-05-14"
+},
+{
+"key": "m951491",
+"name": "Saw X",
+"released": "2023-09-28"
+}
+]
+},
+{
+"id": "scream",
+"name": "Scream",
+"category": "Horror",
+"about": "Ghostface, film after film.",
+"storyBy": "",
+"titles": [
+{
+"key": "m4232",
+"name": "Scream",
+"released": "1996-12-18"
+},
+{
+"key": "m4233",
+"name": "Scream 2",
+"released": "1997-12-10"
+},
+{
+"key": "m4234",
+"name": "Scream 3",
+"released": "2000-02-03"
+},
+{
+"key": "m41446",
+"name": "Scream 4",
+"released": "2011-04-11"
+},
+{
+"key": "t62823",
+"name": "Scream",
+"released": "2015-06-30"
+},
+{
+"key": "m646385",
+"name": "Scream",
+"released": "2022-01-12"
+},
+{
+"key": "m934433",
+"name": "Scream VI",
+"released": "2023-03-08"
+},
+{
+"key": "m1159559",
+"name": "Scream 7",
+"released": "2026-02-25"
+}
+]
+},
+{
+"id": "halloween",
+"name": "Halloween",
+"category": "Horror",
+"about": "Michael Myers, in every version of the story.",
+"storyBy": "",
+"titles": [
+{
+"key": "m948",
+"name": "Halloween",
+"released": "1978-10-25"
+},
+{
+"key": "m11281",
+"name": "Halloween II",
+"released": "1981-10-30"
+},
+{
+"key": "m10676",
+"name": "Halloween III: Season of the Witch",
+"released": "1982-10-22"
+},
+{
+"key": "m11357",
+"name": "Halloween 4: The Return of Michael Myers",
+"released": "1988-10-21"
+},
+{
+"key": "m11361",
+"name": "Halloween 5: The Revenge of Michael Myers",
+"released": "1991-07-11"
+},
+{
+"key": "m10987",
+"name": "Halloween: The Curse of Michael Myers",
+"released": "1995-09-29"
+},
+{
+"key": "m11675",
+"name": "Halloween H20: 20 Years Later",
+"released": "1998-10-29"
+},
+{
+"key": "m11442",
+"name": "Halloween: Resurrection",
+"released": "2002-11-07"
+},
+{
+"key": "m2082",
+"name": "Halloween",
+"released": "2007-10-25"
+},
+{
+"key": "m24150",
+"name": "Halloween II",
+"released": "2009-10-15"
+},
+{
+"key": "m424139",
+"name": "Halloween",
+"released": "2018-10-19"
+},
+{
+"key": "m610253",
+"name": "Halloween Kills",
+"released": "2021-10-15"
+},
+{
+"key": "m616820",
+"name": "Halloween Ends",
+"released": "2022-10-12"
+}
+]
+},
+{
+"id": "insidious",
+"name": "Insidious",
+"category": "Horror",
+"about": "The Further and what comes out of it.",
+"storyBy": "",
+"titles": [
+{
+"key": "m49018",
+"name": "Insidious",
+"released": "2010-09-14"
+},
+{
+"key": "m91586",
+"name": "Insidious: Chapter 2",
+"released": "2013-09-13"
+},
+{
+"key": "m280092",
+"name": "Insidious: Chapter 3",
+"released": "2015-06-18"
+},
+{
+"key": "m406563",
+"name": "Insidious: The Last Key",
+"released": "2018-01-04"
+},
+{
+"key": "m614479",
+"name": "Insidious: The Red Door",
+"released": "2023-06-27"
+},
+{
+"key": "m1291595",
+"name": "Insidious: Out of the Further",
+"released": "2026-08-18"
+}
+]
+},
+{
+"id": "a-quiet-place",
+"name": "A Quiet Place",
+"category": "Horror",
+"about": "Don't make a sound.",
+"storyBy": "",
+"titles": [
+{
+"key": "m447332",
+"name": "A Quiet Place",
+"released": "2018-04-05"
+},
+{
+"key": "m520763",
+"name": "A Quiet Place: Part II",
+"released": "2020-03-08"
+},
+{
+"key": "m762441",
+"name": "A Quiet Place: Day One",
+"released": "2024-06-26"
+},
+{
+"key": "m1324923",
+"name": "A Quiet Place: Part III",
+"released": "2027-07-09"
+}
+]
+},
+{
+"id": "final-destination",
+"name": "Final Destination",
+"category": "Horror",
+"about": "You can't cheat death.",
+"storyBy": "",
+"titles": [
+{
+"key": "m9532",
+"name": "Final Destination",
+"released": "2000-03-17"
+},
+{
+"key": "m9358",
+"name": "Final Destination 2",
+"released": "2003-01-31"
+},
+{
+"key": "m9286",
+"name": "Final Destination 3",
+"released": "2006-02-10"
+},
+{
+"key": "m19912",
+"name": "The Final Destination",
+"released": "2009-08-26"
+},
+{
+"key": "m55779",
+"name": "Final Destination 5",
+"released": "2011-08-12"
+},
+{
+"key": "m574475",
+"name": "Final Destination Bloodlines",
+"released": "2025-05-14"
+}
+]
+},
+{
+"id": "evil-dead",
+"name": "Evil Dead",
+"category": "Horror",
+"about": "Ash, the cabin and the book.",
+"storyBy": "",
+"titles": [
+{
+"key": "m764",
+"name": "The Evil Dead",
+"released": "1984-02-10"
+},
+{
+"key": "m765",
+"name": "Evil Dead II",
+"released": "1987-03-13"
+},
+{
+"key": "m766",
+"name": "Army of Darkness",
+"released": "1992-10-09"
+},
+{
+"key": "m109428",
+"name": "Evil Dead",
+"released": "2013-04-05"
+},
+{
+"key": "t62264",
+"name": "Ash vs Evil Dead",
+"released": "2015-10-31"
+},
+{
+"key": "m713704",
+"name": "Evil Dead Rise",
+"released": "2023-03-15"
+},
+{
+"key": "m1212763",
+"name": "Evil Dead Burn",
+"released": "2026-07-09"
+},
+{
+"key": "m1280608",
+"name": "Evil Dead Wrath",
+"released": "2028-04-07"
+}
+]
+},
+{
+"id": "the-walking-dead",
+"name": "The Walking Dead",
+"category": "Horror",
+"about": "The survivors, across all of its series.",
+"storyBy": "",
+"titles": [
+{
+"key": "t1402",
+"name": "The Walking Dead",
+"released": "2010-10-31"
+},
+{
+"key": "t62286",
+"name": "Fear the Walking Dead",
+"released": "2015-08-23"
+},
+{
+"key": "t94305",
+"name": "The Walking Dead: World Beyond",
+"released": "2020-04-12"
+},
+{
+"key": "t136248",
+"name": "Tales of the Walking Dead",
+"released": "2022-08-14"
+},
+{
+"key": "t194583",
+"name": "The Walking Dead: Dead City",
+"released": "2023-06-18"
+},
+{
+"key": "t211684",
+"name": "The Walking Dead: Daryl Dixon",
+"released": "2023-09-10"
+},
+{
+"key": "t206586",
+"name": "The Walking Dead: The Ones Who Live",
+"released": "2024-02-25"
+}
+]
+},
+{
+"id": "breaking-bad",
+"name": "Breaking Bad",
+"category": "Crime",
+"about": "Walter White, Jesse Pinkman and Saul Goodman.",
+"storyBy": "",
+"titles": [
+{
+"key": "t1396",
+"name": "Breaking Bad",
+"released": "2008-01-20"
+},
+{
+"key": "t60059",
+"name": "Better Call Saul",
+"released": "2015-02-08"
+},
+{
+"key": "m559969",
+"name": "El Camino: A Breaking Bad Movie",
+"released": "2019-10-11"
+},
+{
+"key": "t158704",
+"name": "Slippin' Jimmy",
+"released": "2022-05-23"
+}
+]
+},
+{
+"id": "dexter",
+"name": "Dexter",
+"category": "Crime",
+"about": "The killer who hunts killers.",
+"storyBy": "",
+"titles": [
+{
+"key": "t1405",
+"name": "Dexter",
+"released": "2006-10-01"
+},
+{
+"key": "t131927",
+"name": "Dexter: New Blood",
+"released": "2021-11-07"
+},
+{
+"key": "t219937",
+"name": "Dexter: Original Sin",
+"released": "2024-12-13"
+},
+{
+"key": "t259909",
+"name": "Dexter: Resurrection",
+"released": "2025-07-11"
+}
+]
+},
+{
+"id": "the-godfather",
+"name": "The Godfather",
+"category": "Crime",
+"about": "The Corleone family.",
+"storyBy": "",
+"titles": [
+{
+"key": "m238",
+"name": "The Godfather",
+"released": "1972-03-15"
+},
+{
+"key": "m240",
+"name": "The Godfather Part II",
+"released": "1974-12-12"
+},
+{
+"key": "m242",
+"name": "The Godfather Part III",
+"released": "1990-12-25"
+}
+]
+},
+{
+"id": "oceans",
+"name": "Ocean's",
+"category": "Crime",
+"about": "Danny Ocean, his crew and his sister's.",
+"storyBy": "",
+"titles": [
+{
+"key": "m161",
+"name": "Ocean's Eleven",
+"released": "2001-12-05"
+},
+{
+"key": "m163",
+"name": "Ocean's Twelve",
+"released": "2004-12-10"
+},
+{
+"key": "m298",
+"name": "Ocean's Thirteen",
+"released": "2007-05-24"
+},
+{
+"key": "m402900",
+"name": "Ocean's 8",
+"released": "2018-06-08"
+}
+]
+},
+{
+"id": "knives-out",
+"name": "Knives Out",
+"category": "Crime",
+"about": "Benoit Blanc's cases.",
+"storyBy": "",
+"titles": [
+{
+"key": "m546554",
+"name": "Knives Out",
+"released": "2019-11-27"
+},
+{
+"key": "m661374",
+"name": "Glass Onion: A Knives Out Mystery",
+"released": "2022-09-13"
+},
+{
+"key": "m812583",
+"name": "Wake Up Dead Man",
+"released": "2025-09-06"
+}
+]
+},
+{
+"id": "kingsman",
+"name": "Kingsman",
+"category": "Action",
+"about": "Tailors by day.",
+"storyBy": "",
+"titles": [
+{
+"key": "m207703",
+"name": "Kingsman: The Secret Service",
+"released": "2014-10-16"
+},
+{
+"key": "m343668",
+"name": "Kingsman: The Golden Circle",
+"released": "2017-09-21"
+},
+{
+"key": "m476669",
+"name": "The King's Man",
+"released": "2021-12-22"
+}
+]
+},
+{
+"id": "toy-story",
+"name": "Toy Story",
+"category": "Animation",
+"about": "Woody, Buzz and what toys do when you leave the room.",
+"storyBy": "",
+"titles": [
+{
+"key": "m862",
+"name": "Toy Story",
+"released": "1995-11-22"
+},
+{
+"key": "m863",
+"name": "Toy Story 2",
+"released": "1999-11-24"
+},
+{
+"key": "m16187",
+"name": "Buzz Lightyear of Star Command: The Adventure Begins",
+"released": "2000-08-08"
+},
+{
+"key": "t3744",
+"name": "Buzz Lightyear of Star Command",
+"released": "2000-10-02"
+},
+{
+"key": "m10193",
+"name": "Toy Story 3",
+"released": "2010-06-12"
+},
+{
+"key": "m301528",
+"name": "Toy Story 4",
+"released": "2019-06-20"
+},
+{
+"key": "m718789",
+"name": "Lightyear",
+"released": "2022-06-16"
+},
+{
+"key": "m1084244",
+"name": "Toy Story 5",
+"released": "2026-06-09"
+}
+]
+},
+{
+"id": "cars",
+"name": "Cars",
+"category": "Animation",
+"about": "Lightning McQueen and Radiator Springs.",
+"storyBy": "",
+"titles": [
+{
+"key": "m920",
+"name": "Cars",
+"released": "2006-05-26"
+},
+{
+"key": "m49013",
+"name": "Cars 2",
+"released": "2011-06-18"
+},
+{
+"key": "m151960",
+"name": "Planes",
+"released": "2013-08-02"
+},
+{
+"key": "m218836",
+"name": "Planes: Fire & Rescue",
+"released": "2014-07-17"
+},
+{
+"key": "m260514",
+"name": "Cars 3",
+"released": "2017-06-15"
+},
+{
+"key": "t114502",
+"name": "Cars on the Road",
+"released": "2022-09-08"
+}
+]
+},
+{
+"id": "monsters-inc",
+"name": "Monsters, Inc.",
+"category": "Animation",
+"about": "Mike, Sulley and the monsters at work.",
+"storyBy": "",
+"titles": [
+{
+"key": "m585",
+"name": "Monsters, Inc.",
+"released": "2001-10-23"
+},
+{
+"key": "m62211",
+"name": "Monsters University",
+"released": "2013-06-08"
+},
+{
+"key": "t90461",
+"name": "Monsters at Work",
+"released": "2021"
+}
+]
+},
+{
+"id": "the-incredibles",
+"name": "The Incredibles",
+"category": "Animation",
+"about": "A family of superheroes.",
+"storyBy": "",
+"titles": [
+{
+"key": "m9806",
+"name": "The Incredibles",
+"released": "2004-10-27"
+},
+{
+"key": "m260513",
+"name": "Incredibles 2",
+"released": "2018-06-05"
+},
+{
+"key": "m1327821",
+"name": "Incredibles 3",
+"released": "2028-06-16"
+}
+]
+},
+{
+"id": "frozen",
+"name": "Frozen",
+"category": "Animation",
+"about": "Elsa, Anna and Arendelle.",
+"storyBy": "",
+"titles": [
+{
+"key": "m109445",
+"name": "Frozen",
+"released": "2013-11-10"
+},
+{
+"key": "m330457",
+"name": "Frozen 2",
+"released": "2019-11-20"
+},
+{
+"key": "m1024604",
+"name": "Frozen 3",
+"released": "2027-11-24"
+}
+]
+},
+{
+"id": "shrek",
+"name": "Shrek",
+"category": "Animation",
+"about": "The ogre, his friends and Puss in Boots.",
+"storyBy": "",
+"titles": [
+{
+"key": "m808",
+"name": "Shrek",
+"released": "2001-04-22"
+},
+{
+"key": "m809",
+"name": "Shrek 2",
+"released": "2004-05-15"
+},
+{
+"key": "m810",
+"name": "Shrek the Third",
+"released": "2007-05-06"
+},
+{
+"key": "m10192",
+"name": "Shrek Forever After",
+"released": "2010-04-21"
+},
+{
+"key": "m417859",
+"name": "Puss in Boots",
+"released": "2011-10-23"
+},
+{
+"key": "t61886",
+"name": "The Adventures of Puss in Boots",
+"released": "2015-01-16"
+},
+{
+"key": "m315162",
+"name": "Puss in Boots: The Last Wish",
+"released": "2022-12-07"
+},
+{
+"key": "m421892",
+"name": "Shrek 5",
+"released": "2027-06-30"
+}
+]
+},
+{
+"id": "ice-age",
+"name": "Ice Age",
+"category": "Animation",
+"about": "Manny, Sid, Diego and an acorn.",
+"storyBy": "",
+"titles": [
+{
+"key": "m425",
+"name": "Ice Age",
+"released": "2002-03-15"
+},
+{
+"key": "m950",
+"name": "Ice Age: The Meltdown",
+"released": "2006-03-31"
+},
+{
+"key": "m8355",
+"name": "Ice Age: Dawn of the Dinosaurs",
+"released": "2009-07-01"
+},
+{
+"key": "m57800",
+"name": "Ice Age: Continental Drift",
+"released": "2012-06-26"
+},
+{
+"key": "m278154",
+"name": "Ice Age: Collision Course",
+"released": "2016-06-30"
+},
+{
+"key": "m774825",
+"name": "The Ice Age Adventures of Buck Wild",
+"released": "2022-01-28"
+},
+{
+"key": "m1384758",
+"name": "Ice Age: Boiling Point",
+"released": "2027-02-04"
+}
+]
+},
+{
+"id": "despicable-me",
+"name": "Despicable Me and Minions",
+"category": "Animation",
+"about": "Gru, his girls and the Minions.",
+"storyBy": "",
+"titles": [
+{
+"key": "m20352",
+"name": "Despicable Me",
+"released": "2010-06-20"
+},
+{
+"key": "m93456",
+"name": "Despicable Me 2",
+"released": "2013-06-05"
+},
+{
+"key": "m211672",
+"name": "Minions",
+"released": "2015-07-02"
+},
+{
+"key": "m324852",
+"name": "Despicable Me 3",
+"released": "2017-06-29"
+},
+{
+"key": "m438148",
+"name": "Minions: The Rise of Gru",
+"released": "2022-06-30"
+},
+{
+"key": "m519182",
+"name": "Despicable Me 4",
+"released": "2024-07-03"
+},
+{
+"key": "m1315772",
+"name": "Minions & Monsters",
+"released": "2026-06-24"
+}
+]
+},
+{
+"id": "how-to-train-your-dragon",
+"name": "How to Train Your Dragon",
+"category": "Animation",
+"about": "Hiccup, Toothless and Berk, in films and series.",
+"storyBy": "",
+"titles": [
+{
+"key": "m10191",
+"name": "How to Train Your Dragon",
+"released": "2010-03-18"
+},
+{
+"key": "t44305",
+"name": "DreamWorks Dragons",
+"released": "2012-09-04"
+},
+{
+"key": "m82702",
+"name": "How to Train Your Dragon 2",
+"released": "2014-05-16"
+},
+{
+"key": "m166428",
+"name": "How to Train Your Dragon: The Hidden World",
+"released": "2019-02-01"
+},
+{
+"key": "t94045",
+"name": "DreamWorks Dragons: Rescue Riders",
+"released": "2019-09-27"
+},
+{
+"key": "m686941",
+"name": "Dragons: Rescue Riders: Hunt for the Golden Dragon",
+"released": "2020-03-27"
+},
+{
+"key": "m723895",
+"name": "Dragons: Rescue Riders: Secrets of the Songwing",
+"released": "2020-07-24"
+},
+{
+"key": "m768076",
+"name": "Dragons: Rescue Riders: Huttsgalor Holiday",
+"released": "2020-11-24"
+},
+{
+"key": "t136322",
+"name": "DreamWorks Dragons: The Nine Realms",
+"released": "2021-12-23"
+},
+{
+"key": "m1087192",
+"name": "How to Train Your Dragon",
+"released": "2025-06-11"
+},
+{
+"key": "m1458319",
+"name": "How to Train Your Dragon 2",
+"released": "2027-05-21"
+}
+]
+},
+{
+"id": "kung-fu-panda",
+"name": "Kung Fu Panda",
+"category": "Animation",
+"about": "Po, the Dragon Warrior.",
+"storyBy": "",
+"titles": [
+{
+"key": "m9502",
+"name": "Kung Fu Panda",
+"released": "2008-05-15"
+},
+{
+"key": "m49444",
+"name": "Kung Fu Panda 2",
+"released": "2011-05-22"
+},
+{
+"key": "t39898",
+"name": "Kung Fu Panda: Legends of Awesomeness",
+"released": "2011-09-19"
+},
+{
+"key": "m140300",
+"name": "Kung Fu Panda 3",
+"released": "2016-01-29"
+},
+{
+"key": "t82747",
+"name": "Kung Fu Panda: The Paws of Destiny",
+"released": "2018"
+},
+{
+"key": "t129959",
+"name": "Kung Fu Panda: The Dragon Knight",
+"released": "2022-07-14"
+},
+{
+"key": "m1011985",
+"name": "Kung Fu Panda 4",
+"released": "2024-03-08"
+}
+]
+},
+{
+"id": "madagascar",
+"name": "Madagascar",
+"category": "Animation",
+"about": "Four zoo animals a long way from New York.",
+"storyBy": "",
+"titles": [
+{
+"key": "m953",
+"name": "Madagascar",
+"released": "2005-05-27"
+},
+{
+"key": "m10527",
+"name": "Madagascar: Escape 2 Africa",
+"released": "2008-10-30"
+},
+{
+"key": "t7869",
+"name": "The Penguins of Madagascar",
+"released": "2008-11-29"
+},
+{
+"key": "m80321",
+"name": "Madagascar 3: Europe's Most Wanted",
+"released": "2012-06-06"
+},
+{
+"key": "m270946",
+"name": "Penguins of Madagascar",
+"released": "2014-11-26"
+},
+{
+"key": "t61751",
+"name": "All Hail King Julien",
+"released": "2014-12-19"
+},
+{
+"key": "t71867",
+"name": "All Hail King Julien: Exiled",
+"released": "2017-05-12"
+},
+{
+"key": "t109330",
+"name": "Madagascar: A Little Wild",
+"released": "2020-09-07"
+}
+]
+},
+{
+"id": "hotel-transylvania",
+"name": "Hotel Transylvania",
+"category": "Animation",
+"about": "Dracula's hotel for monsters.",
+"storyBy": "",
+"titles": [
+{
+"key": "m76492",
+"name": "Hotel Transylvania",
+"released": "2012-09-28"
+},
+{
+"key": "m159824",
+"name": "Hotel Transylvania 2",
+"released": "2015-09-25"
+},
+{
+"key": "t72442",
+"name": "Hotel Transylvania: The Television Series",
+"released": "2017-06-25"
+},
+{
+"key": "m400155",
+"name": "Hotel Transylvania 3: Summer Vacation",
+"released": "2018-06-13"
+},
+{
+"key": "m585083",
+"name": "Hotel Transylvania: Transformania",
+"released": "2022-01-14"
+}
+]
+},
+{
+"id": "sonic",
+"name": "Sonic the Hedgehog",
+"category": "Animation",
+"about": "The blue hedgehog, in films and series.",
+"storyBy": "",
+"titles": [
+{
+"key": "t2404",
+"name": "Sonic the Hedgehog",
+"released": "1993-09-18"
+},
+{
+"key": "t44",
+"name": "Adventures of Sonic the Hedgehog",
+"released": "1993-12-03"
+},
+{
+"key": "m16355",
+"name": "Sonic the Hedgehog",
+"released": "1996"
+},
+{
+"key": "t78422",
+"name": "Sonic the Hedgehog",
+"released": "1996"
+},
+{
+"key": "t10926",
+"name": "Sonic X",
+"released": "2003-04-06"
+},
+{
+"key": "t62211",
+"name": "Sonic Boom",
+"released": "2014-11-08"
+},
+{
+"key": "m454626",
+"name": "Sonic the Hedgehog",
+"released": "2020-02-13"
+},
+{
+"key": "m675353",
+"name": "Sonic the Hedgehog 2",
+"released": "2022-03-30"
+},
+{
+"key": "t115577",
+"name": "Sonic Prime",
+"released": "2022-12-15"
+},
+{
+"key": "m939243",
+"name": "Sonic the Hedgehog 3",
+"released": "2024-12-20"
+},
+{
+"key": "m1401586",
+"name": "Sonic the Hedgehog 4",
+"released": "2027-03-19"
+}
+]
+},
+{
+"id": "dragon-ball",
+"name": "Dragon Ball",
+"category": "Anime",
+"about": "Goku's story, in every series and film.",
+"storyBy": "",
+"titles": [
+{
+"key": "t12609",
+"name": "Dragon Ball",
+"released": "1986-02-26"
+},
+{
+"key": "m39144",
+"name": "Dragon Ball: Curse of the Blood Rubies",
+"released": "1986-12-20"
+},
+{
+"key": "m39145",
+"name": "Dragon Ball: Sleeping Princess in Devil's Castle",
+"released": "1987-07-18"
+},
+{
+"key": "m116776",
+"name": "Dragon Ball: Mystical Adventure",
+"released": "1988-07-09"
+},
+{
+"key": "t12971",
+"name": "Dragon Ball Z",
+"released": "1989-04-26"
+},
+{
+"key": "m28609",
+"name": "Dragon Ball Z: Dead Zone",
+"released": "1989-07-15"
+},
+{
+"key": "m39100",
+"name": "Dragon Ball Z: The World's Strongest",
+"released": "1990-03-10"
+},
+{
+"key": "m39101",
+"name": "Dragon Ball Z: The Tree of Might",
+"released": "1990-07-07"
+},
+{
+"key": "m39323",
+"name": "Dragon Ball Z: Bardock – The Father of Goku",
+"released": "1990-10-17"
+},
+{
+"key": "m39102",
+"name": "Dragon Ball Z: Lord Slug",
+"released": "1991-03-19"
+},
+{
+"key": "m24752",
+"name": "Dragon Ball Z: Cooler's Revenge",
+"released": "1991-07-20"
+},
+{
+"key": "m39103",
+"name": "Dragon Ball Z: The Return of Cooler",
+"released": "1992-03-07"
+},
+{
+"key": "m39104",
+"name": "Dragon Ball Z: Super Android 13!",
+"released": "1992-07-11"
+},
+{
+"key": "m39324",
+"name": "Dragon Ball Z: The History of Trunks",
+"released": "1993-02-24"
+},
+{
+"key": "m34433",
+"name": "Dragon Ball Z: Broly – The Legendary Super Saiyan",
+"released": "1993-03-06"
+},
+{
+"key": "m39105",
+"name": "Dragon Ball Z: Bojack Unbound",
+"released": "1993-07-10"
+},
+{
+"key": "m44251",
+"name": "Dragon Ball Z: Broly – Second Coming",
+"released": "1994-03-12"
+},
+{
+"key": "m39106",
+"name": "Dragon Ball Z: Bio-Broly",
+"released": "1994-07-09"
+},
+{
+"key": "m39107",
+"name": "Dragon Ball Z: Fusion Reborn",
+"released": "1995-03-04"
+},
+{
+"key": "m39108",
+"name": "Dragon Ball Z: Wrath of the Dragon",
+"released": "1995-07-15"
+},
+{
+"key": "t12697",
+"name": "Dragon Ball GT",
+"released": "1996-02-07"
+},
+{
+"key": "m39148",
+"name": "Dragon Ball: The Path to Power",
+"released": "1996-03-14"
+},
+{
+"key": "m18095",
+"name": "Dragon Ball GT: A Hero's Legacy",
+"released": "1997-03-26"
+},
+{
+"key": "m14164",
+"name": "Dragonball Evolution",
+"released": "2009-03-13"
+},
+{
+"key": "t61709",
+"name": "Dragon Ball Z Kai",
+"released": "2009-04-05"
+},
+{
+"key": "m126963",
+"name": "Dragon Ball Z: Battle of Gods",
+"released": "2013-03-30"
+},
+{
+"key": "m303857",
+"name": "Dragon Ball Z: Resurrection 'F'",
+"released": "2015-03-30"
+},
+{
+"key": "t62715",
+"name": "Dragon Ball Super",
+"released": "2015-07-05"
+},
+{
+"key": "m503314",
+"name": "Dragon Ball Super: Broly",
+"released": "2018-11-14"
+},
+{
+"key": "m610150",
+"name": "Dragon Ball Super: Super Hero",
+"released": "2022-06-11"
+},
+{
+"key": "t236994",
+"name": "Dragon Ball Daima",
+"released": "2024-10-11"
+},
+{
+"key": "t312359",
+"name": "Dragon Ball Super: Beerus",
+"released": "2026-10-11"
+}
+]
+},
+{
+"id": "naruto",
+"name": "Naruto",
+"category": "Anime",
+"about": "Naruto, Boruto and the Hidden Leaf.",
+"storyBy": "",
+"titles": [
+{
+"key": "t46260",
+"name": "Naruto",
+"released": "2002"
+},
+{
+"key": "m16907",
+"name": "Naruto the Movie: Ninja Clash in the Land of Snow",
+"released": "2004"
+},
+{
+"key": "m16910",
+"name": "Naruto the Movie: Legend of the Stone of Gelel",
+"released": "2005"
+},
+{
+"key": "t31910",
+"name": "Naruto: Shippūden",
+"released": "2007-02-15"
+},
+{
+"key": "m20982",
+"name": "Naruto Shippuden the Movie",
+"released": "2007-08-04"
+},
+{
+"key": "m17581",
+"name": "Naruto Shippuden the Movie: Bonds",
+"released": "2008-08-02"
+},
+{
+"key": "m36728",
+"name": "Naruto Shippuden the Movie: The Will of Fire",
+"released": "2009-08-01"
+},
+{
+"key": "m50723",
+"name": "Naruto Shippuden the Movie: The Lost Tower",
+"released": "2010-07-31"
+},
+{
+"key": "m75624",
+"name": "Naruto the Movie: Blood Prison",
+"released": "2011-07-30"
+},
+{
+"key": "m118406",
+"name": "Road to Ninja: Naruto the Movie",
+"released": "2012-07-28"
+},
+{
+"key": "m317442",
+"name": "The Last: Naruto the Movie",
+"released": "2014-12-06"
+},
+{
+"key": "m347201",
+"name": "Boruto: Naruto the Movie",
+"released": "2015-08-07"
+},
+{
+"key": "m18861",
+"name": "Naruto the Movie: Guardians of the Crescent Moon Kingdom",
+"released": "2016-04-18"
+},
+{
+"key": "t70881",
+"name": "Boruto",
+"released": "2017-04-05"
+}
+]
+},
+{
+"id": "one-piece",
+"name": "One Piece",
+"category": "Anime",
+"about": "Luffy's search for the greatest treasure, in series and films.",
+"storyBy": "",
+"titles": [
+{
+"key": "m116315",
+"name": "One Piece: Defeat Him! The Pirate Ganzack!",
+"released": "1998-07-26"
+},
+{
+"key": "t37854",
+"name": "One Piece",
+"released": "1999-10-20"
+},
+{
+"key": "m19576",
+"name": "One Piece",
+"released": "2000-03-04"
+},
+{
+"key": "m23446",
+"name": "One Piece: Clockwork Island Adventure",
+"released": "2001-03-03"
+},
+{
+"key": "m44725",
+"name": "One Piece: Chopper's Kingdom on the Island of Strange Animals",
+"released": "2002"
+},
+{
+"key": "m44727",
+"name": "One Piece The Movie: Dead End no Bōken",
+"released": "2003-03-01"
+},
+{
+"key": "m44728",
+"name": "One Piece: The Cursed Holy Sword",
+"released": "2004-03-06"
+},
+{
+"key": "m44729",
+"name": "One Piece: Baron Omatsuri and the Secret Island",
+"released": "2005-03-05"
+},
+{
+"key": "m44730",
+"name": "One Piece: The Giant Mechanical Soldier of Karakuri Castle",
+"released": "2006-03-04"
+},
+{
+"key": "m25278",
+"name": "One Piece Movie: The Desert Princess and the Pirates: Adventures in Alabasta",
+"released": "2007"
+},
+{
+"key": "m44731",
+"name": "One Piece Movie 9: Episode of Chopper Plus - Fuyu ni Saku, Kiseki no Sakura",
+"released": "2008-03-01"
+},
+{
+"key": "m41498",
+"name": "One Piece Film: Strong World",
+"released": "2009-12-12"
+},
+{
+"key": "m176983",
+"name": "One Piece Film: Z",
+"released": "2012"
+},
+{
+"key": "m172329",
+"name": "One Piece: Episode of Luffy - Hand Island no Bōken",
+"released": "2012-12-15"
+},
+{
+"key": "m245538",
+"name": "One Piece: Episode of Merry - Mō Hitori no Nakama no Monogatari",
+"released": "2013-08-24"
+},
+{
+"key": "m373877",
+"name": "One Piece: Episode of Sabo - 3 Kyōdai no Kizuna Kiseki no Saikai to Uketsugareru Ishi",
+"released": "2015-08-22"
+},
+{
+"key": "m373879",
+"name": "One Piece: Adventure of Nebulandia",
+"released": "2015-12-19"
+},
+{
+"key": "m374205",
+"name": "One Piece Film: Gold",
+"released": "2016-07-15"
+},
+{
+"key": "m568012",
+"name": "One Piece: Stampede",
+"released": "2019-08-09"
+},
+{
+"key": "m900667",
+"name": "One Piece Film: Red",
+"released": "2022-08-06"
+},
+{
+"key": "t111110",
+"name": "One Piece",
+"released": "2023-08-31"
+},
+{
+"key": "m1766262",
+"name": "One Piece Fan Letter",
+"released": "2024-10-20"
+},
+{
+"key": "m1754789",
+"name": "One Piece Film: God Valley",
+"released": "2027"
+},
+{
+"key": "t241709",
+"name": "The One Piece",
+"released": "2027-02-04"
+}
+]
+},
+{
+"id": "yrf-spy",
+"name": "YRF Spy Universe",
+"category": "Indian cinema",
+"about": "Tiger, Kabir and Pathaan.",
+"storyBy": "",
+"titles": [
+{
+"key": "m85985",
+"name": "Ek Tha Tiger",
+"released": "2012"
+},
+{
+"key": "m441909",
+"name": "Tiger Zinda Hai",
+"released": "2017-12-21"
+},
+{
+"key": "m585268",
+"name": "War",
+"released": "2019-10-02"
+},
+{
+"key": "m864692",
+"name": "Pathaan",
+"released": "2023-01-25"
+},
+{
+"key": "m720557",
+"name": "Tiger 3",
+"released": "2023-11-10"
+},
+{
+"key": "m1109086",
+"name": "War 2",
+"released": "2025-08-14"
+}
+]
+},
+{
+"id": "cop-universe",
+"name": "Cop Universe",
+"category": "Indian cinema",
+"about": "Rohit Shetty's Singham, Simmba and Sooryavanshi.",
+"storyBy": "",
+"titles": [
+{
+"key": "m70590",
+"name": "Singham",
+"released": "2011"
+},
+{
+"key": "m285803",
+"name": "Singham Returns",
+"released": "2014-08-15"
+},
+{
+"key": "m496524",
+"name": "Simmba",
+"released": "2018"
+},
+{
+"key": "m592508",
+"name": "Sooryavanshi",
+"released": "2021-11-04"
+},
+{
+"key": "m1014214",
+"name": "Singham Again",
+"released": "2024"
+}
+]
+},
+{
+"id": "dhoom",
+"name": "Dhoom",
+"category": "Indian cinema",
+"about": "Jai, Ali and the thieves they chase.",
+"storyBy": "",
+"titles": [
+{
+"key": "m17478",
+"name": "Dhoom",
+"released": "2004-08-27"
+},
+{
+"key": "m14194",
+"name": "Dhoom 2",
+"released": "2006-11-24"
+},
+{
+"key": "m44977",
+"name": "Dhoom 3",
+"released": "2013-12-20"
+}
+]
+},
+{
+"id": "kgf",
+"name": "K.G.F",
+"category": "Indian cinema",
+"about": "Rocky and the gold fields of Kolar.",
+"storyBy": "",
+"titles": [
+{
+"key": "m564147",
+"name": "K.G.F: Chapter 1",
+"released": "2018"
+},
+{
+"key": "m587412",
+"name": "K.G.F: Chapter 2",
+"released": "2022-04-14"
+}
+]
+},
+{
+"id": "baahubali",
+"name": "Baahubali",
+"category": "Indian cinema",
+"about": "The kingdom of Mahishmati.",
+"storyBy": "",
+"titles": [
+{
+"key": "m256040",
+"name": "Baahubali: The Beginning",
+"released": "2015-07-10"
+},
+{
+"key": "m350312",
+"name": "Baahubali 2: The Conclusion",
+"released": "2017-04-27"
+},
+{
+"key": "t253371",
+"name": "Baahubali: Crown of Blood",
+"released": "2024"
+}
+]
+},
+{
+"id": "drishyam",
+"name": "Drishyam",
+"category": "Indian cinema",
+"about": "A father, an alibi and the police, in Malayalam and Hindi.",
+"storyBy": "",
+"titles": [
+{
+"key": "m244049",
+"name": "Drishyam",
+"released": "2013-12-19"
+},
+{
+"key": "m352173",
+"name": "Drishyam",
+"released": "2015-07-31"
+},
+{
+"key": "m706872",
+"name": "ദൃശ്യം 2",
+"released": "2021-02-19"
+},
+{
+"key": "m1029827",
+"name": "Drishyam 2",
+"released": "2022-11-18"
+}
+]
+},
+{
+"id": "krrish",
+"name": "Krrish",
+"category": "Indian cinema",
+"about": "Rohit, Jadoo and the hero Krrish.",
+"storyBy": "",
+"titles": [
+{
+"key": "m25516",
+"name": "कोई मिल गया",
+"released": "2003-08-08"
+},
+{
+"key": "m32740",
+"name": "कृष",
+"released": "2006-06-23"
+},
+{
+"key": "m204435",
+"name": "कृष ३",
+"released": "2013"
+}
+]
+},
+{
+"id": "lokesh",
+"name": "Lokesh Cinematic Universe",
+"category": "Indian cinema",
+"about": "Lokesh Kanagaraj's linked films about drugs, agents and gangs.",
+"storyBy": "",
+"titles": [
+{
+"key": "m587030",
+"name": "Kaithi",
+"released": "2019-10-25"
+},
+{
+"key": "m743563",
+"name": "Vikram",
+"released": "2022"
+},
+{
+"key": "m949229",
+"name": "Leo",
+"released": "2023-10-18"
+}
+]
+},
+{
+"id": "pushpa",
+"name": "Pushpa",
+"category": "Indian cinema",
+"about": "Pushpa Raj and the red sandalwood trade.",
+"storyBy": "",
+"titles": [
+{
+"key": "m690957",
+"name": "Pushpa: The Rise",
+"released": "2021-12-17"
+},
+{
+"key": "m857598",
+"name": "Pushpa 2: The Rule",
+"released": "2024-12-05"
+}
+]
+},
+{
+"id": "hit",
+"name": "HIT",
+"category": "Indian cinema",
+"about": "The Homicide Intervention Team's cases, in Telugu, with the Hindi remake.",
+"storyBy": "",
+"titles": [
+{
+"key": "m678391",
+"name": "HIT: The First Case",
+"released": "2020"
+},
+{
+"key": "m887109",
+"name": "HIT: The First Case",
+"released": "2022"
+},
+{
+"key": "m811945",
+"name": "HIT: The Second Case",
+"released": "2022"
+},
+{
+"key": "m1060046",
+"name": "HIT: The Third Case",
+"released": "2025"
+}
+]
+},
+{
+"id": "sony-spider-man",
+"name": "Sony's Spider-Man Universe",
+"category": "Superheroes",
+"about": "Venom, Morbius and Spider-Man's other foes.",
+"storyBy": "",
+"titles": [
+{
+"key": "m335983",
+"name": "Venom",
+"released": "2018-10-04"
+},
+{
+"key": "m580489",
+"name": "Venom: Let There Be Carnage",
+"released": "2021"
+},
+{
+"key": "m526896",
+"name": "Morbius",
+"released": "2022-03-30"
+},
+{
+"key": "m634492",
+"name": "Madame Web",
+"released": "2024-02-14"
+},
+{
+"key": "m912649",
+"name": "Venom: The Last Dance",
+"released": "2024-10-21"
+},
+{
+"key": "m539972",
+"name": "Kraven the Hunter",
+"released": "2024-12-11"
+}
+]
+},
+{
+"id": "die-hard",
+"name": "Die Hard",
+"category": "Action",
+"about": "John McClane, in the wrong place at the wrong time.",
+"storyBy": "",
+"titles": [
+{
+"key": "m562",
+"name": "Die Hard",
+"released": "1988"
+},
+{
+"key": "m1573",
+"name": "Die Hard 2",
+"released": "1990-07-04"
+},
+{
+"key": "m1572",
+"name": "Die Hard with a Vengeance",
+"released": "1995-05-19"
+},
+{
+"key": "m1571",
+"name": "Live Free or Die Hard",
+"released": "2007-06-27"
+},
+{
+"key": "m47964",
+"name": "A Good Day to Die Hard",
+"released": "2013-02-14"
+}
+]
+},
+{
+"id": "the-purge",
+"name": "The Purge",
+"category": "Horror",
+"about": "One night a year when all crime is legal.",
+"storyBy": "",
+"titles": [
+{
+"key": "m158015",
+"name": "The Purge",
+"released": "2013-05-02"
+},
+{
+"key": "m238636",
+"name": "The Purge: Anarchy",
+"released": "2014"
+},
+{
+"key": "m316727",
+"name": "The Purge: Election Year",
+"released": "2016"
+},
+{
+"key": "m442249",
+"name": "The First Purge",
+"released": "2018-07-04"
+},
+{
+"key": "t80213",
+"name": "The Purge",
+"released": "2018-09-04"
+},
+{
+"key": "m602223",
+"name": "The Forever Purge",
+"released": "2021-07-01"
+}
+]
+},
+{
+"id": "percy-jackson",
+"name": "Percy Jackson",
+"category": "Fantasy",
+"about": "The son of Poseidon, in films and a series.",
+"storyBy": "",
+"titles": [
+{
+"key": "m32657",
+"name": "Percy Jackson & the Olympians: The Lightning Thief",
+"released": "2010-02-11"
+},
+{
+"key": "m76285",
+"name": "Percy Jackson & The Olympians: The Sea of Monsters",
+"released": "2013-08-07"
+},
+{
+"key": "t103540",
+"name": "Percy Jackson and the Olympians",
+"released": "2023-12-19"
+}
+]
+},
+{
+"id": "night-at-the-museum",
+"name": "Night at the Museum",
+"category": "Comedy",
+"about": "What the exhibits do after closing time.",
+"storyBy": "",
+"titles": [
+{
+"key": "m1593",
+"name": "Night at the Museum",
+"released": "2006-12-17"
+},
+{
+"key": "m18360",
+"name": "Night at the Museum: Battle of the Smithsonian",
+"released": "2009-05-14"
+},
+{
+"key": "m181533",
+"name": "Night at the Museum: Secret of the Tomb",
+"released": "2014"
 }
 ]
 }

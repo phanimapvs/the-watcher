@@ -110,6 +110,10 @@ fun PersonScreen(l: Lib, id: Int) {
             }
         }
         if (works.isNotEmpty()) item(key = "filters") {
+            // Only for people you follow: the app forgets the filmographies of others after a while.
+            if (fan != null) Box(Modifier.padding(14.dp, 16.dp, 14.dp, 0.dp)) {
+                Line(Ico.Mark, "Make a smart collection", "Not watched yet") { (l.mainRole(a) ?: roles.keys.first()).let { m -> Trait.entries.firstOrNull { it.role == m } ?: Trait.Director }.let { x -> ui.buildSmart("${a.name}, not watched yet".take(60), rules(Rule(x, Op.Is, listOf(Choose("$id", a.name))), Rule(Trait.State, Op.Is, STATES.take(1)), wide = true)) } }
+            }
             Heading("Filmography", Modifier.padding(20.dp, 22.dp, 20.dp, 8.dp))
             Rail { if (roles.size > 1) { item { Chip("Every role", role == null) { role = null } }; items(Role.entries.filter { it in roles }) { r -> Chip("${r.label} ${roles[r]}", role == r) { role = if (role == r) null else r } } } }
             Rail { items(listOf("Films" to 1, "Series" to 2)) { (n, i) -> Chip(n, kind == i) { kind = if (kind == i) 0 else i } }; items(listOf("Watched" to 1, "Unwatched" to 2, "To watch" to 3)) { (n, i) -> Chip(n, seen == i) { seen = if (seen == i) 0 else i } } }

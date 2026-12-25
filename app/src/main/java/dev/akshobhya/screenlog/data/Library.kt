@@ -45,6 +45,9 @@ data class Title(
     /** TMDB's number and name for the film series it's part of. */
     val collection: Int? = null,
     @ColumnInfo(defaultValue = "") val collectionName: String = "",
+    /** TMDB's two-letter codes. Null until a page has been loaded that says; empty when TMDB doesn't know. */
+    val language: String? = null,
+    @ColumnInfo(defaultValue = "") val country: String = "",
 ) {
     fun seasonName(n: Int) = "Season $n" + (seasons.lineSequence().firstOrNull { it.startsWith("$n ") }?.let { ", " + it.substringAfter(' ') } ?: "")
     val isFilm get() = key[0] == 'm'
@@ -148,8 +151,10 @@ abstract class LibraryDao {
     /** For titles known only from a list. Never replaces a full page, and keeps your list. */
     @Transaction open suspend fun saveLight(t: Title) {
         val old = title(t.key)
-        if (old == null) save(t) else if (old.fetchedAt == 0L) save(t.copy(listedAt = old.listedAt, poster = t.poster ?: old.poster, backdrop = t.backdrop ?: old.backdrop, genres = t.genres.ifEmpty { old.genres }, overview = t.overview.ifEmpty { old.overview }, collection = t.collection ?: old.collection, collectionName = t.collectionName.ifEmpty { old.collectionName }))
+        if (old == null) save(t) else if (old.fetchedAt == 0L) save(t.copy(listedAt = old.listedAt, poster = t.poster ?: old.poster, backdrop = t.backdrop ?: old.backdrop, genres = t.genres.ifEmpty { old.genres }, overview = t.overview.ifEmpty { old.overview }, collection = t.collection ?: old.collection, collectionName = t.collectionName.ifEmpty { old.collectionName }, language = t.language ?: old.language, country = t.country.ifEmpty { old.country }))
     }
+    /** Pictures for titles that only had a name. All at once, so the library is read again only once. */
+    @Transaction open suspend fun saveLights(list: List<Title>) = list.forEach { saveLight(it) }
     @Upsert abstract suspend fun saveRating(rating: Rating)
     @Upsert abstract suspend fun saveRecent(recent: Recent)
     @Query("DELETE FROM Recent") abstract suspend fun clearRecents()
@@ -197,7 +202,7 @@ abstract class LibraryDao {
     @Transaction open suspend fun updateUniverse(u: Universe, titles: List<Title>, items: List<UniverseItem>) {
         val was = universe(u.id); val old = itemsOf(u.id).associateBy { it.title }; val now = items.mapTo(HashSet()) { it.title }
         titles.forEach { saveLight(it) }
-        saveUniverse(u.copy(followed = was?.followed, opened = was?.opened))
+        saveUniverse(u.copy(followed = was?.followed, opened = was?.opened, hidden = was?.hidden == true))
         old.values.filter { it.source != From.Mine && it.title !in now }.forEach { dropItem(u.id, it.title) }
         saveItems(items.map { it.copy(place = old[it.title]?.place) })
     }
@@ -231,6 +236,12 @@ abstract class LibraryDao {
     @Query("DELETE FROM Sitting WHERE id = :id") abstract suspend fun removeSitting(id: Long)
     @Query("UPDATE Sitting SET viewing = :viewing WHERE title = :title AND viewing IS NULL AND at <= :until") protected abstract suspend fun closeSittings(title: String, viewing: Long, until: Long)
     @Query("UPDATE Sitting SET viewing = NULL WHERE viewing = :viewing") protected abstract suspend fun reopenSittings(viewing: Long)
+
+    @Query("SELECT * FROM Smart ORDER BY pinned DESC, place, at DESC") abstract fun smarts(): Flow<List<Smart>>
+    @Upsert abstract suspend fun saveSmart(s: Smart): Long
+    @Query("DELETE FROM Smart WHERE id = :id") abstract suspend fun deleteSmart(id: Long)
+    @Query("UPDATE Smart SET place = :place WHERE id = :id") protected abstract suspend fun placeSmart(id: Long, place: Int)
+    @Transaction open suspend fun arrangeSmarts(ids: List<Long>) = ids.forEachIndexed { i, id -> placeSmart(id, i) }
 
     @Upsert abstract suspend fun saveShelf(shelf: Shelf): Long
     @Query("DELETE FROM Shelf WHERE id = :id") protected abstract suspend fun dropShelf(id: Long)
@@ -294,7 +305,7 @@ abstract class LibraryDao {
         b.shelves.forEach { (s, titles) -> arrange(if (s.id != 0L) s.id else saveShelf(s), titles) }
         b.plans.forEach { (p, items) -> savePlan(p, items) }
         b.people.forEach { if (artist(it.id) == null) saveArtist(it) }; b.fans.forEach { saveFan(it) }
-        b.universes.forEach { (u, items) -> putUniverse(u, items) }
+        b.universes.forEach { (u, items) -> putUniverse(u, items) }; b.smarts.forEach { saveSmart(it) }
     }
 
     @Insert protected abstract suspend fun add(viewing: Viewing): Long
@@ -324,8 +335,8 @@ data class Watched(val title: String, val ids: List<Long>, val listedAt: Long?, 
 
 @Database(
     entities = [Title::class, Episode::class, Viewing::class, Rating::class, Recent::class, Track::class, Sitting::class, Shelf::class, ShelfItem::class, Plan::class, PlanItem::class, Follow::class,
-        Artist::class, Credit::class, Fan::class, Universe::class, UniverseItem::class], version = 7,
-    autoMigrations = [AutoMigration(1, 2, ScoresJoinViewings::class), AutoMigration(2, 3), AutoMigration(3, 4), AutoMigration(4, 5), AutoMigration(5, 6), AutoMigration(6, 7)],
+        Artist::class, Credit::class, Fan::class, Universe::class, UniverseItem::class, Smart::class], version = 9,
+    autoMigrations = [AutoMigration(1, 2, ScoresJoinViewings::class), AutoMigration(2, 3), AutoMigration(3, 4), AutoMigration(4, 5), AutoMigration(5, 6), AutoMigration(6, 7), AutoMigration(7, 8), AutoMigration(8, 9)],
 )
 abstract class Library : RoomDatabase() {
     abstract fun dao(): LibraryDao

@@ -21,7 +21,7 @@ data class Copy(
     val titles: List<Title> = emptyList(), val episodes: List<Episode> = emptyList(), val viewings: List<Viewing> = emptyList(), val ratings: List<Rating> = emptyList(),
     val tracks: List<Track> = emptyList(), val sittings: List<Sitting> = emptyList(), val shelves: List<Shelf> = emptyList(), val items: List<ShelfItem> = emptyList(),
     val plans: List<Plan> = emptyList(), val planned: List<PlanItem> = emptyList(), val follows: List<Follow> = emptyList(), val choices: Choices? = null,
-    val people: List<Artist> = emptyList(), val fans: List<Fan> = emptyList(), val universes: List<Universe> = emptyList(), val members: List<UniverseItem> = emptyList(),
+    val people: List<Artist> = emptyList(), val fans: List<Fan> = emptyList(), val universes: List<Universe> = emptyList(), val members: List<UniverseItem> = emptyList(), val smarts: List<Smart> = emptyList(),
 ) { companion object { const val FORMAT = "the-watcher" } }
 
 @Serializable data class Choices(val theme: String, val careful: Boolean, val services: Set<String>, val pace: Int, val evening: Int)
@@ -54,7 +54,7 @@ fun readCopy(text: String): Pair<Copy, List<String>> {
         people = people, fans = c.fans.filter { it.person in met }.distinctBy { it.person }, universes = worlds, members = c.members.filter { it.universe in where && it.title in known }.distinctBy { it.universe to it.title },
         titles = titles, viewings = views, episodes = c.episodes.filter { it.show in known }.distinctBy { Triple(it.show, it.season, it.number) }, ratings = c.ratings.filter { it.title in known && (it.score ?: 0.0) in 0.0..10.0 },
         tracks = c.tracks.filter { it.title in known }, sittings = c.sittings.filter { it.title in known }, items = c.items.filter { it.title in known && it.shelf in shelves },
-        planned = c.planned.filter { it.title in known && it.plan in plans }, follows = c.follows.filter { it.title in known },
+        planned = c.planned.filter { it.title in known && it.plan in plans }, follows = c.follows.filter { it.title in known }, smarts = c.smarts.filter { it.name.isNotBlank() && it.read() != null },
     ) to wrong
 }
 
@@ -152,10 +152,10 @@ fun matches(t: Title, r: Row) = t.isFilm == r.film && plain(t.name) == plain(r.n
 class Bring(
     val titles: List<Title>, val relist: List<Title>, val unlist: List<String>, val episodes: Map<String, List<Episode>>, val viewings: List<Viewing>, /** Viewings you already have, by their number in the copy. */ val same: Map<Long, Long>,
     val ratings: List<Rating>, val tracks: List<Track>, val sittings: List<Sitting>, val shelves: List<Pair<Shelf, List<String>>>, val plans: List<Pair<Plan, List<PlanItem>>>, val follows: List<Follow>,
-    val people: List<Artist> = emptyList(), val fans: List<Fan> = emptyList(), val universes: List<Pair<Universe, List<UniverseItem>>> = emptyList(),
+    val people: List<Artist> = emptyList(), val fans: List<Fan> = emptyList(), val universes: List<Pair<Universe, List<UniverseItem>>> = emptyList(), val smarts: List<Smart> = emptyList(),
 ) {
     val lists = (relist + titles).filter { it.listedAt != null }.distinctBy { it.key }.size
-    val isEmpty get() = viewings.isEmpty() && lists == 0 && ratings.isEmpty() && tracks.isEmpty() && sittings.isEmpty() && shelves.isEmpty() && plans.isEmpty() && follows.isEmpty() && fans.isEmpty() && universes.isEmpty()
+    val isEmpty get() = viewings.isEmpty() && lists == 0 && ratings.isEmpty() && tracks.isEmpty() && sittings.isEmpty() && shelves.isEmpty() && plans.isEmpty() && follows.isEmpty() && fans.isEmpty() && universes.isEmpty() && smarts.isEmpty()
 }
 
 fun Lib.bring(c: Copy, zone: ZoneId): Bring {
@@ -195,5 +195,6 @@ fun Lib.bring(c: Copy, zone: ZoneId): Bring {
             val more = items.filter { it.title !in mine && it.source == From.Mine }.map { if (mine.values.any { m -> m.place != null }) it.copy(place = null) else it }
             if (places.isEmpty() && more.isEmpty() && (here.followed != null || u.followed == null)) null else here.copy(followed = here.followed ?: u.followed) to places + more
         },
+        c.smarts.filter { s -> smarts.none { it.name.equals(s.name, true) && it.rules == s.rules } }.map { it.copy(id = 0) },
     )
 }

@@ -11,6 +11,7 @@ import coil3.memory.MemoryCache
 import coil3.network.okhttp.OkHttpNetworkFetcherFactory
 import coil3.request.allowRgb565
 import coil3.request.crossfade
+import dev.akshobhya.screenlog.data.Ai
 import dev.akshobhya.screenlog.data.Library
 import dev.akshobhya.screenlog.data.Repo
 import dev.akshobhya.screenlog.data.SEED
@@ -42,6 +43,7 @@ class App : Application(), SingletonImageLoader.Factory {
     val settings by lazy { Settings(this) }
     val photos by lazy { Photos(this) }
     private val http by lazy { OkHttpClient.Builder().dns(SafeDns()).connectTimeout(8, TimeUnit.SECONDS).callTimeout(20, TimeUnit.SECONDS).build() }
+    val ai by lazy { Ai(http, { settings.ai.value }, settings::aiKey) }
     val repo by lazy {
         Repo(Library.open(this).dao(), Tmdb(http, BuildConfig.API.toHttpUrl(), region = ::country, key = { settings.key() }), { assets.open("titles.txt").bufferedReader().readLines() }, scope, cacheDir.resolve("radar.json"))
     }

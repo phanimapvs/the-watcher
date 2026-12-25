@@ -35,35 +35,36 @@ private val NAMES = listOf("All-time favourites", "Mind-bending films", "Weekend
 private fun Lib.on(s: Shelf) = onShelf[s.id].orEmpty().mapNotNull(titles::get)
 
 /** To watch's third page: your collections, then the ones that fill themselves. */
-fun LazyListScope.shelves(l: Lib, services: Set<String>, make: () -> Unit, go: (String) -> Unit) {
+fun LazyListScope.shelves(l: Lib, services: Set<String>, make: () -> Unit, order: () -> Unit, build: () -> Unit, go: (String) -> Unit) {
     item(key = "yours") {
         Row(Modifier.fillMaxWidth().padding(20.dp, 12.dp, 14.dp, 8.dp), Arrangement.spacedBy(10.dp), Alignment.CenterVertically) { Heading("Your collections", Modifier.weight(1f)); Chip("New collection", true, onClick = make) }
         if (l.shelves.isEmpty()) Txt("Favourites, a weekend list, films to rewatch: make as many as you like.", 15, Modifier.padding(20.dp, 0.dp, 20.dp, 8.dp), Medium, pal.dim)
     }
     items(l.shelves.chunked(2), key = { "s${it[0].id}" }) { two ->
-        Two { two.forEach { s -> Cover(s.name, l.on(s).size, s.cover?.let(l.titles::get)?.let(::listOf) ?: l.on(s).take(4), Modifier.weight(1f)) { go("shelf/${s.id}") } }; if (two.size == 1) Spacer(Modifier.weight(1f)) }
+        Two { two.forEach { s -> Cover(s.name, titles(l.on(s).size), null, s.cover?.let(l.titles::get)?.let(::listOf) ?: l.on(s).take(4), Modifier.weight(1f)) { go("shelf/${s.id}") } }; if (two.size == 1) Spacer(Modifier.weight(1f)) }
     }
+    smarts(l, services, order, build, go)
     item(key = "auto") { Heading("Fill themselves", Modifier.padding(20.dp, 20.dp, 20.dp, 10.dp)) }
     items(Auto.entries.chunked(2), key = { it[0].name }) { two ->
-        Two { two.forEach { a -> val list = remember(l, services) { l.auto(a, services) }; Cover(a.label, list.size, list.take(4), Modifier.weight(1f)) { go("auto/${a.name}") } } }
+        Two { two.forEach { a -> val list = remember(l, services) { l.auto(a, services) }; Cover(a.label, titles(list.size), null, list.take(4), Modifier.weight(1f)) { go("auto/${a.name}") } } }
     }
 }
 
 @Composable
-private fun Two(content: @Composable RowScope.() -> Unit) = Row(Modifier.padding(14.dp, 5.dp), Arrangement.spacedBy(10.dp), content = content)
+internal fun Two(content: @Composable RowScope.() -> Unit) = Row(Modifier.padding(14.dp, 5.dp), Arrangement.spacedBy(10.dp), content = content)
 
 /** One poster, or up to four side by side. */
 @Composable
-private fun Cover(name: String, count: Int, posters: List<Title>, modifier: Modifier, open: () -> Unit) {
+internal fun Cover(name: String, count: String, more: String?, posters: List<Title>, modifier: Modifier, open: () -> Unit) {
     val p = pal; val shape = RoundedCornerShape(24.dp)
-    Column(modifier.tap("$name, ${titles(count)}", shape, onClick = open).background(p.surf).border(1.dp, p.line, shape)) {
+    Column(modifier.tap(listOfNotNull(name, count, more).joinToString(", "), shape, onClick = open).background(p.surf).border(1.dp, p.line, shape)) {
         Row(Modifier.fillMaxWidth().height(118.dp).background(if (posters.isEmpty()) p.bg else p.deep), Arrangement.spacedBy(2.dp)) { posters.forEach { Art(it, "w342", Modifier.weight(1f).fillMaxHeight(), wide = posters.size == 1) } }
-        Column(Modifier.padding(14.dp, 10.dp)) { Txt(name, 15, lines = 2); Txt(titles(count), 13, Modifier.padding(top = 3.dp), Medium, p.dim) }
+        Column(Modifier.padding(14.dp, 10.dp)) { Txt(name, 15, lines = 2); Txt(count, 13, Modifier.padding(top = 3.dp), Medium, p.dim); if (more != null) Txt(more, 13, Modifier.padding(top = 2.dp), Medium, p.dim) }
     }
 }
 
 @Composable
-private fun Top(name: String, about: String, titles: List<Title>, l: Lib) {
+internal fun Top(name: String, about: String, titles: List<Title>, l: Lib) {
     val ui = LocalUi.current
     Column(Modifier.statusBarsPadding()) {
         IconBtn(Ico.Back, "Back", Modifier.padding(6.dp)) { ui.back() }
@@ -85,10 +86,7 @@ fun AutoScreen(l: Lib, a: Auto) {
             else Nothing("Nothing here yet", "It fills up by itself as you use the app.", modifier = Modifier.padding(top = 30.dp))
         }
         items(list.chunked(3), key = { it[0].key }) { three ->
-            Row(Modifier.padding(14.dp, 5.dp), Arrangement.spacedBy(10.dp)) {
-                three.forEach { t -> Poster(t, "auto", Modifier.weight(1f).height(172.dp), l.status(t.key)?.label, l.score(t.key)?.let(::oneDecimal)) }
-                repeat(3 - three.size) { Spacer(Modifier.weight(1f)) }
-            }
+            Three(l, three)
         }
     }
 }

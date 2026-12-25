@@ -28,12 +28,16 @@ import java.time.LocalDate
 
 private fun amount(films: Int, series: Int) = listOfNotNull(if (films == 1) "1 film" else if (films > 0) "$films films" else null, if (series > 0) "$series series" else null).joinToString(", ").ifEmpty { "No titles yet" }
 
+private const val REMOVED = "Removed"
+
 /** A universe with how far you are, ready to draw. */
 private class World(val u: Universe, val all: List<Member>, val p: Progress)
 
 @Composable
 private fun WorldCard(w: World, modifier: Modifier = Modifier) {
     val ui = LocalUi.current; val p = pal; val shape = RoundedCornerShape(26.dp); val films = w.all.count { it.t.isFilm }
+    // The latest titles that are out make the picture, until its page has loaded them all.
+    LaunchedEffect(w.u.id) { if (w.all.none { it.t.poster != null }) ui.repo.peek(w.all.map { it.t }.filter { it.due(LocalDate.now()) == Due.Out }.takeLast(4)) }
     Column(modifier.padding(horizontal = 14.dp).tap(shape = shape) { ui.go("universe/${w.u.id}") }.fillMaxWidth().background(p.surf).border(1.dp, p.line, shape)) {
         val art = w.all.map { it.t }.filter { it.poster != null }.take(5)
         if (art.isNotEmpty()) Row(Modifier.fillMaxWidth().height(112.dp).background(p.deep), Arrangement.spacedBy(2.dp)) { art.forEach { Art(it, "w185", Modifier.weight(1f).fillMaxHeight()) } }
@@ -56,7 +60,7 @@ fun UniversesScreen(l: Lib) {
             Top("Universes") { Chip("New", false) { make = true } }
             Field(text, "Search universes and film series", "Search universes and film series", Modifier.padding(14.dp, 4.dp)) { text = it.take(60); found = null; problem = null }
             val kinds = worlds.map { it.u.category }.filter { it.isNotEmpty() }.distinct().sorted()
-            Rail { items(kinds) { k -> Chip(k, kind == k) { kind = if (kind == k) null else k } } }
+            Rail { if (l.removed.isNotEmpty()) item { Chip("Removed ${l.removed.size}", kind == REMOVED) { kind = if (kind == REMOVED) null else REMOVED } }; items(kinds) { k -> Chip(k, kind == k) { kind = if (kind == k) null else k } } }
         }
         val q = text.trim(); val left = worlds.filter { (kind == null || it.u.category == kind) && (q.isEmpty() || it.u.name.contains(q, true) || it.all.any { m -> m.t.name.contains(q, true) }) }.sortedBy { it.u.name }.toMutableList()
         fun part(name: String, some: List<World>) { if (some.isEmpty()) return; left.removeAll(some); head(name); items(some, key = { it.u.id }) { WorldCard(it, Modifier.animateItem()) } }
@@ -76,6 +80,9 @@ fun UniversesScreen(l: Lib) {
             part("Recently opened", left.filter { it.u.opened != null && it.p.left > 0 }.sortedByDescending { it.u.opened }.take(5))
             part("Completed", left.filter { it.p.total > 0 && it.p.left == 0 })
             part("Explore", left.toList())
+        }
+        if (kind == REMOVED) {
+            head("Put back"); item(key = "removed") { Chips { l.removed.forEach { u -> Chip(u.name, false) { if (l.removed.size == 1) kind = null; ui.scope.launch { ui.repo.saveUniverse(u.copy(hidden = false)) } } } } }
         }
         item(key = "credit") { Txt("Built-in universes come from Wikidata, film series from TMDB. Neither always lists everything, so you can add titles yourself.", 13, Modifier.padding(20.dp, 10.dp), Medium, p.dim, height = 18.sp) }
     }
@@ -141,7 +148,7 @@ fun UniverseScreen(l: Lib, id: String) {
                 if (u.about.isNotEmpty()) Txt(u.about, 15, Modifier.padding(20.dp, 14.dp, 20.dp, 0.dp), Medium, p.text, height = 22.sp)
                 Chips {
                     Chip(if (u.followed != null) "In your interests" else "Add to my interests", u.followed != null) { val now = u.copy(followed = if (u.followed == null) System.currentTimeMillis() else null); ui.scope.launch { ui.repo.saveUniverse(now) } }
-                    Chip("Add titles", false) { sheet = 1 }; if (u.source == From.Mine) Chip("Edit", false) { sheet = 2 }
+                    Chip("Add titles", false) { sheet = 1 }; if (u.source == From.Mine) Chip("Edit", false) { sheet = 2 } else Chip("Remove", false) { ui.back(); ui.scope.launch { ui.undo("${u.name} removed", ui.repo.deleteUniverse(u)) } }
                 }
             }
             problem?.let { item(key = "problem") { Stuck(it) { again++ } } }

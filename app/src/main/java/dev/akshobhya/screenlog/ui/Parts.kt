@@ -82,6 +82,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import coil3.compose.AsyncImage
 import dev.akshobhya.screenlog.BuildConfig
+import dev.akshobhya.screenlog.data.Ai
 import dev.akshobhya.screenlog.data.Photos
 import dev.akshobhya.screenlog.data.Repo
 import dev.akshobhya.screenlog.data.Settings
@@ -96,7 +97,7 @@ import kotlinx.coroutines.CoroutineScope
 /** What every screen can reach. */
 @Stable
 class Ui(
-    val repo: Repo, val settings: Settings, val photos: Photos, val scope: CoroutineScope,
+    val repo: Repo, val settings: Settings, val photos: Photos, val ai: Ai, val scope: CoroutineScope,
     val go: (String) -> Unit, val back: () -> Unit,
     /** Shows a short bar with an Undo button. */
     val undo: (String, suspend () -> Unit) -> Unit,
@@ -134,6 +135,7 @@ enum class Ico(path: String) {
     Bell("M6 16V10.500a6 6 0 0 1 12 0V16l1.500 2h-15zM10 20.500h4"),
     Dice("M7 4h10a3 3 0 0 1 3 3v10a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3zM9 9h.01M15 9h.01M12 12h.01M9 15h.01M15 15h.01"), Grip("M5 9h14M5 15h14"),
     Orbit("M9 12a3 3 0 1 0 6 0a3 3 0 1 0 -6 0M4.500 16.500C2 13 6 7 12 5.500s10 .5 8 5-8 8.500-13 8.200"),
+    Spark("M12 3c1 5.500 3.500 8 9 9-5.500 1-8 3.500-9 9-1-5.500-3.500-8-9-9 5.500-1 8-3.500 9-9z"), Send("M12 19.500V5M5.500 11.500 12 5l6.500 6.500"),
     Eye("M3 12c3-5 6-7 9-7s6 2 9 7c-3 5-6 7-9 7s-6-2-9-7zM9.500 12a2.500 2.500 0 1 0 5 0a2.500 2.500 0 1 0 -5 0");
     val path by lazy { PathParser().parsePathString(path).toPath() }
 }

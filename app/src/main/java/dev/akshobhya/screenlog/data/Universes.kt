@@ -10,7 +10,7 @@ import java.time.LocalDate
 // Worlds that several films and series share, and your way through them.
 
 /** Raise it whenever assets/universes.json changes. */
-const val SEED = 1
+const val SEED = 2
 
 /** Who says that a title belongs somewhere. */
 enum class From(val label: String) { Wikidata("Wikidata"), Tmdb("TMDB's collection"), Mine("you") }
@@ -26,6 +26,8 @@ data class Universe(
     @PrimaryKey val id: String, val name: String, val category: String = "", val about: String = "", val poster: String? = null, val backdrop: String? = null, val source: From = From.Mine,
     /** Who the story order comes from; empty when nobody has confirmed one. */
     val storyBy: String = "", val fetchedAt: Long = 0, val followed: Long? = null, val opened: Long? = null,
+    /** Built-in ones you removed. They stay here so an update of the list doesn't bring them back. */
+    @ColumnInfo(defaultValue = "0") val hidden: Boolean = false,
 )
 
 /** [story] is its place in the story, only when a source gives one. [place] is its place in your own order. */
@@ -86,4 +88,4 @@ fun Lib.figures(all: List<Member>): List<Figure> {
 fun plainPart(part: String): String = part.replace(Regex("\\(.*?\\)"), "").substringBefore('/').trim().takeUnless { it.equals("self", true) || it.startsWith("self ", true) || it.equals("himself", true) || it.equals("herself", true) }.orEmpty()
 
 /** Film series in your library that have no page of their own yet: the collection's number, its name and your titles from it. */
-fun Lib.unopened(): List<Triple<Int, String, List<Title>>> = library.filter { it.collection != null && "c${it.collection}" !in universes }.groupBy { it.collection!! }.map { (n, t) -> Triple(n, t[0].collectionName, t) }.sortedByDescending { it.third.size }
+fun Lib.unopened(): List<Triple<Int, String, List<Title>>> = library.filter { it.collection != null && "c${it.collection}" !in universes && it.key !in universesOf }.groupBy { it.collection!! }.map { (n, t) -> Triple(n, t[0].collectionName, t) }.sortedByDescending { it.third.size }

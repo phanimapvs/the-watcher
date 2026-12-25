@@ -48,7 +48,9 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
+import dev.akshobhya.screenlog.data.Asker
 import dev.akshobhya.screenlog.data.Auto
+import dev.akshobhya.screenlog.data.Talks
 import dev.akshobhya.screenlog.ui.*
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -77,7 +79,7 @@ class MainActivity : ComponentActivity() {
     override fun onNewIntent(intent: Intent) { super.onNewIntent(intent); go = route(intent) }
 
     /** Other apps can send this too, so only pages that open without changing anything count. */
-    private fun route(i: Intent?) = i?.getStringExtra("go")?.takeIf { Regex("week|night|pick|radar|marathon/\\d{1,9}|title/none/[mt]\\d{1,9}|person/\\d{1,9}").matches(it) }
+    private fun route(i: Intent?) = i?.getStringExtra("go")?.takeIf { Regex("ask|week|night|pick|radar|marathon/\\d{1,9}|title/none/[mt]\\d{1,9}|person/\\d{1,9}").matches(it) }
 
     /** Home is ready: lets the W finish if it's still drawing (0.8 s at most), then melts it into Home. */
     @RequiresApi(31)
@@ -101,13 +103,13 @@ private fun Root(app: App, go: String?, went: () -> Unit) {
     val nav = rememberNavController()
     var undo by remember { mutableStateOf<UndoItem?>(null) }
     val ui = remember {
-        Ui(app.repo, app.settings, app.photos, app.scope, { r -> nav.navigate(r) { launchSingleTop = true } }, { nav.popBackStack() }, { t, a -> undo = UndoItem(t, a) })
+        Ui(app.repo, app.settings, app.photos, app.ai, app.scope, { r -> nav.navigate(r) { launchSingleTop = true } }, { nav.popBackStack() }, { t, a -> undo = UndoItem(t, a) })
     }
     val lib by app.repo.lib.collectAsStateWithLifecycle()
     ReportDrawnWhen { lib != null }
     val route = nav.currentBackStackEntryAsState().value?.destination?.route
     val tab = Tab.entries.firstOrNull { it.route == route }
-    val search = remember { SearchState() }; val night = remember { NightState(app.settings.evening.value) }
+    val search = remember { SearchState() }; val ask = remember { AskState(Asker(app.repo, app.settings, app.ai), Talks(app.filesDir.resolve("talks.json"))) }; val night = remember { NightState(app.settings.evening.value) }
     // Once per start, after Home has settled.
     LaunchedEffect(lib != null) { val l = lib ?: return@LaunchedEffect; delay(4_000); app.photos.tidy(l.viewings.mapNotNullTo(HashSet()) { it.photo }); app.repo.freshen(l) }
 
@@ -126,6 +128,8 @@ private fun Root(app: App, go: String?, went: () -> Unit) {
                         page("home") { HomeScreen(l) }
                         page("towatch") { ToWatchScreen(l) }
                         page("search") { SearchScreen(l, search) }
+                        page("ask") { AskScreen(l, ask) }
+                        page("ai") { AiScreen() }
                         page("watched") { WatchedScreen(l) }
                         page("you") { YouScreen(l) }
                         page("settings") { SettingsScreen(l) }
@@ -148,6 +152,8 @@ private fun Root(app: App, go: String?, went: () -> Unit) {
                         page("day/{d}") { a -> DayScreen(l, LocalDate.ofEpochDay(a("d").toLong())) }
                         page("log/{key}") { a -> LogScreen(l, a("key")) }
                         page("shelf/{id}") { a -> ShelfScreen(l, a("id").toLong()) }
+                        page("smart/{id}") { a -> SmartScreen(l, a("id").toLong()) }
+                        page("build/{id}/{name}/{rules}") { a -> BuildScreen(l, a("id").toLong(), a("name"), a("rules")) }
                         page("auto/{name}") { a -> AutoScreen(l, Auto.valueOf(a("name"))) }
                         page("viewing/{id}") { a -> ViewingScreen(l, a("id").toLong()) }
                         page("title/{from}/{key}") { a -> TitleScreen(l, a("key"), a("from")) }

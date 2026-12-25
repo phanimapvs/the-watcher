@@ -67,6 +67,7 @@ data class Page(val title: Title, val episodes: List<Episode>, val people: List<
 @Serializable private data class DatesIn(@SerialName("iso_3166_1") val region: String, @SerialName("release_dates") val dates: List<DateIn> = emptyList())
 @Serializable private data class Dates(val results: List<DatesIn> = emptyList())
 @Serializable private data class SeasonRef(@SerialName("season_number") val number: Int, val name: String? = null)
+@Serializable private data class Land(@SerialName("iso_3166_1") val code: String = "")
 @Serializable private data class Detail(
     val id: Int,
     val title: String? = null,
@@ -82,12 +83,17 @@ data class Page(val title: Title, val episodes: List<Episode>, val people: List<
     val credits: People = People(),
     @SerialName("belongs_to_collection") val collection: CollectionIn? = null,
     @SerialName("original_language") val language: String? = null,
+    @SerialName("production_countries") val madeIn: List<Land> = emptyList(),
+    @SerialName("origin_country") val from: List<String> = emptyList(),
     @SerialName("created_by") val createdBy: List<Named> = emptyList(),
     val seasons: List<SeasonRef> = emptyList(),
     @SerialName("vote_average") val vote: Double = 0.0,
     @SerialName("vote_count") val votes: Int = 0,
     @SerialName("watch/providers") val offers: Regions = Regions(),
-)
+) {
+    /** Where it comes from; where it was made when TMDB doesn't say. */
+    val country get() = from.ifEmpty { madeIn.map { it.code } }.filter { it.isNotEmpty() }.joinToString("|")
+}
 @Serializable private data class Season(val episodes: List<Ep> = emptyList())
 @Serializable private data class Ep(
     @SerialName("season_number") val season: Int,
@@ -168,7 +174,7 @@ class Tmdb(
     /** Pictures, date and people of a title, without the details its own page loads. */
     suspend fun glance(key: String): Page {
         val film = key[0] == 'm'; val d = read<Detail>(get((if (film) "movie/" else "tv/") + key.drop(1), "append_to_response" to "credits")); val (people, credits) = crew(key, d)
-        return Page(Title(key, (d.title ?: d.name).orEmpty(), (d.released ?: d.firstAired).orNull(), d.poster, d.backdrop, genres = d.genres.joinToString("|") { it.name }, overview = d.overview.orEmpty(), collection = d.collection?.id, collectionName = d.collection?.name.orEmpty()), emptyList(), people, credits)
+        return Page(Title(key, (d.title ?: d.name).orEmpty(), (d.released ?: d.firstAired).orNull(), d.poster, d.backdrop, genres = d.genres.joinToString("|") { it.name }, overview = d.overview.orEmpty(), collection = d.collection?.id, collectionName = d.collection?.name.orEmpty(), language = d.language.orEmpty(), country = d.country), emptyList(), people, credits)
     }
 
     /** A film series and the films in it. */
@@ -230,7 +236,7 @@ class Tmdb(
         return Title(
             key = prefix + h.id, name = (h.title ?: h.name).orNull() ?: return null,
             released = (h.released ?: h.firstAired).orNull(), poster = h.poster, backdrop = h.backdrop,
-            genres = h.genres.mapNotNull(GENRES::get).joinToString("|"), overview = h.overview.orEmpty(),
+            genres = h.genres.mapNotNull(GENRES::get).joinToString("|"), overview = h.overview.orEmpty(), language = h.language.orNull(),
         )
     }
 
@@ -248,7 +254,7 @@ class Tmdb(
             watchOn = services(d.offers.results[region()]),
             fetchedAt = now(), vote = d.vote.takeIf { d.votes >= 50 },
             seasons = d.seasons.filter { it.number > 0 && !it.name.isNullOrBlank() && !it.name.trim().equals("Season ${it.number}", ignoreCase = true) }.joinToString("\n") { "${it.number} ${it.name!!.trim()}" },
-            collection = d.collection?.id, collectionName = d.collection?.name.orEmpty(),
+            collection = d.collection?.id, collectionName = d.collection?.name.orEmpty(), language = d.language.orEmpty(), country = d.country,
         )
         // TMDB adds up to 20 extra parts to one answer, so a whole series is usually two requests.
         val episodes = if (film) emptyList() else d.seasons.map { it.number }.filter { it > 0 }.chunked(20).flatMap { numbers ->

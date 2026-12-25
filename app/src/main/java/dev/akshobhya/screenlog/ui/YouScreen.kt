@@ -87,6 +87,7 @@ fun SettingsScreen(l: Lib) {
         }
         Box(Modifier.padding(horizontal = 14.dp)) { Line(Ico.Swap, "Back up and import", if (ui.settings.copied == 0L) "No copy yet" else "") { ui.go("backup") } }
         KeyCard(hasKey)
+        Box(Modifier.padding(horizontal = 14.dp)) { val ai by ui.settings.ai.collectAsStateWithLifecycle(); Line(Ico.Spark, "Your AI", if (ai.on) ai.provider.label else "Off") { ui.go("ai") } }
         Card(Modifier.padding(horizontal = 14.dp)) {
             Heading("About and credits", size = 18); val c = Modifier.padding(top = 10.dp)
             Txt("This application uses TMDB and the TMDB APIs but is not endorsed, certified, or otherwise approved by TMDB.", 14, c, Medium, p.dim, height = 20.sp)
@@ -106,6 +107,17 @@ private fun Swatch(t: ThemeName, on: Boolean, modifier: Modifier, pick: () -> Un
         }
         Txt(t.name, 14, color = if (on) c.accent else pal.text, lines = 1)
     }
+}
+
+/** Hides what's typed, and keeps the keyboard from learning it. */
+@Composable
+fun KeyField(typed: String, label: String, hint: String, set: (String) -> Unit, modifier: Modifier = Modifier, done: () -> Unit) {
+    val p = pal; val shape = RoundedCornerShape(20.dp)
+    BasicTextField(
+        typed, { set(it.trim().take(400)) }, modifier.fillMaxWidth().semantics { contentDescription = label }, singleLine = true, visualTransformation = PasswordVisualTransformation(),
+        keyboardOptions = KeyboardOptions(autoCorrectEnabled = false, keyboardType = KeyboardType.Password, imeAction = ImeAction.Done), keyboardActions = KeyboardActions(onDone = { done() }), textStyle = TextStyle(Color.White, 16.sp, Bold, fontFamily = Figtree), cursorBrush = SolidColor(p.accent),
+        decorationBox = { f -> Box(Modifier.background(p.bg, shape).border(1.dp, p.edge, shape).heightIn(min = 52.dp).padding(16.dp, 14.dp), Alignment.CenterStart) { if (typed.isEmpty()) Txt(hint, 16, weight = Medium, color = p.dim); f() } },
+    )
 }
 
 @Composable
@@ -130,12 +142,7 @@ private fun KeyCard(hasKey: Boolean) {
     Card(Modifier.padding(horizontal = 14.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically) { Heading("TMDB key", Modifier.weight(1f), 18); Txt(if (hasKey) "Saved" else "Not added yet", 14, color = if (hasKey) p.accent else p.dim) }
         Txt("It lets the app look up films. It's stored locked on this phone and left out of backups.", 14, Modifier.padding(top = 8.dp), Medium, p.dim, height = 20.sp)
-        val shape = RoundedCornerShape(20.dp)
-        BasicTextField(
-            typed, { typed = it.trim().take(400); message = null }, Modifier.padding(top = 14.dp).fillMaxWidth().semantics { contentDescription = "TMDB key" }, singleLine = true, visualTransformation = PasswordVisualTransformation(),
-            keyboardOptions = KeyboardOptions(autoCorrectEnabled = false, keyboardType = KeyboardType.Password, imeAction = ImeAction.Done), keyboardActions = KeyboardActions(onDone = { save() }), textStyle = TextStyle(Color.White, 16.sp, Bold, fontFamily = Figtree), cursorBrush = SolidColor(p.accent),
-            decorationBox = { f -> Box(Modifier.background(p.bg, shape).border(1.dp, p.edge, shape).heightIn(min = 52.dp).padding(16.dp, 14.dp), Alignment.CenterStart) { if (typed.isEmpty()) Txt(if (hasKey) "Paste a new key to replace it" else "Paste your key here", 16, weight = Medium, color = p.dim); f() } },
-        )
+        KeyField(typed, "TMDB key", if (hasKey) "Paste a new key to replace it" else "Paste your key here", { typed = it; message = null }, Modifier.padding(top = 14.dp)) { save() }
         message?.let { Txt(it, 14, Modifier.padding(top = 10.dp), color = p.accent) }
         Row(Modifier.padding(top = 12.dp).bringIntoViewRequester(view), Arrangement.spacedBy(8.dp)) {
             if (typed.isNotEmpty()) Chip(if (busy) "Checking…" else "Save key", true) { save() }
