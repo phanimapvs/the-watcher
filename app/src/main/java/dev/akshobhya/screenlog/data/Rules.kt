@@ -20,7 +20,8 @@ data class Totals(val films: Int, val episodes: Int, val rewatches: Int, val min
     }
 }
 
-internal fun date(iso: String?) = iso?.let { runCatching { LocalDate.parse(it) }.getOrNull() }
+/** Null for anything that isn't a day in the years 1 to 9999: further away, it no longer fits in milliseconds. */
+internal fun date(iso: String?) = iso?.let { runCatching { LocalDate.parse(it) }.getOrNull() }?.takeIf { it.year in 1..9999 }
 
 /** Regular episodes that are out. Specials, undated and future episodes never count as left. */
 fun airedEpisodes(episodes: List<Episode>, today: LocalDate): List<Episode> =

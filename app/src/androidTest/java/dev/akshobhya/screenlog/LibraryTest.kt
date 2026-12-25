@@ -138,6 +138,17 @@ class LibraryTest {
         }
     }
 
+    @Test fun aLongSeriesCanBeUnmarked() = runBlocking {
+        val w = dao.watch((1..2100).map { Viewing(title = "t1", season = 1, episode = it, at = 1000L + it, minutes = 24) }, false)!!
+        dao.remove(w.ids.drop(1)); assertEquals(w.ids.take(1), dao.viewings().first().map { it.id })
+    }
+
+    @Test fun aNewPageKeepsYourListAndFillsLengths() = runBlocking {
+        dao.save(film); dao.mark(Viewing(title = "m1", at = 1, minutes = 0))
+        dao.savePage(Page(film.copy(name = "Newer", minutes = 120, listedAt = null), emptyList(), emptyList(), emptyList()))
+        assertEquals("Newer", dao.title("m1")!!.name); assertEquals(5L, dao.title("m1")!!.listedAt); assertEquals(120, dao.viewings().first()[0].minutes)
+    }
+
     @Test fun keyIsStoredLocked() {
         val c = InstrumentationRegistry.getInstrumentation().targetContext
         val old = Settings(c).key()

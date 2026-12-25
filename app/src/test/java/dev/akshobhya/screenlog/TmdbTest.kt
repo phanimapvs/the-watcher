@@ -118,6 +118,8 @@ class TmdbTest {
         assertEquals((1..22).toList(), eps.map { it.season }); assertEquals(45, eps[0].minutes); assertEquals("Episode 1", eps[0].name)
     }
 
+    @Test fun aBrokenSeasonIsAProblemNotACrash() { answer("""{"id":9,"name":"Show","seasons":[{"season_number":1}]}"""); answer("""{"season/1":{"episodes":[{"name":"no number"}]}}"""); fails<TmdbProblem.Server> { tmdb.open("t9") } }
+
     @Test fun secureLookupTakesOverWhenBlocked() {
         val real = InetAddress.getByName("18.160.10.1")
         val secure = Dns { listOf(real) }

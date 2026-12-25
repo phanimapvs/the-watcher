@@ -59,7 +59,7 @@ fun YouScreen(l: Lib) {
             Line(Ico.Star, "Your $book yearbook", if (remember(l, book) { l.yearOf(book, zone).enough }) "Ready" else "After 5 titles") { ui.go("year/$book") }
             Line(Ico.Book, "Journal", remember(l) { l.viewings.count { it.isMemory } }.let { if (it == 0) "" else if (it == 1) "1 memory" else "$it memories" }) { ui.go("journal") }
             Line(Ico.Week, "Timeline", "") { ui.go("timeline") }
-            Line(Ico.Chart, "Cinema DNA", l.map.scored.size.let { if (it == 0) "" else "$it scored" }) { ui.go("taste") }
+            Line(Ico.Chart, "Cinema DNA", remember(l) { l.library.count { l.score(it.key) != null } }.let { if (it == 0) "" else "$it scored" }) { ui.go("taste") }
             Line(Ico.Again, "Rewatches", remember(l) { l.rewatched().size }.let { if (it == 0) "" else titles(it) }) { ui.go("again") }
             Line(Ico.Swap, "Taste evolution", "") { ui.go("change") }
         }
@@ -129,11 +129,11 @@ private fun KeyCard(hasKey: Boolean) {
     // A key is saved unless TMDB says it's wrong, so it also works when you're offline.
     fun save() {
         if (typed.isEmpty() || busy) return
-        busy = true; focus.clearFocus()
+        val key = typed; busy = true; focus.clearFocus()
         scope.launch {
-            message = try { ui.repo.check(typed); ui.settings.setKey(typed); typed = ""; "Connected. You can search now." }
+            message = try { ui.repo.check(key); ui.settings.setKey(key); typed = ""; "Connected. You can search now." }
             catch (e: TmdbProblem.BadKey) { "TMDB didn't accept this key. Copy it again." }
-            catch (e: TmdbProblem) { ui.settings.setKey(typed); typed = ""; "Saved, but TMDB can't be reached right now." }
+            catch (e: TmdbProblem) { ui.settings.setKey(key); typed = ""; "Saved, but TMDB can't be reached right now." }
             busy = false
         }
     }

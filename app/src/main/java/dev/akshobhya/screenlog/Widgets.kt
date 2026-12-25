@@ -26,6 +26,7 @@ import dev.akshobhya.screenlog.ui.paletteFor
 import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withTimeoutOrNull
 import java.time.LocalDate
 
 // Two home screen widgets. They're drawn when your library, your theme or the day changes, and never on a timer of their own.
@@ -91,7 +92,8 @@ abstract class Watching : AppWidgetProvider() {
 
         /** The poster with round corners. Without a connection it comes from the phone, or is left out. */
         private suspend fun RemoteViews.picture(app: App, t: Title) {
-            val got = t.poster?.let { SingletonImageLoader.get(app).execute(ImageRequest.Builder(app).data(BuildConfig.IMG + "w185" + it).allowHardware(false).build()) } as? SuccessResult
+            // Android stops an app whose widget takes 10 seconds, and a blocked connection can.
+            val got = t.poster?.let { withTimeoutOrNull(4_000) { SingletonImageLoader.get(app).execute(ImageRequest.Builder(app).data(BuildConfig.IMG + "w185" + it).allowHardware(false).build()) } } as? SuccessResult
             if (got == null) return setViewVisibility(R.id.picture, View.GONE)
             val from = got.image.toBitmap(); val w = 185; val h = 278; val out = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888)
             val scale = maxOf(w / from.width.toFloat(), h / from.height.toFloat())

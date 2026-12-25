@@ -10,6 +10,7 @@ import okhttp3.OkHttpClient
 import okhttp3.Request
 import okhttp3.RequestBody.Companion.toRequestBody
 import java.io.IOException
+import java.net.UnknownServiceException
 import java.time.LocalDate
 import java.util.concurrent.TimeUnit
 
@@ -69,6 +70,7 @@ class Ai(http: OkHttpClient, private val choice: () -> AiChoice, private val key
                     else -> throw AiProblem("$who is having trouble. Try again in a minute.")
                 }
             }
+        } catch (e: UnknownServiceException) { throw AiProblem("That address isn't secure, so your key wasn't sent. It has to start with https://")
         } catch (e: IOException) { throw AiProblem("$who can't be reached. Your library still answers without it.") }
     }
 }

@@ -84,7 +84,7 @@ class Settings(context: Context) {
     }.getOrNull()
 
     fun setKey(value: String?) {
-        cached = value; lock("key", value); _hasKey.value = value != null
+        lock("key", value); cached = value; _hasKey.value = value != null
     }
     private fun lock(name: String, value: String?) {
         if (value == null) secret.edit { remove(name) } else {

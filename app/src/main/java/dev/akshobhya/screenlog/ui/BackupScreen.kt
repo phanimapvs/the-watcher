@@ -1,6 +1,7 @@
 package dev.akshobhya.screenlog.ui
 
 import android.content.Context
+import android.database.SQLException
 import android.net.Uri
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts.CreateDocument
@@ -30,7 +31,9 @@ import java.util.zip.ZipOutputStream
 /** A file you chose, read and compared with your library, but not added yet. */
 private class Ready(val b: Bring, val wrong: List<String>, val choices: Choices?, val pictures: File)
 
-private const val MOST = 100L * 1024 * 1024
+/** A library of 3,000 titles and 20,000 viewings is about 5 MB. Much more doesn't fit in an app's memory. */
+private const val MOST = 30L * 1024 * 1024
+private const val MOST_PICTURES = 2_000L * 1024 * 1024
 
 /** Reads all of it, or gives up on a file far bigger than any library. */
 private fun InputStream.text(): String {
@@ -64,7 +67,7 @@ private suspend fun read(ctx: Context, ui: Ui, l: Lib, from: Uri, busy: (String)
             val e = z.nextEntry ?: break; val name = e.name.removePrefix("photos/")
             if (e.name == "library.json") found = z.text()
             // Only names this app makes itself; anything else in the file is skipped.
-            else if (e.name == "photos/$name" && PHOTO.matches(name)) { File(pictures, name).outputStream().use { size += z.copyTo(it) }; if (size > 20 * MOST) throw BadFile("This file is too big to be a copy of your library.") }
+            else if (e.name == "photos/$name" && PHOTO.matches(name)) { File(pictures, name).outputStream().use { size += z.copyTo(it) }; if (size > MOST_PICTURES) throw BadFile("This file is too big to be a copy of your library.") }
         }
         found ?: throw BadFile("This isn't a copy made by The Watcher.")
     }
@@ -78,6 +81,8 @@ private suspend fun read(ctx: Context, ui: Ui, l: Lib, from: Uri, busy: (String)
     }
     Ready(l.bring(l.fromRows(rows, found), zone), wrong + missing, null, pictures)
 }
+
+private const val NO_ROOM = "That didn't work, so nothing was added. Check there's room on your phone, and choose the file again."
 
 @Composable
 fun BackupScreen(l: Lib) {
@@ -133,9 +138,12 @@ fun BackupScreen(l: Lib) {
                 if (!b.isEmpty) BigBtn("Add to my library", Ico.Check, Modifier.padding(top = 16.dp).fillMaxWidth()) {
                     val new = l.library.isEmpty(); ready = null; busy = "Adding"
                     ui.scope.launch {
+                        trouble = try {
                         withContext(Dispatchers.IO) { b.viewings.mapNotNull { it.photo }.forEach { f -> File(r.pictures, f).takeIf { it.exists() }?.copyTo(ui.photos.file(f), overwrite = true) }; r.pictures.deleteRecursively() }
                         ui.repo.bring(b); if (new) r.choices?.let(ui.settings::use)
-                        busy = null; trouble = "Done. Lengths and pictures that are missing fill in the next few times you open the app."
+                        "Done. Lengths and pictures that are missing fill in the next few times you open the app."
+                        } catch (e: IOException) { NO_ROOM } catch (e: SQLException) { NO_ROOM }
+                        busy = null
                     }
                 } else Chip("Close", false, Modifier.padding(top = 14.dp)) { ready = null }
             }

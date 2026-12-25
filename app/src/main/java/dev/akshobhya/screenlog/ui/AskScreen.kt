@@ -210,7 +210,7 @@ fun AiScreen() {
             Card(Modifier.padding(horizontal = 14.dp)) {
                 Heading("Service", Modifier.padding(bottom = 12.dp), 18)
                 FlowChips { Provider.entries.forEach { x -> Chip(x.label, x == c.provider) { if (x != c.provider) { typed = ""; message = null; ui.settings.setAi(AiChoice(provider = x)) } } } }
-                if (c.provider == Provider.Other) { Txt("Any service that works with OpenAI's chat format. The address usually ends in /v1.", 14, Modifier.padding(top = 14.dp, bottom = 10.dp), Medium, p.dim, height = 20.sp); var base by remember { mutableStateOf(c.base) }; Field(base, "Address", "https://…/v1") { base = it; ui.settings.setAi(c.copy(base = it.trim().take(200), on = false, model = "")) } }
+                if (c.provider == Provider.Other) { Txt("Any service that works with OpenAI's chat format. The address usually ends in /v1. A new address needs its key again, so that no key goes to the wrong place.", 14, Modifier.padding(top = 14.dp, bottom = 10.dp), Medium, p.dim, height = 20.sp); var base by remember { mutableStateOf(c.base) }; Field(base, "Address", "https://…/v1") { base = it; if (has) { ui.settings.setAiKey(c.provider, null); has = false }; ui.settings.setAi(c.copy(base = it.trim().take(200), on = false, model = "")) } }
             }
             Card(Modifier.padding(horizontal = 14.dp)) {
                 Row(verticalAlignment = Alignment.CenterVertically) { Heading("${c.provider.label.takeIf { c.provider != Provider.Other } ?: "AI"} key", Modifier.weight(1f), 18); Txt(if (has) "Saved" else "Not added yet", 14, color = if (has) p.accent else p.dim) }

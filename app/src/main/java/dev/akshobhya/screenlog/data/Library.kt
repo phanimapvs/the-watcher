@@ -156,6 +156,13 @@ abstract class LibraryDao {
         val old = title(t.key)
         if (old == null) save(t) else if (old.fetchedAt == 0L) save(t.copy(listedAt = old.listedAt, poster = t.poster ?: old.poster, backdrop = t.backdrop ?: old.backdrop, genres = t.genres.ifEmpty { old.genres }, overview = t.overview.ifEmpty { old.overview }, collection = t.collection ?: old.collection, collectionName = t.collectionName.ifEmpty { old.collectionName }, language = t.language ?: old.language, country = t.country.ifEmpty { old.country }))
     }
+    /** A full page at once, so that nothing you change meanwhile is lost and the library is read again only once. */
+    @Transaction open suspend fun savePage(p: Page) {
+        val t = p.title; if (p.episodes.isNotEmpty()) saveEpisodes(t.key, p.episodes)
+        save(t.copy(listedAt = title(t.key)?.listedAt)); saveCrew(p.people, p.credits)
+        // Films marked before their length was known.
+        if (t.isFilm && t.minutes != null) fillMinutes(t.key, t.minutes)
+    }
     /** Pictures for titles that only had a name. All at once, so the library is read again only once. */
     @Transaction open suspend fun saveLights(list: List<Title>) = list.forEach { saveLight(it) }
     @Upsert abstract suspend fun saveRating(rating: Rating)
@@ -315,7 +322,9 @@ abstract class LibraryDao {
     @Insert abstract suspend fun restore(viewings: List<Viewing>)
     @Query("SELECT * FROM Viewing WHERE title = :t AND season = :s AND episode = :e ORDER BY at DESC, id DESC LIMIT 1")
     protected abstract suspend fun latest(t: String, s: Int, e: Int): Viewing?
-    @Query("DELETE FROM Viewing WHERE id IN (:ids)") abstract suspend fun remove(ids: List<Long>)
+    @Query("DELETE FROM Viewing WHERE id IN (:ids)") protected abstract suspend fun removeSome(ids: List<Long>)
+    /** In parts: before Android 12 a question to the database can't name more than 999 rows, and some series are longer. */
+    @Transaction open suspend fun remove(ids: List<Long>) = ids.chunked(900).forEach { removeSome(it) }
 
     @Query("UPDATE Viewing SET minutes = :minutes WHERE title = :film AND minutes = 0") abstract suspend fun fillMinutes(film: String, minutes: Int)
     @Query("DELETE FROM Episode WHERE show = :show") protected abstract suspend fun dropEpisodes(show: String)

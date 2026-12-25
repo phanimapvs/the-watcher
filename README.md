@@ -4,7 +4,7 @@
   <img alt="Android 8.0 or newer" src="https://img.shields.io/badge/Android-8.0%2B-3DDCBF?style=flat-square&labelColor=0D1413">
   <img alt="Kotlin 2.2" src="https://img.shields.io/badge/Kotlin-2.2-3DDCBF?style=flat-square&labelColor=0D1413">
   <img alt="Jetpack Compose" src="https://img.shields.io/badge/Jetpack-Compose-3DDCBF?style=flat-square&labelColor=0D1413">
-  <img alt="Version 0.10.0" src="https://img.shields.io/badge/version-0.10.0-3DDCBF?style=flat-square&labelColor=0D1413">
+  <img alt="Version 0.10.1" src="https://img.shields.io/badge/version-0.10.1-3DDCBF?style=flat-square&labelColor=0D1413">
   <img alt="No accounts, ads or trackers" src="https://img.shields.io/badge/accounts%2C_ads%2C_trackers-none-3DDCBF?style=flat-square&labelColor=0D1413">
 </p>
 

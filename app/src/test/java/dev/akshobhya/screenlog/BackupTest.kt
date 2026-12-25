@@ -64,4 +64,22 @@ class BackupTest {
         assertEquals(listOf("m1"), c.titles.map { it.key }); assertEquals(1, c.viewings.size); assertNull(c.viewings[0].photo); assertEquals(2, wrong.size)
         assertFalse("no field for a key", Regex("api|secret|tmdbKey", RegexOption.IGNORE_CASE).containsMatchIn(Copy(at = 1, choices = Choices("Teal", true, setOf("A"), 3, 120)).toJson()))
     }
+
+    /** Each of these used to crash the app, and the first three again at every start. */
+    @Test fun impossibleValuesStayOut() {
+        fun read(c: Copy) = readCopy(c.copy(at = 1, titles = c.titles + film).toJson()).first
+        val far = read(Copy(plans = listOf(Plan(1, Long.MAX_VALUE, remind = true), Plan(2, 20_000, 99_999), Plan(3, 20_000, 1200, remind = true)), planned = (1L..3L).map { PlanItem(it, 0, "m1") }))
+        assertEquals(listOf(3L), far.plans.map { it.id }); assertEquals(listOf(3L), far.planned.map { it.plan })
+        val f = read(Copy(follows = listOf(Follow("m1", 1, "+999999999-12-31")))); lib(x = Extras(follows = f.follows)).reminders(0, zone)
+        assertEquals("longer than Android can read back from its database", 0, read(Copy(viewings = listOf(views[0].copy(note = "x".repeat(3_000_000))))).viewings.size)
+        assertEquals(listOf("m2", "m1"), read(Copy(titles = listOf(Title("m2", "Odd", "soon", minutes = -5)))).titles.map { it.key }); assertNull(read(Copy(titles = listOf(Title("m2", "Odd", minutes = -5)))).titles[0].minutes)
+        assertEquals("opening one asks TMDB for its number", emptyList<String>(), read(Copy(universes = listOf(Universe("cabc", "X", source = From.Tmdb)))).universes.map { it.id })
+        assertTrue("a year that isn't one", matches(Title("m9", "Heat", "soon"), readCsv("Title,Date,Year\nHeat,2024-01-01,1995", zone).first[0]))
+    }
+
+    @Test fun notesAreNeverFormulas() {
+        val odd = listOf("=HYPERLINK(\"x\")", "- great acting", "+1", "@home", "'- quoted", "it's fine"); val l = lib(v = odd.mapIndexed { i, s -> views[0].copy(id = i + 1L, at = views[0].at + i * 86_400_000L, note = s, stood = "", keep = "") })
+        val cells = readRows(l.toCsv(zone)).drop(1).map { it.second[12] }; assertTrue("$cells", cells.none { it[0] in "=+-@" })
+        assertEquals("and come back as you wrote them", odd, readCsv(l.toCsv(zone), zone).first.map { it.v.note })
+    }
 }

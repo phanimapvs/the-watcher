@@ -277,7 +277,7 @@ class Tmdb(
         // TMDB adds up to 20 extra parts to one answer, so a whole series is usually two requests.
         val episodes = if (film) emptyList() else d.seasons.map { it.number }.filter { it > 0 }.chunked(20).flatMap { numbers ->
             val parts = read<JsonObject>(get("tv/$id", "append_to_response" to numbers.joinToString(",") { "season/$it" }))
-            numbers.mapNotNull { parts["season/$it"] }.flatMap { json.decodeFromJsonElement<Season>(it).episodes }
+            numbers.mapNotNull { parts["season/$it"] }.flatMap { read<Season>(it.toString()).episodes }
         }.map { Episode(key, it.season, it.number, it.name.orNull() ?: "Episode ${it.number}", it.runtime?.takeIf { m -> m > 0 } ?: title.minutes, it.aired.orNull(), it.overview.orEmpty(), it.still.orNull()) }
             .distinctBy { it.season to it.number }
         val (people, credits) = crew(key, d)

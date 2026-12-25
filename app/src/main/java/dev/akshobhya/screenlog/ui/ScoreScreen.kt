@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.Saver
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -31,6 +32,8 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import dev.akshobhya.screenlog.data.*
 import kotlinx.coroutines.launch
+import kotlinx.serialization.encodeToString
+import kotlinx.serialization.json.Json
 import java.time.Instant
 import java.time.LocalDate
 import java.time.ZoneId
@@ -61,7 +64,7 @@ fun ScoreScreen(l: Lib, key: String, season: Int, episode: Int, view: Viewing? =
     var note by rememberSaveable { mutableStateOf(if (view != null) view.note else old?.note.orEmpty()) }
     var spoiler by rememberSaveable { mutableStateOf(if (view != null) view.spoiler else old?.spoiler == true) }
     var at by rememberSaveable { mutableLongStateOf(view?.at ?: 0) }
-    var kept by remember { mutableStateOf(view) }; var picture by remember { mutableStateOf<android.net.Uri?>(null) }; var saving by remember { mutableStateOf(false) }
+    var kept by rememberSaveable(stateSaver = Saver<Viewing?, String>({ Json.encodeToString(it) }, { Json.decodeFromString<Viewing?>(it) })) { mutableStateOf(view) }; var picture by rememberSaveable { mutableStateOf<android.net.Uri?>(null) }; var saving by remember { mutableStateOf(false) }
     val earlier = remember(l, view) { l.seen[key].orEmpty().firstOrNull { it.season == season && it.episode == episode && it.id != view?.id && it.at <= (view?.at ?: 0) && it.score != null }?.score }
 
     Box(Modifier.fillMaxSize()) {

@@ -32,42 +32,52 @@ private val copies = Json { encodeDefaults = true; explicitNulls = false; ignore
 fun Copy.toJson(): String = copies.encodeToString(this)
 
 private val KEY = Regex("[mt]\\d{1,9}")
-private val UNIVERSE = Regex("[a-z0-9-]{1,40}")
+private val UNIVERSE = Regex("[a-z0-9-]{1,40}"); private val COLLECTION = Regex("c\\d{1,9}")
 /** Universes with something of yours in them: made or followed by you, with titles you added or in your own order. The rest comes back by itself. */
 fun Lib.keptUniverses() = universes.values.filter { u -> u.source == From.Mine || u.followed != null || inUniverse[u.id].orEmpty().any { it.place != null || it.source == From.Mine } }
 val PHOTO = Regex("[0-9a-f-]{36}\\.jpg")
 /** 1900 up to tomorrow: a little room for a phone in another time zone. */
 private fun sane(at: Long) = at in -2_208_988_800_000L..System.currentTimeMillis() + DAY
 
+/** Android can't read back a row of 2 MB, and would then fail at every start. Nothing real comes near this. */
+private fun <T> List<T>.fit() = filter { it.toString().length < 200_000 }
+private fun minutes(n: Int?) = n?.takeIf { it in 1..6000 }
+
 /** Reads a copy, leaving out anything damaged. The list says what was left out. */
 fun readCopy(text: String): Pair<Copy, List<String>> {
     val c = try { copies.decodeFromString<Copy>(text) } catch (e: SerializationException) { throw BadFile("This file is damaged, or isn't a copy made by The Watcher.") } catch (e: IllegalArgumentException) { throw BadFile("This file is damaged, or isn't a copy made by The Watcher.") }
     if (c.format != Copy.FORMAT || (c.at == 0L && c.titles.isEmpty())) throw BadFile("This isn't a copy made by The Watcher.")
     if (c.version > 1) throw BadFile("This copy was made by a newer version of The Watcher. Update the app first.")
-    val titles = c.titles.filter { KEY.matches(it.key) && it.name.isNotBlank() }.distinctBy { it.key }; val known = titles.mapTo(HashSet()) { it.key }
-    val views = c.viewings.filter { it.title in known && sane(it.at) && (it.score ?: 0.0) in 0.0..10.0 && it.minutes in 0..6000 && it.season >= 0 && it.episode >= 0 }.map { v -> v.copy(photo = v.photo?.takeIf(PHOTO::matches)) }
+    val titles = c.titles.fit().filter { KEY.matches(it.key) && it.name.isNotBlank() }.distinctBy { it.key }.map { it.copy(minutes = minutes(it.minutes)) }; val known = titles.mapTo(HashSet()) { it.key }
+    val views = c.viewings.fit().filter { it.title in known && sane(it.at) && (it.score ?: 0.0) in 0.0..10.0 && it.minutes in 0..6000 && it.season >= 0 && it.episode >= 0 }.map { v -> v.copy(photo = v.photo?.takeIf(PHOTO::matches)) }
     val wrong = listOfNotNull((c.titles.size - titles.size).takeIf { it > 0 }?.let { "$it titles are damaged" }, (c.viewings.size - views.size).takeIf { it > 0 }?.let { "$it viewings are damaged" })
-    val shelves = c.shelves.map { it.id }.toSet(); val plans = c.plans.map { it.id }.toSet()
-    val people = c.people.filter { it.id > 0 && it.name.isNotBlank() }.distinctBy { it.id }; val met = people.map { it.id }.toSet()
-    val worlds = c.universes.filter { UNIVERSE.matches(it.id) && it.name.isNotBlank() }.distinctBy { it.id }; val where = worlds.map { it.id }.toSet()
+    val shelves = c.shelves.fit(); val onShelves = shelves.map { it.id }.toSet()
+    // Up to the year 2243. A day that doesn't exist would stop the reminders, and with them the app.
+    val plans = c.plans.fit().filter { it.day in 0..100_000 && (it.minute ?: 0) in 0..1439 && (it.until ?: 0) in 0..1439 && it.gap in 0..1440 }; val planned = plans.map { it.id }.toSet()
+    val people = c.people.fit().filter { it.id > 0 && it.name.isNotBlank() }.distinctBy { it.id }; val met = people.map { it.id }.toSet()
+    val worlds = c.universes.fit().filter { (if (it.source == From.Tmdb) COLLECTION else UNIVERSE).matches(it.id) && it.name.isNotBlank() }.distinctBy { it.id }; val where = worlds.map { it.id }.toSet()
     return c.copy(
         people = people, fans = c.fans.filter { it.person in met }.distinctBy { it.person }, universes = worlds, members = c.members.filter { it.universe in where && it.title in known }.distinctBy { it.universe to it.title },
-        titles = titles, viewings = views, episodes = c.episodes.filter { it.show in known }.distinctBy { Triple(it.show, it.season, it.number) }, ratings = c.ratings.filter { it.title in known && (it.score ?: 0.0) in 0.0..10.0 },
-        tracks = c.tracks.filter { it.title in known }, sittings = c.sittings.filter { it.title in known }, items = c.items.filter { it.title in known && it.shelf in shelves },
-        planned = c.planned.filter { it.title in known && it.plan in plans }, follows = c.follows.filter { it.title in known }, smarts = c.smarts.filter { it.name.isNotBlank() && it.read() != null },
+        titles = titles, viewings = views, episodes = c.episodes.fit().filter { it.show in known }.distinctBy { Triple(it.show, it.season, it.number) }.map { it.copy(minutes = minutes(it.minutes)) }, ratings = c.ratings.fit().filter { it.title in known && (it.score ?: 0.0) in 0.0..10.0 },
+        tracks = c.tracks.filter { it.title in known }, sittings = c.sittings.filter { it.title in known && it.minute in 0..6000 }, shelves = shelves, items = c.items.filter { it.title in known && it.shelf in onShelves },
+        plans = plans, planned = c.planned.filter { it.title in known && it.plan in planned }, follows = c.follows.filter { it.title in known }, smarts = c.smarts.fit().filter { it.name.isNotBlank() && it.read() != null },
     ) to wrong
 }
 
 // The spreadsheet of viewings.
 
 private val COLUMNS = listOf("Date", "Time", "Offset", "Title", "Year", "Type", "Season", "Episode", "Episode name", "Score", "Rewatch", "Mood", "Note", "Has spoilers", "What stood out", "What I'll remember", "Recommend", "Minutes", "TMDB")
+/** A spreadsheet takes a cell that starts like this for a formula. An apostrophe in front makes it words; [said] takes it away again. */
+private val FORMULA = Regex("^'*[=+@-]")
+private fun words(s: String) = if (FORMULA.containsMatchIn(s)) "'$s" else s
+private fun said(s: String) = if (s.startsWith("'") && FORMULA.containsMatchIn(s)) s.drop(1) else s
 private fun cell(s: String) = if (s.any { it in "\",\n\r;" }) "\"" + s.replace("\"", "\"\"") + "\"" else s
 
 fun Lib.toCsv(zone: ZoneId): String = viewings.sortedBy { it.at }.mapNotNull { v ->
     val t = titles[v.title] ?: return@mapNotNull null; val at = Instant.ofEpochMilli(v.at).atZone(zone); val yes = { b: Boolean? -> when (b) { true -> "Yes"; false -> "No"; null -> "" } }
     listOf(
-        at.toLocalDate().toString(), at.format(DateTimeFormatter.ofPattern("HH:mm:ss")), at.offset.id.replace("Z", "+00:00"), t.name, t.year.orEmpty(), if (t.isFilm) "Film" else "Series", if (t.isFilm) "" else "${v.season}", if (t.isFilm) "" else "${v.episode}",
-        if (t.isFilm) "" else episodes[v.title].orEmpty().firstOrNull { it.season == v.season && it.number == v.episode }?.name.orEmpty(), v.score?.toString().orEmpty(), yes(isAgain(v)), v.mood.replace("|", ", "), v.note, yes(v.spoiler), v.stood, v.keep, yes(v.recommend), "${v.minutes}", v.title,
+        at.toLocalDate().toString(), at.format(DateTimeFormatter.ofPattern("HH:mm:ss")), at.offset.id.replace("Z", "+00:00"), words(t.name), t.year.orEmpty(), if (t.isFilm) "Film" else "Series", if (t.isFilm) "" else "${v.season}", if (t.isFilm) "" else "${v.episode}",
+        if (t.isFilm) "" else episodes[v.title].orEmpty().firstOrNull { it.season == v.season && it.number == v.episode }?.name.orEmpty().let(::words), v.score?.toString().orEmpty(), yes(isAgain(v)), v.mood.replace("|", ", "), words(v.note), yes(v.spoiler), words(v.stood), words(v.keep), yes(v.recommend), "${v.minutes}", v.title,
     ).joinToString(",") { cell(it) }
     // The mark at the start tells Excel the letters are UTF-8.
 }.let { "\uFEFF" + (listOf(COLUMNS.joinToString(",")) + it).joinToString("\r\n") + "\r\n" }
@@ -113,7 +123,7 @@ fun readCsv(text: String, zone: ZoneId): Pair<List<Row>, List<String>> {
         fun at(c: Int?) = c?.let(r::getOrNull)?.trim().orEmpty()
         fun no(why: String): Row? { wrong += "Line $line: $why"; return null }
         fun bool(c: Int?) = when (at(c).lowercase()) { "yes", "true", "1" -> true; "no", "false", "0" -> false; else -> null }
-        val name = at(title).ifEmpty { return@mapIndexedNotNull no("no title") }
+        val name = said(at(title)).ifEmpty { return@mapIndexedNotNull no("no title") }
         val d = date(at(day).take(10)) ?: return@mapIndexedNotNull no("\"${at(day).take(20)}\" isn't a date like 2026-12-24")
         // Without a time it counts as noon.
         val t = if (at(time).isEmpty()) LocalTime.NOON else runCatching { LocalTime.parse(at(time)) }.getOrNull() ?: return@mapIndexedNotNull no("\"${at(time).take(20)}\" isn't a time like 21:30")
@@ -124,8 +134,8 @@ fun readCsv(text: String, zone: ZoneId): Pair<List<Row>, List<String>> {
         val id = at(key).takeIf(KEY::matches); val film = if (id != null) id[0] == 'm' else at(type).lowercase() !in listOf("series", "tv", "show", "episode") && e == 0
         if (!film && (s < 0 || e < 1)) return@mapIndexedNotNull no("a series needs a season and an episode number")
         Row(line, id, name.take(300), at(year).take(4).takeIf { y -> y.length == 4 && y.all(Char::isDigit) }, film, bool(again) == true, Viewing(
-            i + 1L, id.orEmpty(), if (film) 0 else s, if (film) 0 else e, ms, at(minutes).toIntOrNull()?.coerceIn(0, 6000) ?: 0, points, at(mood).split(',').map { it.trim() }.filter { it.isNotEmpty() }.joinToString("|").take(200), at(note).take(5000), bool(spoiler) == true,
-            stood = at(stood).take(500), keep = at(keep).take(500), recommend = bool(liked),
+            i + 1L, id.orEmpty(), if (film) 0 else s, if (film) 0 else e, ms, at(minutes).toIntOrNull()?.coerceIn(0, 6000) ?: 0, points, at(mood).split(',').map { it.trim() }.filter { it.isNotEmpty() }.joinToString("|").take(200), said(at(note)).take(5000), bool(spoiler) == true,
+            stood = said(at(stood)).take(500), keep = said(at(keep)).take(500), recommend = bool(liked),
         ))
     }
     return out to wrong
@@ -146,7 +156,7 @@ fun Lib.fromRows(rows: List<Row>, found: Map<Row, Title>): Copy {
 }
 
 /** The same title by name, and by year when both have one. */
-fun matches(t: Title, r: Row) = t.isFilm == r.film && plain(t.name) == plain(r.name) && (r.year == null || t.year == null || abs(t.year!!.toInt() - r.year.toInt()) <= 1)
+fun matches(t: Title, r: Row) = t.isFilm == r.film && plain(t.name) == plain(r.name) && (t.year?.toIntOrNull()?.let { y -> r.year == null || abs(y - r.year.toInt()) <= 1 } ?: true)
 
 /** What importing a copy would add. Nothing you already have is changed, except that a film's place on To watch follows your history. */
 class Bring(

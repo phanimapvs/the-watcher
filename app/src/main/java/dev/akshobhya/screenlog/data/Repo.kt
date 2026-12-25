@@ -43,6 +43,8 @@ class Lib(titles: List<Title>, episodes: List<Episode>, val viewings: List<Viewi
     val follows = extras.follows.associateBy { it.title }
 
     val artists = extras.cast.artists.associateBy { it.id }
+    /** Your titles by plain name, for a spreadsheet with thousands of rows. */
+    val named by lazy { titles.groupBy { plain(it.name) } }
     val byName by lazy { artists.values.groupBy { it.name } }
     val creditsOf = extras.cast.credits.groupBy { it.person }
     val creditsOn = extras.cast.credits.groupBy { it.title }
@@ -102,7 +104,8 @@ class Repo(private val dao: LibraryDao, private val tmdb: Tmdb, private val buil
     suspend fun search(text: String): SearchAnswer {
         val first = tmdb.search(text)
         if (first.titles.isNotEmpty() || first.people.isNotEmpty()) return SearchAnswer(first, null)
-        val known = popular ?: runCatching { tmdb.popular() }.getOrDefault(emptyList()).also { popular = it }
+        // Kept only when it worked: typing on stops this search, and the next one needs the list again.
+        val known = popular ?: try { tmdb.popular().also { popular = it } } catch (_: TmdbProblem) { emptyList() }
         val better = withContext(Dispatchers.Default) {
             closestTitle(text, (lib.value?.titles?.values?.map { it.name }.orEmpty() + known + builtIn()).distinct())
         } ?: return SearchAnswer(first, null)
@@ -211,11 +214,7 @@ class Repo(private val dao: LibraryDao, private val tmdb: Tmdb, private val buil
         val old = dao.title(key)
         // Pages saved before the app kept people or keywords load once more.
         if (old != null && System.currentTimeMillis() - old.fetchedAt < 3 * 86_400_000L && dao.creditsOn(key) > 0 && old.language != null && old.keywords != null) return
-        val page = tmdb.open(key)
-        if (page.episodes.isNotEmpty()) dao.saveEpisodes(key, page.episodes)
-        dao.save(page.title.copy(listedAt = dao.title(key)?.listedAt)); dao.saveCrew(page.people, page.credits)
-        // Films marked before their length was known.
-        if (page.title.isFilm && page.title.minutes != null) dao.fillMinutes(key, page.title.minutes)
+        dao.savePage(tmdb.open(key))
     }
 
     // Straight from the database, for steps that follow each other before the library has caught up.
@@ -320,7 +319,7 @@ class Repo(private val dao: LibraryDao, private val tmdb: Tmdb, private val buil
     }
 
     /** Finds a title from a spreadsheet: in your library, or else by asking TMDB. Null when nothing has that name and year. */
-    suspend fun find(l: Lib, r: Row): Title? = l.titles.values.firstOrNull { matches(it, r) } ?: tmdb.search(r.name).titles.firstOrNull { matches(it, r) }
+    suspend fun find(l: Lib, r: Row): Title? = l.named[plain(r.name)]?.firstOrNull { matches(it, r) } ?: tmdb.search(r.name).titles.firstOrNull { matches(it, r) }
     suspend fun bring(b: Bring) = dao.bring(b)
 
     suspend fun remove(ids: List<Long>) = dao.remove(ids)
