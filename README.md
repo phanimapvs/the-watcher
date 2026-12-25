@@ -10,6 +10,8 @@
 
 **The Watcher** is an Android app for keeping track of films and series. It starts from a simple question: how long have you got? Your library stays on your phone, there is no account, and the APK is about 2.3 MB.
 
+**[Download the latest APK](https://github.com/phanimapvs/the-watcher/releases/latest)**, open it on your phone and allow the install. You need Android 8.0 or newer and a free [TMDB API key](https://www.themoviedb.org/settings/api), pasted in Settings.
+
 ## Tonight
 
 <img src="docs/readme/tonight.webp" alt="Home with a time slider and what fits in 1h 30m, a film page showing when to start to finish by midnight, and Ask your cinema suggesting what to watch tonight" width="100%">
